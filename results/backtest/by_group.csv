@@ -1,0 +1,8 @@
+set,group,n,mean_error_pp,mean_abs_error_pp,median_abs_error_pp,naive_mean_abs_error_pp,max_abs_error_pp,mean_abs_equity_error_pct,mean_abs_assets_error_pct
+official,medium_sized_stadtwerk,2,-1.3787,1.3787,1.3787,1.9035,2.2174,3.1836,2.4162
+official,small_classic,1,-5.7168,5.7168,5.7168,4.4714,5.7168,4.9149,17.214
+official,all,3,-2.8247,2.8247,2.2174,2.7595,5.7168,3.7607,7.3488
+extended,medium_sized_stadtwerk,6,0.0064,1.0427,0.7947,2.1517,2.2174,1.8742,1.6095
+extended,small_classic,4,-1.6249,2.9591,2.7599,2.9448,5.7168,1.5155,7.7384
+extended,small_wealthy,1,-2.4336,2.4336,2.4336,4.9418,2.4336,8.7129,12.0937
+extended,all,11,-0.8086,1.866,2.098,2.6938,5.7168,2.3655,4.7913

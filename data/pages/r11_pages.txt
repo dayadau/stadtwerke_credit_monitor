@@ -1,0 +1,880 @@
+=== PDF PAGE 2 ===
+Die Beschaffungspreise für Strom und Gas an den Kurzfrist- und Terminmärkten sind im Jahr 2025 gegenüber dem Vorjahr weiter gesunken und liegen damit deutlich unter den Krisenjahren. In der Sparte Strom führte dieser Rückgang trotz gestiegener Umlagen insgesamt
+        zu geringeren Endverbraucherpreisen für private Haushalte. Die Strompreise für Industriebetriebe bewegten sich hingegen leicht über dem Niveau des Vorjahres. In der Sparte Gas führten trotz geringerer Beschaffungspreise höhere Netzentgelte und gestiegene CO -
+                                                                                                               2
+        Abgaben zu höheren Endverbraucherpreisen für private Haushalte und Industriebetriebe. Im internationalen Vergleich lagen die Endkundenpreise für Strom und Gas insbesondere für die Industrie weiterhin auf hohem Niveau.
+        Der Fernwärmeverbrauch stieg im Wesentlichen witterungsbedingt im Jahr 2025 um 3,1% auf 117,0 TWh (Vorjahr: 113,5 TWh). Der Anteil der erneuerbaren Wärme inklusive der unvermeidbaren Abwärme am Erzeugungsmix ging im Jahr 2025 auf 33,7% (Vorjahr:
+        32,7%) leicht zurück. Innerhalb der Wärmeerzeugung mit konventionellen Brennstoffen nahm der Anteil an gasbetriebenen Kraftwärme-Kopplungsanlageninsbesondere im 1. Quartal 2025 mit einer gleichzeitigen Nachfrage nach Strom (schwache Windmonate) zu. Im
+        Wärmemarkt mit dezentralen Wärmelösungen erholte sich die Marktsituation gegenüber dem schwachen Vorjahr. Der Absatz an Wärmepumpen stieg um 55% auf circa 299.000 Anlagen (Vorjahr 193.000 Anlagen).
+        Das politische Jahr 2025 begann mit der Bundestagswahl im Februar. Zuvor einigten sich Ende Januar 2025 die rot-grüne Minderheitsregierung mit der CDU/CSU auf ein „Notpaket“, um dringende Gesetzesinitiativen wie im Energiewirtschaftsgesetz (EnWG), im
+        Erneuerbare-Energien-Gesetz (EEG), im Kraft-Wärme-Kopplungsgesetz (KWKG) sowie im Messstellenbetriebsgesetz (MsBG) zu verabschieden.
+        Bereits 45 Tage nach der Bundestagswahl im Februar hatten sich CDU, CSU und SPD auf einen gemeinsamen Koalitionsvertrag geeinigt. Als zentraler Baustein der Klimapolitik wurde der CO -Emissionshandel definiert. Des Weiteren ist es vorgesehen das Gebäude-
+                                                                                   2
+        energiegesetz (GEG) hinsichtlich der Technologieoffenheit für Heizungssysteme gegenüber den Gesetzgebungen der Vorgängerregierung anzupassen.
+        Zur Bestandsaufnahme der Energiewende wurde ein Energiewende-Monitoring durchgeführt und im September 2025 veröffentlicht. Demzufolge wird für das Jahr 2030 ein Strombedarf von 600 bis 700 TWh prognostiziert. Daraus folgend wird an den Klimazielen
+        weiterhin festgehalten wobei die Ziele Versorgungssicherheit, Bezahlbarkeit und Kostentragfähigkeit stärker in den Fokus rücken. Erneuerbare Energien sollen künftig markt- und systemdienlich gefördert werden. Gleichzeit sollen zusätzliche Gaskraftwerkskapazitäten
+        der Versorgungssicherheit dienen. Ein weiteres Kernelement ist die Synchronisierung des Stromnetzausbaus mit dem Ausbau der Erneuerbaren Energien im Einklang mit einem flächendeckendem Smart-Meter-Rollout und der Förderung der Digitalisierung und dem
+        Einsatz von KI.
+        Beim Netzausbau wurde im Koalitionsvertrag der Erdkabelvorrang leicht aufgeweicht. Um Stromkosten zu senken, hat der Bundestag die Senkung der Übertragungsnetzentgelte mit einem Zuschuss von 6,5 Mrd. EUR für das Jahr 2026 beschlossen. Der Bundesrat
+        billigte außerdem ein Sondervermögen für „Infrastruktur und Klimaneutralität“. Das Gesetz sieht die Einrichtung eines Sondervermögens mit einer Kreditermächtigung von bis zu 500 Mrd. EUR vor, um damit Investitionen zur Erreichung der Klimaneutralität bis 2045
+        zu ermöglichen. Ebenfalls stimmte der Bundesrat der Änderung des Kohlendioxid-Speicherungsgesetzes (KSpG) zu. Damit wurde die Speicherung von CO unter dem Meeresboden und an Land durch Länderrecht erlaubt und der Bau von CO -Pipelines ermöglicht.
+                                                                     2                                 2
+        Mit einer Kraftwerksstrategie hat ein weiteres zentrales Vorhaben aus dem Koalitionsvertrag finale Form angenommen. Im Koalitionsausschuss im November 2025 einigte sich die Koalition auf neue Eckpunkte der Strategie. Anfang des Jahres 2026 erfolgte dann die
+        Grundsatzeinigung mit der Europäischen Kommission. 12 GW neue, steuerbare Kapazität insbesondere wasserstofffähige Gaskraftwerke sollen im laufenden Jahr ausgeschrieben werden.
+        Weiterhin war das Jahr 2025 von einer Neuaufstellung des Regulierungssystems geprägt. Ein über zwei Jahre andauernder NEST-Prozess (Netze-Effizient-Sicher-Transformiert) der BNetzA mündete in einer Reform des Regulierungsrahmens der Strom- und Gasnetze.
+        Im Dezember 2025 hat die BNetzA die finalen Festlegungen des neuen Regulierungssystems veröffentlicht. Kernpunkte sind im Wesentlichen die Einführung eines WACC-basierten Kapitalverzinsungsmodells und Verschärfungen der Effizienzvorgaben ab der 5.
+        Regulierungsperiode sowie eine Verkürzung der Regulierungsperioden auf 3 Jahre ab der 6. Regulierungsbehörde.
+        4. Geschäftsentwicklung
+        Unternehmensentwicklung allgemein
+        Zum Jahresbeginn 2025 konnten die Stadtwerke Lehrte GmbH die Endkundenpreise in der Vertriebssparte Strom im Bereich der Tarifkunden trotz höherer durchzureichender Umlagen auf Grund geringerer Beschaffungskosten wie auch schon im Jahr 2024 senken. Durch
+        ein wettbewerbliches Preisniveau und gezielter Vertriebsmaßnahmen konnte im Stromvertrieb im Bereich des Privatkundensegmentes ein deutliches Wachstum verzeichnet werden. Die Endkundenpreise in der Vertriebssparte Gas im Bereich der Tarifkunden konnten
+        zum Jahresbeginn 2025 auf Grund geringerer Beschaffungskosten bei gestiegenen Netzentgelten und CO -Abgaben konstant gehalten werden. Insbesondere im ersten Halbjahr 2025 beliefen sich die Endkundenpreise auf einem wettbewerblichen Niveau. Dies führte
+                                                 2
+        dazu, dass auch in der Vertriebssparte Gas im Privatkundensegment Kunden dazugewonnen werden konnten. In beiden Vertriebssparten konnten damit höhere Absätze und ein daraus resultierendes höheres Ergebnis gegenüber dem Vorjahr realisiert werden. In der Sparte
+        Gasvertrieb führte zudem ein gegenüber 2024 kühleres Jahr zusätzlich zu einem Absatzanstieg.
+        In den Netzsparten Strom und Gas wirkten sich insbesondere in der Sparte Gasnetz witterungsbedingte Steigerungen im Netzabsatz positiv aus. Insgesamt schlossen die Netzsparten im Ergebnis jedoch leicht unter dem Vorjahresniveau ab.
+        Zur Stärkung der zukünftigen Innenfinanzierbarkeit und einer erforderlichen Eigenkapitalquote wurde auch im Jahr 2025 eine Zuführung in das Eigenkapital durch den Anteilseigner der Lehrter Beteiligungsgesellschaft mbH vorgenommen. Über einen Gesellschafterbeschluss
+        der Lehrter Beteiligungsgesellschaft mbH wurden von dieser T€ 1.000 Eigenkapital zugeführt und verbesserten damit die Eigenkapitalquote auf 27,9% (Vorjahr: 27,6%) und den dynamischen Verschuldungsgrad auf den Faktor 2,2 (Vorjahr: 2,5).
+        Das Unternehmensergebnis schloss mit einem Jahresüberschuss von T€ 2.523 (Vorjahr: T€ 2.244) ab und liegt damit auf dem Niveau aus der Wirtschaftsplanung für das Jahr 2025.
+        Die Schwerpunktthemen der Fachbereiche im Jahr 2025 waren:
+        Technische Dienste
+        Die technischen Bereiche führten im Jahr 2025 ein neues Geoinformationssystem ein. Die Sparten Gasnetz und Wassernetz wurden im Jahr 2025 vollständig migriert. Aufbauend auf den Erkenntnissen der ersten Migrationen wird die Sparte Stromnetz im Jahr 2026
+        ebenfalls vollständig in das neue System integriert. Ziel ist es, aufbauend auf den Geodaten, weitere technische Systeme zu etablieren und so die Automatisierung von Prozessen voranzutreiben. Die steigende Nachfrage nach steuerbaren Verbrauchseinrichtungen, die
+        zunehmende Anzahl von Erzeugungsanlagen und die damit einhergehende Belastung für das Stromnetz erfordern deutlich höhere Prozesseffizienzen und Steuerbarkeiten insbesondere im Stromnetz.
+                                                      – Seite 2 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 4 ===
+Das Personalwesen setzte im Jahr 2025 die Digitalisierung von Onboarding-Prozessen um. Personalbeschaffung wurde ganzjährig durchgeführt.
+        Ausgewählte Leistungskennzahlen der Sparten
+                                                                                     2025        Vorjahr
+        Stromversorgung Netz (in MWh)                                              150.749       149.387
+        davon fremde Lieferanten                                                   129.833       131.921
+        davon Stadtwerke Lehrte GmbH                                                20.916        17.466
+        Stromversorgung Vertrieb (in MWh)                                           22.804        18.643
+        Gasversorgung Netz (in MWh)                                                320.886       309.466
+        davon fremde Lieferanten                                                   177.585       174.959
+        davon Stadtwerke Lehrte GmbH                                               143.301       134.507
+        Gasversorgung Vertrieb (in MWh)                                            153.718       143.054
+        Wärmeversorgung (in MWh)                                                    7.043         6.561
+        Wasserversorgung (in Tm3 )                                                  1.263         1.229
+        5. Lage der Gesellschaft
+        Im Geschäftsjahr 2025 wurden Umsatzerlöse in Höhe von T€ 49.452 (Vorjahr: T€ 46.804) erzielt. Der Anstieg der Umsatzerlöse um insgesamt T€ 2.648 setzt sich etwa hälftig mit T€ 1.372 aus einem Anstieg der Umsatzerlöse in den regulierten Sparten Stromnetz und
+        Gasnetz und etwa hälftig mit T€ 1.276 aus einem Anstieg der Umsatzerlöse in den Vertriebssparten zusammen. In der Sparte Stromnetz stiegen die Umsatzerlöse auf Grund höherer durchzureichender gesetzlicher Umlagen (§19 Strom-NEV-Umlage und §17 ENWG
+        Offshore-Umlage) an. In der Sparte Gasnetz stiegen die Umsätze zum einem mengenbedingt sowie durch die Weitergabe gestiegener Aufwendungen aus vorgelagerten Netzkosten an. In den Vertriebssparten konnten im Wesentlichen in den Sparten Stromvertrieb und
+        Gasvertrieb durch deutliche Kundenzugewinne sowie durch Witterungseffekte absatzbedingt höhere Umsatzerlöse erzielt werden.
+        Den gestiegenen Umsatzerlösen steht ein höherer Materialaufwand von T€ 32.257 (Vorjahr: T€ 29.729) gegenüber. Der Anstieg um T€ 2.528 ist im Wesentlichen auf höhere gesetzliche Umlagen (§19 Strom-NEV-Umlage und §17 ENWG Offshore-Umlage) in der Sparte
+        Stromnetz, gestiegener vorgelagerte Netzkosten in der Sparte Gasnetz und auf Effekte aus der Mehr- und Mindermengenabrechnung zurückzuführen. Gegenläufig sind in den Vertriebssparten Strom und Gas geringere Beschaffungskosten zu verzeichnen.
+        Die sonstigen betrieblichen Erträge inklusive der aktivierten Eigenleistungen betrugen im Geschäftsjahr 2025 T€ 2.540 (Vorjahr: T€ 1.779). Der Anstieg resultiert im Wesentlichen aus Rückstellungseffekten sowie investitionsbedingt höheren aktivierten Eigenleistungen.
+        Die sonstigen betrieblichen Aufwendungen lagen im Geschäftsjahr 2025 mit T€ 5.395 leicht unter dem Vorjahr mit T€ 5.531.
+        Der Personalaufwand betrug im Geschäftsjahr 2025 T€ 7.731 (Vorjahr: T€ 7.211). Der Anstieg ist auf Neueinstellung von Mitarbeitern sowie auf eine Tariferhöhung zum 01.09.2024 um 4,4%, die sich im Geschäftsjahr 2025 ganzjährig auswirkt, zurückzuführen.
+        Die Abschreibungen liegen im Geschäftsjahr mit T€ 3.287 investitionsbedingt über dem Vorjahr (T€ 3.060).
+        Der Aufwand aus dem Zinsergebnis betrug im Geschäftsjahr 2025 T€ 783 (Vorjahr: T€ 787).
+        Das Jahr 2025 schließt mit einem Ergebnis (vor Gewinnabführung) von T€ 2.523 (Vorjahr T€ 2.245) ab.
+        Finanzlage
+        Die Liquidität der Gesellschaft war im Geschäftsjahr jederzeit gesichert. Die Investitionen des Geschäftsjahres wurden neben einer Innenfinanzierung durch die Inanspruchnahme von Darlehen finanziert. Darlehen wurden planmäßig getilgt. Zum Bilanzstichtag betrugen
+        die liquiden Mittel T€ 2.694 (Vorjahr: T€ 1.233).
+        Vermögenslage
+        Die Bilanzsumme der Stadtwerke Lehrte GmbH beträgt zum 31.12.2025 T€ 67.130 (Vorjahr: T€ 64.119). Branchentypisch stellt das Anlagevermögen den größten Bilanzposten dar. Im Geschäftsjahr 2025 wurden T€ 6.281 investiert. Das Anlagevermögen ist von T€
+        53.019 auf T€ 55.123 gestiegen. Das Umlaufvermögen ist im Wesentlichen auf Grund eines höheren Endbestandes liquider Mittel von T€ 10.998 auf T€ 11.867 gestiegen.
+        Im Jahr 2025 wurde eine Kapitalzuführung in Höhe T€ 1.000 seitens des Anteilseigners der Lehrter Beteiligungsgesellschaft mbH vorgenommen. Das Eigenkapital erhöht sich damit von T€ 17.707 auf T€ 18.707. Die Eigenkapitalquote konnte damit bei gestiegener
+        Bilanzsumme mit 27,9% auf dem Niveau vom Vorjahr (27,6%) gehalten werden bzw. leicht ausgeweitet werden.
+                                                      – Seite 4 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 5 ===
+Der dynamische Verschuldungsgrad, welcher sich aus dem Verhältnis der Nettoverschuldung (Verbindlichkeiten abzüglich liquider Mittel) zum EBITDA (Ergebnis vor Zinsen und Abschreibungen) ergibt, beträgt Faktor 2,2 (Vorjahr: 2,5). Der dynamische Verschuldungsgrad
+        stellt neben der Eigenkapital eine wesentliche Finanzierungskennzahl der Stadtwerke Lehrte GmbH dar.
+        6. Risiko- und Chancenbericht zur künftigen Entwicklung
+        Die Stadtwerke Lehrte GmbH hat das Geschäftsjahr 2025 mit einem positiven Gesamtergebnis schließen können. Insbesondere der Umgang mit bestehenden Risiken, aber auch die Nutzung von Chancen führten in Summe zu einer stabilen, positiven gesamtwirtschaftlichen
+        Entwicklung.
+        Unter dem Einfluss neuer, globaler Konflikte und der damit im Zusammenhang stehenden Hochpreisphase für Energie, stellt die gesamtwirtschaftliche Lage der Bundesrepublik auch für die Stadtwerke Lehrte GmbH ein Risiko dar. Schwache Konjunkturdaten, hohe Zinsen
+        auf Investitionen, hohe Materialkosten und kaum Angebot im Dienstleistungsbereich für Bautätigkeiten führen zu einem weiterhin hohen Risikopotential.
+        Die größten Risikopotentiale liegen dabei in bestehenden Konflikten, wie dem Russland - Ukraine Krieg und der neuen Krisensituation im Iran, der mit der Sperrung der Straße von Hormus eine neue Energiekrise ausgelöst hat. Die laufende Beobachtung der Energiemärkte,
+        sowohl im Kurzfristhandel als auch im Terminmarkt, sind wesentliche Voraussetzungen, um die wirtschaftliche Stabilität der Stadtwerke Lehrte GmbH und die vertrieblichen Chancen in ein Gleichgewicht zu rücken. Die Energiepreise haben sich aufgrund der Verknappung
+        an den Märkten, durch den Irankrieg, auf einem höheren Niveau eingependelt. Die Nachfrage nach preisstabilen Produkten stellt auf der einen Seite neue Chancen in den Vertriebssparten dar. Dem gegenüber stehen Risiken, die neben den hohen Beschaffungskosten auch
+        durch Unsicherheiten in den Rahmenbedingungen ausgelöst werden. Der einsetzende Zertifikatehandel für CO Zertifikate im Jahr 2026 stellt zusätzliche Preisrisken für Langfristprodukte dar. Unklarheiten über Zertifikatsmengen und -preise führen zu der Bildung von
+                                                   2
+        Risikopositionen im Pricing und damit zur Eindämmung von Vertriebschancen. Nur über regelmäßige Berichte über Kundenbewegungen, Absatzmengenprognosen und den Abgleich mit den Beschaffungsportfolien können die Chancen und Risiken für die Stadtwerke
+        Lehrte GmbH effektiv genutzt, bzw. eingedämmt werden.
+        Weiterhin besteht auf längere Sicht hin gesehen für die Stadtwerke Lehrte GmbH das größte Risiko in dem schwindenden Gasabsatz. Das Jahr 2025 wurde noch mit einem stabilen Gasabsatz abgeschlossen. Auch das Jahr 2026 konnte aufgrund der Witterung im ersten
+        Quartal erfolgreich gestartet werden. Dennoch stellen die Stadtwerke Lehrte GmbH einen sich verstärkenden Effekt beim Rückbau von Gasanschlüssen fest. Die stabilen Ergebnisse aus der Gassparte dürfen den Blick auf den Ausstieg aus dem Geschäftsfeld Gas nicht
+        abrücken lassen. Die Chance, dass der Gasabsatz sich noch als stabil auszeichnet, muss genutzt werden, um die Zukunft der Wärmeversorgung für Lehrte voranzutreiben. Der Aufbau von Wärmenetzen in der Kernstadt Lehrte, die Einführung neuer Geschäftsfelder zur
+        Erschließung von Gebäuden mit elektrischen Heizanlagen und der gleichzeitige Betrieb von Gasnetzen stellen die Stadtwerke Lehrte GmbH vor große Herausforderungen. Die Leitplanken der Unternehmensstrategie beschreiben dabei eine sinnvolle und strukturierte
+        Vorgehensweise für die Stadtwerke Lehrte GmbH. Neue Risiken für die neuen Geschäftsfelder entstehen zurzeit in der Gesetzgebung. Durch die Planung, das über das Gebäudemodernisierungsgesetz, Erdgasheizungen auch über das Jahr 2045 weiter betrieben werden
+        sollen, ergeben sich Risiken in Bezug auf den fortlaufenden Betrieb von Gasnetzen und eine drohende Unwirtschaftlichkeit von neuen Wärmenetzen bei neu installierten Heizungen im Betrieb mit Gas. Diese Risiken gilt es zu beobachten und entsprechend in den Planungen
+        für neue Geschäftsfelder zu berücksichtigen.
+        Weitere Risiken entstehen in Form von hohen Investitionssummen. Das Stromnetz muss den wachsenden Leistungsbedarfen sowohl auf der Bezugs- als auch auf der Erzeugungsebene angepasst werden. Die wachsende Zahl an elektrischen Heizsystemen, die wachsende Zahl
+        an elektrischen Mobilitätslösungen und die Umstellung von Produktionsprozessen im Gasbetrieb auf elektrische Produktion führen zu einem deutlichen Mehrbedarf an elektrischer Energie. Erschwerend kommt hinzu, dass die vorgelagerte Netzebene Kapazitätsengpässe
+        angemeldet haben. Der Ausbau der vorgelagerten Netzebenen hat somit auch einen Einfluss, auf die Entwicklung der Netzsituation des Stromnetzes der Stadtwerke Lehrte GmbH. Chancen bestehen dabei in einem engen Austausch der unterschiedlichen Netzebenen in
+        Bezug auf die anstehenden Anforderungen. Das Abgleichen von Ausbauszenarien, Zeitschienen und Maßnahmen führt in allen Bereichen zu einer zielgerichteten Investitionsstrategie und vermeidet Fehlinvestitionen auf allen Ebenen.
+        Chancen entstehen dabei auch in der fortschreitenden Digitalisierung der Netze. Zielnetzplanungen können unter Zuhilfenahme von Informationen aus Systemen effizient und aus wirtschaftlicher Sicht optimierter vorgenommen werden. Die zunehmende Anzahl intelligenter
+        Messsysteme führt zu einer größeren Transparenz in Bezug auf die Anforderungen der Verteilnetze. Der Ausbau des Stationsmonitorings und die Einführung neuer Tools zur Planung der Netze werden in Zukunft neue Chancen eröffnen.
+        Risiken haben sich im Jahr 2025 auch in Bezug auf die Anfälligkeit der kritischen Infrastruktur gegenüber externen Angriffen ergeben. Der weitreichende Ausfall des Stromnetzes in Berlin im Jahr 2025 hat die Abhängigkeit der Bevölkerung von störungsfreier Energielieferung
+        offengelegt. Die Einhaltung der Informationssicherheit mit dem Fokus auf den sicheren Betrieb von Strom-, Gas- und Wassernetzen wurde durch die Anschläge in Berlin in den Mittelpunkt der Betrachtung gelegt. Neben dem Schutz digitaler Informationen wird in der
+        Zukunft auch verstärkt in den physischen Schutz der Infrastrukturen zu investieren sein. Die intensive Analyse der Infrastrukturen durch jeden Netzbetreiber und der untereinander stattfindende Austausch über Möglichkeiten in Krisensituationen zusammenzuarbeiten,
+        stellen dabei neue Chancen dar. Unterstützungsleistungen bei der Zurverfügungstellung von Material, der Austausch von und über Fachkräfte und Fähigkeiten führt dabei in Summe zu einer höheren Resilienz der Infrastruktur. Die Zusammenarbeit zwischen Betreibern
+        kritischer Infrastrukturen, Behörden und nicht zuletzt auch der Bundeswehr stellen ein neues Aufgabengebiet dar, welches aber gleichzeitig die jeweilige Situation vor Ort stärkt und das Verständnis für eine sichere Energieversorgung stützt.
+        Eine wesentliche Chance besteht für die Stadtwerke Lehrte GmbH in den im Jahr 2026 anstehenden Projekten: Reorganisation und Kooperationsbemühungen. Die konsequente Reorganisation der Stadtwerke Lehrte GmbH dient dem Zweck, die veränderten Anforderungen
+        aus dem Energiemarkt an die Prozesse der Energieversorger, zu optimieren. In den vergangenen Jahren sind die Anforderungen sowohl in den kaufmännischen als auch technischen Bereichen stetig gestiegen. Zusätzliche Aufgaben, Berichtspflichten und Prozesse wurden
+        in der bestehenden Organisation zwar abgebildet, führten aber in Teilen zu Prozessbrüchen, Doppelungen von Tätigkeiten oder Teilung von Verantwortungen. Die Reorganisation wird an diesen Themen ausgerichtet durchgeführt und soll sowohl Ressourcen erschließen
+        als auch Prozesse glätten.
+        Auch die Bildung von Kooperationen bietet für die Stadtwerke Lehrte GmbH mehrere Chancen. Der zunehmende Wettbewerb um Fachkräfte kann gemeinsam mit Partnern effektiver gestaltet werden. Neue Geschäftsfelder gemeinsam aufzubauen, schont Ressourcen
+        und verteilt die Lasten im Hochlauf neuer Themen auf mehrere Schultern. Das Ziel mit der Maßgabe Kooperationen zu schließen, dass jede Partei in einer Kooperation gewinnen soll, birgt auch für die Stadtwerke Lehrte GmbH neue Möglichkeiten. Wärmenetze,
+        Finanzierungsprodukte für Endkunden oder Digitalisierungsprojekte können gemeinsam nicht nur leichter umgesetzt, sondern auch schneller und wirtschaftlicher in den Markt gebracht werden.
+        Eine weitere Chance stellt die Belegschaft der Stadtwerke Lehrte GmbH dar. Die Mitarbeiterinnen und Mitarbeiter arbeiten mit Leidenschaft und Enthusiasmus an der Umsetzung der Ziele der Stadtwerke Lehrte GmbH. Die Herausforderungen der Zukunft können nur
+        gestemmt werden, wenn die Aufgaben und die Verantwortung auf viele Schultern verteilt werden können. Mitarbeiter für die Übernahme von Verantwortung zu begeistern, sie auf die Zukunft vorzubereiten und aus- bzw. weiterzubilden, sowie den arbeitsrechtlichen
+        Rahmen zu entwickeln, wird die Aufgabe der Führungsmannschaft der Stadtwerke Lehrte GmbH sein.
+                                                      – Seite 5 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 6 ===
+Gemeinsam mit den Kolleginnen und Kollegen der Stadtwerke Lehrte GmbH, dem Konzern Stadt Lehrte, den Kunden, den Marktpartnern und dem Aufsichtsrat der Stadtwerke Lehrte GmbH werden die Herausforderungen der Zukunft angegangen. Trotz steigender Risiken
+        und Herausforderungen werden die Stadtwerke Lehrte GmbH auch in der Zukunft Chancen nutzen, Risiken minimieren und als Infrastrukturdienstleister vor Ort ansprechbar für alle Belange rund um das Thema Energie sein. Ein offener Dialog mit allen Beteiligten,
+        das Erkennen von Chancen und Risiken, konstruktive Zusammenarbeit mit anderen Unternehmen, Fachkräften und Dienstleistern, sowie die Besinnung auf die regionale Stärke als Stadtwerk vor Ort wird dazu führen, dass die energiewirtschaftliche Zukunft in Lehrte
+        positiv gestaltet werden kann.
+        Lehrte, den 30. April 2026
+                                                       Stadtwerke Lehrte GmbH
+                                                         gez. Sommerburg
+                                                         Geschäftsführer
+
+                                             BILANZ  ZUM 31. DEZEMBER  2025
+
+                                                STADTWERKE  LEHRTE GMBH
+
+        AKTIVA
+                                                                                  31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        A. ANLAGEVERMÖGEN                                                        55.122.973,39 53.018.660,07
+        I. Immaterielle Vermögensgegenstände                                      327.381,85    200.252,55
+        1. Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an solchen Rechten und Werten 327.381,85 200.252,55
+        II. Sachanlagen                                                          54.475.627,72 51.643.345,65
+        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 12.531.207,71 12.775.406,87
+        2. Technische Anlagen und Maschinen                                      34.927.809,02 32.032.111,58
+        3. Andere Anlagen, Betriebs- und Geschäftsausstattung                    3.827.528,63  3.965.640,43
+        4. Geleistete Anzahlungen und Anlagen im Bau                             3.189.082,36  2.870.186,77
+        III. Finanzanlagen                                                        319.963,82   1.175.061,87
+        1. Beteiligungen                                                          272.000,00    272.000,00
+        2. Wertpapiere des Anlagevermögens                                         47.963,82    903.061,87
+        B. UMLAUFVERMÖGEN                                                        11.932.021,03 10.998.149,03
+        I. Vorräte                                                               1.512.020,52  1.568.394,50
+        1. Roh-, Hilfs- und Betriebsstoffe                                       1.336.204,83  1.359.066,26
+        2. Fertige Erzeugnisse und Waren                                          175.815,69    209.328,24
+        II. Forderungen und sonstige Vermögensgegenstände                        7.650.540,66  8.196.604,86
+
+                                                      – Seite 6 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 7 ===
+31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        1. Forderungen aus Lieferungen und Leistungen                            6.207.468,76  7.131.743,91
+        2. Forderungen gegen Gesellschafter                                        20.154,88     46.468,54
+        3. Sonstige Vermögensgegenstände                                         1.422.917,02  1.018.392,41
+        III. Kassenbestand, Bundesbankguthaben, Guthaben bei Kreditinstituten und Schecks 2.769.459,85 1.233.149,67
+        1. Kassenbestand                                                           10.963,24     15.290,42
+        2. Guthaben bei Kreditinstituten                                         2.758.496,61  1.217.859,25
+        C. RECHNUNGSABGRENZUNGSPOSTEN                                              75.093,79    101.891,41
+                                                                                 67.130.088,21 64.118.700,51
+        PASSIVA
+                                                                                  31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR           EUR
+        A. EIGENKAPITAL                                                          18.706.563,89 17.706.563,89
+        I. Gezeichnetes Kapital                                                  1.329.358,89  1.329.358,89
+        II. Kapitalrücklage                                                      11.558.740,64 10.558.740,64
+        III. Gewinnrücklagen                                                     5.818.464,36  5.818.464,36
+        B. SONDERPOSTEN FÜR ZUSCHÜSSE                                            2.256.229,41  2.424.973,63
+        I. Investitionszuschüsse                                                 2.256.229,41  2.424.973,63
+        C. RÜCKSTELLUNGEN                                                        14.591.416,76 14.930.065,25
+        1. Rückstellungen für Pensionen und ähnliche Verpflichtungen             10.209.482,27 10.885.526,19
+        2. Sonstige Rückstellungen                                               4.381.934,49  4.044.539,06
+        D. VERBINDLICHKEITEN                                                     31.575.878,15 29.057.097,74
+        1. Verbindlichkeiten gegenüber Kreditinstituten                          17.227.960,89 16.902.339,72
+        2. Verbindlichkeiten aus Lieferungen und Leistungen                      5.965.008,86  4.528.235,60
+        3. Verbindlichkeiten gegenüber Gesellschaftern                           3.519.399,89  2.807.638,25
+        4. Sonstige Verbindlichkeiten                                            4.863.508,51  4.818.884,17
+                                                                                 67.130.088,21 64.118.700,51
+                             GEWINN-  UND VERLUSTRECHNUNG     FÜR  DAS GESCHÄFTSJAHR   2025
+
+                                                      – Seite 7 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 8 ===
+2025          2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        1. Umsatzerlöse                                                          49.452.178,68 46.804.313,21
+        a) Umsatzerlöse                                                          50.765.067,03 47.987.417,43
+        b) abzgl. Stromsteuer und Erdgassteuer                                   -1.312.888,35 -1.183.104,22
+        2. Andere aktivierte Eigenleistungen                                      680.561,56    517.617,29
+        3. Gesamtleistung                                                        50.132.740,24 47.321.930,50
+        4. Sonstige betriebliche Erträge                                         1.859.023,61  1.260.265,23
+        5. Materialaufwand                                                       -32.256.748,54 -29.729.220,78
+        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren -15.110.317,82 -15.218.621,02
+        b) Aufwendungen für bezogene Leistungen                                  -17.146.430,72 -14.510.599,76
+        6. Rohergebnis                                                           19.735.015,31 18.852.974,95
+        7. Personalaufwand                                                       -7.731.428,59 -7.211.051,08
+        a) Löhne und Gehälter                                                    -6.184.405,84 -5.418.368,65
+        b) Soziale Abgaben und Aufwendungen für Altersversorgung und für Unterstützung -1.547.022,75 -1.792.682,43
+        8. Abschreibungen                                                        -3.286.890,49 -3.059.661,98
+        9. Sonstige betriebliche Aufwendungen                                    -5.394.652,13 -5.531.054,27
+        10. Betriebsergebnis                                                     3.322.044,10  3.051.207,62
+        11. Sonstige Zinsen und ähnliche Erträge                                   45.249,15     49.980,29
+        12. Zinsen und ähnliche Aufwendungen                                      -828.611,31   -837.094,67
+        13. Finanzergebnis                                                        -783.362,16   -787.114,38
+        14. Ergebnis nach Steuern                                                2.538.681,94  2.264.093,24
+        15. Sonstige Steuern                                                      -15.622,56    -19.170,63
+        16. Aufgrund von Gewinngemeinschaften, Gewinnabführungs- oder Teilgewinnabführungsverträgen abgeführte Gewinne -2.523.059,38 -2.244.922,61
+        17. Jahresüberschuss/-fehlbetrag                                             0,00          0,00
+                                         ANHANG   FÜR DAS  GESCHÄFTSJAHR   2025
+        A. Angaben zur Identifikation der Gesellschaft
+
+        Firma:                                         Stadtwerke Lehrte GmbH
+        Sitz:                                          Lehrte
+        Handelsregister:                               Amtsgericht Hildesheim HRB 35208
+
+                                                      – Seite 8 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 9 ===
+B. Allgemeine Hinweise
+        Der vorliegende Jahresabschluss wurde gemäß den §§ 242 ff. und §§ 264 ff. HGB, den ergänzenden Bestimmungen des Energiewirtschaftsgesetzes (EnWG) sowie nach den einschlägigen Vorschriften des GmbH-Gesetzes und des Gesellschaftsvertrages aufgestellt. Die
+        Stadtwerke Lehrte GmbH weist zum Abschlussstichtag die Größenmerkmale einer mittelgroßen Kapitalgesellschaft gemäß § 267 Abs. 2 HGB auf.
+        Die größenabhängigen Erleichterungen bei der Aufstellung des Anhangs wurden teilweise in Anspruch genommen.
+        Die Gesellschaft ist ein Energieversorgungsunternehmen. Die gesetzlichen Gliederungsschemata für die Bilanz und die Gewinn- und Verlustrechnung sind vornehmlich auf Industrie-, Handels- und Dienstleistungsunternehmen abgestellt. Um die Besonderheiten eines
+        Versorgungsunternehmens zu verdeutlichen, wurden die Gliederungsschemata in mehreren Posten erweitert und ergänzt. In der Bilanz (Anlagenspiegel) sind die technischen Anlagen auf die Posten „Verteilungsanlagen“ aufgespalten worden. Auf der Passivseite sind die
+        Posten „Investitionszuschüsse“ und „Erhaltene Baukostenzuschüsse“ zusätzlich eingefügt worden.
+        Die Vorschriften für die Rechnungslegung und interne Buchführung für Energieversorgungsunternehmen gemäß § 6b Abs. 3 des Energiewirtschaftsgesetzes (EnWG) sind beachtet. Die Zuordnung der in der Unbundling-Bilanz sowie der Unbundling-Gewinn- und Verlust-
+        rechnung ausgewiesenen Werte erfolgte weitestgehend direkt. Soweit Verteilungen notwendig waren, wurden verschiedene sachgerechte Verteilungsschlüssel (z. B. Anschaffungskosten, Umsatzschlüssel, Personalschlüssel etc.) angewandt. Durch diese Vorgehensweise
+        ist eine verursachungsgerechte Zuordnung gewährleistet.
+        Die Gewinn- und Verlustrechnung ist nach dem Gesamtkostenverfahren aufgestellt worden.
+        Um die Klarheit der Darstellung zu verbessern, wurden "davon-Vermerke" zu Posten der Bilanz sowie der Gewinn- und Verlustrechnung in den Anhang aufgenommen.
+        Aus dem gleichen Grunde wurden die Angaben zur Mitzugehörigkeit (§ 265 Abs. 3 HGB) zu anderen Posten der Bilanz ebenfalls im Anhang gemacht.
+        C. Angaben zu Bilanzierungs- und Bewertungsmethoden
+        Für die Aufstellung des Jahresabschlusses sind unverändert die nachfolgenden Bilanzierungs- und Bewertungsmethoden maßgebend.
+        Die entgeltlich erworbenen immateriellen Vermögensgegenstände sind zu Anschaffungskosten bewertet und um die lineare Abschreibung entsprechend der betriebsgewöhnlichen Nutzungsdauer vermindert.
+        Das Sachanlagevermögen ist zu Anschaffungs- bzw. Herstellungskosten angesetzt und, soweit abnutzbar, um planmäßige Abschreibungen vermindert. Die den planmäßigen Abschreibungen zugrunde liegenden Nutzungsdauern sind in Anlehnung an die in den steuerlichen
+        Abschreibungstabellen vorgegebenen Nutzungsdauern festgesetzt worden. Alle abnutzbaren Anlagegüter werden linear abgeschrieben.
+        Bei den Anschaffungskosten werden Anschaffungsnebenkosten und Anschaffungskostenminderungen berücksichtigt. Die Herstellungskosten der selbst erstellten Anlagen umfassen neben dem direkt zurechenbaren Fertigungsmaterial, den direkt zurechenbaren Fertigungs-
+        löhnen und Fremdleistungen auch Material- und Fertigungsgemeinkosten.
+        Soweit Investitionszuschüsse vereinnahmt wurden, wird hierfür der passivische Ansatz als "Sonderposten für Zuschüsse" gewählt.
+        Geringwertige Anlagegüter mit einem Einzelanschaffungswert von bis zu € 800,00 werden im Zugangsjahr aufwandswirksam erfasst und voll abgeschrieben.
+        Das Finanzanlagevermögen ist zu Anschaffungskosten bewertet. Soweit erforderlich, werden Abschreibungen vorgenommen.
+        Bei den Vorräten handelt es sich um Bau- und Installationsmaterialien sowie um fertige Erzeugnisse und Waren. Der Ansatz des Vorratsvermögens erfolgt zu Anschaffungskosten mittels Durchschnittswertermittlung.
+        Alle Forderungen und sonstige Vermögensgegenstände sind mit dem Nominalwert ausgewiesen. Erkennbare Einzelrisiken sind durch Einzelwertberichtigungen, das allgemeine Kreditrisiko ist durch eine Pauschalwertberichtigung berücksichtigt worden.
+        Der Kassenbestand sowie die Guthaben bei Kreditinstituten sind zum Nennwert angesetzt.
+        Für Ausgaben für Folgejahre wurden aktive Rechnungsabgrenzungsposten gebildet.
+        Das gezeichnete Kapital und Rücklagen sind zum Nennbetrag angesetzt. Diese entsprechen dem Gesellschaftsvertrag und der Eintragung in das Handelsregister.
+        Der Sonderposten für Zuschüsse ist mit dem noch nicht erfolgswirksam gewordenen Anteil bewertet.
+        Die Pensionsrückstellungen wurden auf der Grundlage von versicherungsmathematischen Berechnungen (PUC-Methode) auf Basis der „Richttafeln 2018 G“ (von Klaus Heubeck) ermittelt. Der Rechnungszins beträgt 1,9% und wurde gemäß § 253 Abs. 2 Satz 2 HGB
+        nach der Vereinfachungsregel ermittelt. Zusätzlich wurden zu erwartende Rentenanpassungen in Höhe von 1,02% und zu erwartende Entgeltanpassungen mit 1,02% berücksichtigt.
+        Bei den sonstigen bzw. den Steuerrückstellungen sind alle ungewissen Verbindlichkeiten und sonstigen erkennbaren Risiken mit dem Erfüllungsbetrag berücksichtigt. Soweit in den sonstigen Rückstellungen enthaltene Beträge eine Restlaufzeit von mehr als einem Jahr
+        haben, sind diese unter Berücksichtigung zu erwartender Kosten- und Preissteigerungen bewertet und unter Heranziehung des durchschnittlichen Marktzinssatzes der letzten sieben Jahre gemäß § 253 Abs. 2 HGB auf den Bilanzstichtag abgezinst.
+        Die Verbindlichkeiten werden mit den Erfüllungsbeträgen angesetzt.
+                                                      – Seite 9 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 10 ===
+D. Angaben und Erläuterungen zu den einzelnen Posten
+        I. Posten der Bilanz
+        1. Anlagevermögen
+        Die Entwicklung des Anlagevermögens des Geschäftsjahres geht aus dem Anlagenspiegel hervor.
+        2. Forderungen und sonstige Vermögensgegenstände
+        Die Forderungen aus Lieferungen und Leistungen sowie die sonstigen Vermögensgegenstände haben eine Restlaufzeit von bis zu einem Jahr.
+        Die Vermögensgegenstände, die dem Zugriff aller Gläubiger entzogen sind und ausschließlich der Erfüllung von Schulden aus Altersversorgungsverpflichtungen oder vergleichbaren langfristig fälligen Verpflichtungen dienen, sind mit diesen nach § 246 Abs. 2 Satz
+        2 HGB verrechnet.
+        3. Sonderposten für Zuschüsse
+        Unter den Sonderposten für Investitionszuschüsse erfolgt der Ausweis der von Kunden seit 2003 erhaltenen Ertragszuschüsse im Gas-, Strom-, Wasser-, Wärmebereich mit T€ 2.256 (Vorjahr: T€ 2.425). Diese Beträge werden mit dem durchschnittlichen Abschreibungssatz
+        der bezuschussten Anlagen aufgelöst.
+        4. Rückstellungen für Pensionen und ähnliche Verpflichtungen
+        Pensionsrückstellungen wurden direkt mit den Wertpapieren des Anlagevermögens verrechnet, soweit diese dem Zugriff anderer Gläubiger entzogen sind, weil sie der Erfüllung von Schulden aus Altersvorsorgeverpflichtungen dienen (§ 246 Abs. 2 Satz 2 HGB).
+        Aus Auf- und Abzinsungen der Verpflichtungen und aus dem verrechneten Deckungsvermögen sind Zinserträge in Höhe von T€ 1 mit Zinsaufwendungen in Höhe von T€ 209 saldiert worden. Der Saldo wird unter dem Posten „Zinsen und ähnliche Aufwendungen“
+        ausgewiesen.
+        Der Unterschiedsbetrag zwischen dem Betrag nach Maßgabe des entsprechenden durchschnittlichen Marktzinssatzes aus den vergangenen zehn Geschäftsjahren und dem Ansatz der Rückstellungen nach Maßgabe des entsprechenden durchschnittlichen Marktzinssatzes
+        aus den vergangenen sieben Geschäftsjahren gemäß § 253 Abs. 6 HGB beträgt T€ -315.
+        5. sonstige Rückstellungen
+        Die sonstigen Rückstellungen betreffen im Wesentlichen energiewirtschaftliche Verpflichtungen. Für die Abrechnung von Mehr- und Mindermengen sind T€ 2.115 zurückgestellt.
+        6. Verbindlichkeiten
+        Die Aufgliederung der Verbindlichkeiten ergibt sich aus dem nachfolgenden Verbindlichkeitenspiegel:
+                                                     bis zu 1 Jahr über ein Jahr davon mehr als fünf Jahre Gesamt
+                                                           .             .             .            .
+        Art der Verbindlichkeit                         in T€         in T€         in T€         in T€
+        Verbindlichkeiten gegenüber Kreditinstituten    1.858         15.370        9.042         17.228
+        Vorjahr                                         1.681         15.221        8.359         16.902
+        Verbindlichkeiten aus Lieferungen und Leistungen 5.965         0,00          0,00         5.965
+        Vorjahr                                         4.528          0,00          0,00         4.528
+        Verbindlichkeiten gegenüber Gesellschaftern     3.519          0,00          0,00         3.519
+        Vorjahr                                         2.808          0,00          0,00         2.808
+        sonstige Verbindlichkeiten                      4.864          0,00          0,00         4.864
+        Vorjahr                                         4.819          0,00          0,00         4.819
+        Summe                                           16.206        15.370        9.042         31.576
+        Vorjahr                                         13.836        15.221        8.359         29.057
+                                                      – Seite 10 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 11 ===
+Die Verbindlichkeiten gegenüber Kreditinstituten sind in Höhe von T€ 8.000 durch Grundpfandrechte besichert.
+        Der unter dem Posten Verbindlichkeiten aus Lieferungen und Leistungen ausgewiesene Betrag ist teilweise durch üblichen Eigentumsvorbehalt von Lieferanten abgesichert.
+        In den sonstigen Verbindlichkeiten sind Verbindlichkeiten aus Steuern in Höhe von T€ 553 (Vorjahr: T€ 769) enthalten.
+        II. Posten der Gewinn- und Verlustrechnung
+        1. Umsatzerlöse
+                                                                                     2025          2024
+                                                                                       .            .
+                                                                                    TEUR          TEUR
+        Stromversorgung                                                             28.784        26.161
+        Gasversorgung                                                               24.949        20.638
+        Wasserversorgung                                                            3.233         3.091
+        Messstellenbetrieb Stromnetz                                                 346           317
+        Wärme                                                                       1.409         1.358
+        Zusätzliche Aktivitäten                                                       54           273
+                                                                                    58.776        51.838
+        Abzüglich interner Erlöse                                                   8.011         3.851
+        Abzüglich Stromsteuer                                                        467           396
+        Abzüglich Energiesteuer                                                      845           787
+        Umsatzerlöse                                                                49.452        46.804
+        2. sonstige betriebliche Erträge
+        Die sonstigen betrieblichen Erträge beinhalten Erträge aus der Auflösung von Rückstellungen sowie sonstige übrige betriebliche Erträge.
+        3. Materialaufwand
+        In den Aufwendungen für Roh-, Hilfs- und Betriebsstoffe sind der Strom-, Gas- und Wasserbezug sowie Aufwendungen für bezogene Leistungen enthalten.
+        4. Personalaufwand
+        In den Personalaufwendungen sind Aufwendungen für die Altersversorgung in Höhe von T€ 370 (Vorjahr: T€ 756) enthalten.
+        5. sonstige betriebliche Aufwendungen
+        In den sonstigen betrieblichen Aufwendungen sind u.a. Rechts- und Beratungskosten, Mieten, Gebühren und Beiträge, Versicherungsprämien, Dienstleistungen und allgemeine Verwaltungskosten enthalten. Die Konzessionsabgabe beläuft sich auf T€ 1.704.
+        6. Zinsen und ähnliche Aufwendungen
+        In den Zinsaufwendungen sind Aufwendungen aus der Aufzinsung der Pensionsrückstellungen in Höhe von T€ 210 (Vorjahr: T€ 191) enthalten. Diese werden mit Zinserträgen in Höhe von T€ 45 verrechnet.
+        7. sonstige Steuern
+        Die sonstigen Steuern resultieren im Wesentlichen aus der Grundsteuer und aus KFZ-Steuern.
+        E. Sonstige Pflichtangaben
+
+                                                      – Seite 11 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 14 ===
+Auf die Angabe der Gesamtbezüge der Geschäftsführung i.S.v. § 285 Nr. 9 a HGB wird unter Bezug auf § 286 Abs. 4 HGB verzichtet.
+        Die Vergütungen an den Aufsichtsrat betragen für das Geschäftsjahr € 28.050.
+
+                                               V. Ergebnisverwendungsvorschlag
+
+        Das im Geschäftsjahr 2025 ausgewiesene Jahresergebnis in Höhe von € 2.523.059,38 wird vollständig gemäß Ergebnisabführungsvertrag an die Lehrter Beteiligungsgesellschaft mbH abgeführt.
+
+        Lehrte 30. April 2026
+                                                       Stadtwerke Lehrte GmbH
+                                                    gez. Björn Sommerburg, Geschäftsführer
+                                                    ANSCHAFFUNGS- UND HERSTELLUNGSKOSTEN
+                                        01.01.2025     Zugänge     Umbuchungen     Abgänge      31.12.2025
+                                             .             .             .             .            .
+                                           EUR           EUR           EUR           EUR          EUR
+        I. IMMATERIELLE VERMÖGENSGE-
+        GENSTÄNDE
+        1. Entgeltlich erworbene Konzessionen, ge- 1.800.005,66 314.806,60 0,00      0,00      2.114.812,26
+        werbliche Schutzrechte und ähnliche Rechte
+        und Werte sowie Lizenzen an solchen Rech-
+        ten und Werten
+                                        1.800.005,66  314.806,60       0,00          0,00      2.114.812,26
+        II. SACHANLAGEN
+        1. Grundstücke, grundstücksgleiche Rech- 15.711.817,11 91.690,35 48.454,36 8.212,09    15.843.749,73
+        te und Bauten einschließlich der Bauten auf
+        fremden Grundstücken
+        2. Technische Anlagen und Maschinen
+        a) Gasverteilungsanlagen       26.818.568,82  462.868,73     50.646,27      579,73     27.331.504,09
+        b) Wasserverteilungsanlagen    12.285.284,88  374.812,41     58.626,45     23.046,36   12.695.677,38
+        c) Strom- und Wärmeversorgungsanlagen 2.439.273,30 36.968,09 2.901,48        0,00      2.479.142,87
+        d) Stromverteilungsanlagen     23.682.282,00  2.904.133,20  1.186.579,85     0,00      27.772.995,05
+                                       65.225.409,00  3.778.782,43  1.298.754,05   23.626,09   70.279.319,39
+        3. Andere Anlagen, Betriebs- und Geschäfts- 8.693.412,25 399.100,66 0,00   4.672,00    9.087.840,91
+        ausstattung
+        4. Geleistete Anzahlungen und Anlagen im 2.870.186,77 1.666.104,00 -1.347.208,41 0,00  3.189.082,36
+        Bau
+                                       92.500.825,13  5.935.677,44     0,00        36.510,18   98.399.992,39
+                                                      – Seite 14 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 15 ===
+ANSCHAFFUNGS- UND HERSTELLUNGSKOSTEN
+                                        01.01.2025     Zugänge     Umbuchungen     Abgänge      31.12.2025
+                                             .             .             .             .            .
+                                           EUR           EUR           EUR           EUR          EUR
+        III. FINANZANLAGEN
+        1. Beteiligungen
+        a) Energiegenossenschaft Lehrte Sehnde eG 250.000,00 0,00      0,00          0,00       250.000,00
+        b) Harzwasser - Kommunale Wasserversor- 22.000,00 0,00         0,00          0,00        22.000,00
+        gung GmbH
+                                        272.000,00       0,00          0,00          0,00       272.000,00
+        2. Wertpapiere des Anlagevermögens 903.061,87  30.638,87    -885.736,92      0,00        47.963,82
+                                        1.175.061,87   30.638,87    -885.736,92      0,00       319.963,82
+                                       95.475.892,66  6.281.122,91  -885.736,92    36.510,18  100.834.768,47
+                                                                    ABSCHREIBUNGEN
+                                                      01.01.2025     Zugänge       Abgänge      31.12.2025
+                                                           .             .             .            .
+                                                         EUR           EUR           EUR          EUR
+        I. IMMATERIELLE VERMÖGENSGEGENSTÄNDE
+        1. Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und 1.599.753,11 187.677,30 0,00 1.787.430,41
+        Werte sowie Lizenzen an solchen Rechten und Werten
+                                                      1.599.753,11  187.677,30       0,00      1.787.430,41
+        II. SACHANLAGEN
+        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden 2.936.410,23 383.694,87 7.563,09 3.312.542,01
+        Grundstücken
+        2. Technische Anlagen und Maschinen
+        a) Gasverteilungsanlagen                     18.418.993,38  684.959,18      491,23     19.103.461,33
+        b) Wasserverteilungsanlagen                   8.225.765,57  293.775,13     19.601,68   8.499.939,02
+        c) Strom- und Wärmeversorgungsanlagen         1.284.938,39  151.402,89       0,00      1.436.341,28
+        d) Stromverteilungsanlagen                    5.263.601,09  1.048.168,66     0,00      6.311.769,75
+                                                     33.193.298,43  2.178.305,86   20.092,91   35.351.511,38
+        3. Andere Anlagen, Betriebs- und Geschäftsausstattung 4.727.771,82 537.212,46 4.672,00 5.260.312,28
+        4. Geleistete Anzahlungen und Anlagen im Bau     0,00          0,00          0,00          0,00
+                                                     40.857.480,48  3.099.213,19   32.328,00   43.924.365,67
+        III. FINANZANLAGEN
+        1. Beteiligungen
+        a) Energiegenossenschaft Lehrte Sehnde eG        0,00          0,00          0,00          0,00
+        b) Harzwasser - Kommunale Wasserversorgung GmbH  0,00          0,00          0,00          0,00
+                                                      – Seite 15 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 16 ===
+ABSCHREIBUNGEN
+                                                      01.01.2025     Zugänge       Abgänge      31.12.2025
+                                                           .             .             .            .
+                                                         EUR           EUR           EUR          EUR
+                                                         0,00          0,00          0,00          0,00
+        2. Wertpapiere des Anlagevermögens               0,00          0,00          0,00          0,00
+                                                         0,00          0,00          0,00          0,00
+                                                     42.457.233,59  3.286.890,49   32.328,00   45.711.796,08
+                                                                                  NETTOBUCHWERTE
+                                                                                  31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        I. IMMATERIELLE VERMÖGENSGEGENSTÄNDE
+        1. Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an solchen Rechten und Werten 327.381,85 200.252,55
+                                                                                  327.381,85    200.252,55
+        II. SACHANLAGEN
+        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 12.531.207,72 12.775.406,88
+        2. Technische Anlagen und Maschinen
+        a) Gasverteilungsanlagen                                                 8.228.042,76  8.399.575,44
+        b) Wasserverteilungsanlagen                                              4.195.738,36  4.059.519,31
+        c) Strom- und Wärmeversorgungsanlagen                                    1.042.801,59  1.154.334,91
+        d) Stromverteilungsanlagen                                               21.461.225,30 18.418.680,91
+                                                                                 34.927.808,01 32.032.110,57
+        3. Andere Anlagen, Betriebs- und Geschäftsausstattung                    3.827.528,63  3.965.640,43
+        4. Geleistete Anzahlungen und Anlagen im Bau                             3.189.082,36  2.870.186,77
+                                                                                 54.475.626,72 51.643.344,65
+        III. FINANZANLAGEN
+        1. Beteiligungen
+        a) Energiegenossenschaft Lehrte Sehnde eG                                 250.000,00    250.000,00
+        b) Harzwasser - Kommunale Wasserversorgung GmbH                            22.000,00     22.000,00
+                                                                                  272.000,00    272.000,00
+        2. Wertpapiere des Anlagevermögens                                         47.963,82    903.061,87
+                                                                                  319.963,82   1.175.061,87
+                                                                                 55.122.972,39 53.018.659,07
+                                        Tätigkeitsbilanz Gasverteilung gemäß § 6b Abs. 3 EnWG
+                                                      – Seite 16 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 17 ===
+AKTIVA
+                                                                                  31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        A. Anlagevermögen
+        I. Immaterielle Vermögensgegenstände
+        Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an solchen Rechten und Werten 111.557,23 76.414,67
+        II. Sachanlagen
+        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 4.080.076,66 4.143.007,99
+        2. Technische Anlagen und Maschinen einschließlich Verteilungsanlagen    8.190.786,12  8.398.607,90
+        3. Andere Anlagen, Betriebs- und Geschäftsausstattung                    1.207.148,69  1.285.438,70
+        4. Geleistete Anzahlungen und Anlagen im Bau                              179.959,65    191.368,67
+                                                                                 13.657.971,11 14.018.423,26
+        III. Finanzanlagen
+        Wertpapiere des Anlagevermögens                                            46.835,52    318.230,21
+                                                                                 13.816.363,86 14.413.068,14
+        B. Umlaufvermögen
+        I. Vorräte
+        1. Roh-, Hilfs- und Betriebsstoffe                                        158.927,42    143.385,82
+        2. Fertige Erzeugnisse und Waren                                           33.817,40     87.139,75
+                                                                                  192.744,82    230.525,57
+        II. Forderungen und sonstige Vermögensgegenstände
+        1. Forderungen aus Lieferungen und Leistungen                             717.298,95    283.368,15
+        2. Forderungen gegen Gesellschafter                                         -687,65      -2.562,59
+        3. Sonstige Vermögensgegenstände                                           86.360,57     60.248,11
+        4. Kapitalausgleichsposten                                                802.971,88    341.053,66
+        III. Kassenbestand und Guthaben bei Kreditinistuten
+                                                                                  995.716,70    571.579,23
+        C. Rechnungsabgrenzungsposten                                              25.266,97     32.835,77
+                                                                                 14.837.347,53 15.017.483,14
+        PASSIVA
+                                                                                  31.12.2025    31.12.2025
+                                                                                       .            .
+                                                                                     EUR           EUR
+        A. Eigenkapital
+        I. Gezeichnetes Kapital                                                   300.943,19    314.004,41
+                                                      – Seite 17 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 18 ===
+31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        II. Kapitalrücklage                                                      2.616.693,14  2.494.052,67
+        III. Gewinnrücklagen
+        1. Andere Gewinnrücklagen                                                1.317.196,76  1.374.364,34
+                                                                                 4.234.833,09  4.182.421,42
+        B. Sonderposten für Zuschüsse
+        1. Investitionszuschüsse                                                  861.969,89    928.161,89
+        2. Erhaltene Baukostenzuschüsse
+                                                                                  861.969,89    928.161,89
+        C. Rückstellungen
+        1. Rückstellungen für Pensionen und ähnliche Verpflichtungen             2.705.217,82  2.869.305,07
+        2. Sonstige Rückstellungen                                               1.174.283,48   808.069,47
+                                                                                 3.879.501,31  3.677.374,54
+        D. Verbindlichkeiten
+        1. Verbindlichkeiten gegenüber Kreditinstituten                          3.883.020,31  3.992.457,72
+        2. Verbindlichkeiten aus Lieferungen und Leistungen                      1.078.498,65   615.447,50
+        3. Verbindlichkeiten gegenüber Gesellschaftern                            182.288,11     19.380,92
+        4. Sonstige Verbindlichkeiten                                             298.536,44    546.596,40
+        5. Kapitalausgleichsposten                                                418.699,73   1.055.642,75
+                                                                                 5.861.043,24  6.229.525,29
+                                                                                 14.837.347,53 15.017.483,14
+                               Tätigkeiten Gewinn- und Verlustrechnung Gasverteilung gemäß § 6 Abs. 3 EnWG
+                                                                                   2025,00       Vorjahr
+                                                                                       .            .
+                                                                                     EUR          EUR
+        1. Umsatzerlöse                                                          8.693.367,98  6.026.197,39
+        davon interne Erlöse EUR 2.353.267,11 (Vorjahr: EUR 4.907.236,92)
+        abzüglich Stromsteuer und Erdgassteuer
+        2. Aktivierte Eigenleistungen                                             108.473,47    158.684,75
+        3. Sonstige betriebliche Erträge                                           58.963,35   1.109.687,64
+                                                                                 8.860.804,80  7.294.569,78
+        4. Materialaufwand
+                                                      – Seite 18 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 19 ===
+2025,00       Vorjahr
+                                                                                       .            .
+                                                                                     EUR          EUR
+        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren 1.403.608,44 727.267,48
+        b) Aufwendungen für bezogene Leistungen                                  2.083.668,05  1.514.193,18
+                                                                                 3.487.276,49  2.241.460,66
+                                                                                 5.373.528,32  5.053.109,12
+        5. Personalaufwand
+        a) Löhne und Gehälter                                                    1.638.945,30  1.417.049,07
+        b) Soziale Abgaben und Aufwendungen für Altersversorgung und Unterstützung 409.956,79   472.531,39
+                                                                                 2.048.902,09  1.889.580,46
+                                                                                 3.324.626,23  3.163.528,66
+        6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen 964.655,66 937.113,87
+        7. Sonstige betriebliche Aufwendungen                                    1.707.673,04  2.013.440,58
+        8. Sonstige Zinsen und ähnliche Erträge                                   -23.092,16    -20.401,68
+        9. Zinsen und ähnliche Aufwendungen                                       241.314,33    183.211,66
+        10. Ergebnis nach Steuern                                                 434.075,36     50.164,23
+        11. Sonstige Steuern                                                       4.236,07      6.669,69
+                                                                                  429.839,29     43.494,53
+        12. Aufgrund eines Gewinnabführungsvertrages abgefüherter Gewinn / erhaltener Verlust -429.839,29 -43.494,53
+        13. Jahresüberschuss
+                  Ergänzende Angaben zur Rechnungslegung nach § 6b Abs. 3 EnWG für die Gasverteilung für das Geschäftsjahr 2025
+                                                    der Stadtwerke Lehrte
+
+        Lehrte
+        1. Allgemein
+        Gemäß § 6b Abs. 3 EnWG und § 3 Abs. 4 Satz 2 MsbG haben Unternehmen, die i. S. v. § 3 Nr. 38 EnWG zu einem vertikal integrierten Energieversorgungsunternehmen verbunden sind, mit der Erstellung des Jahresabschlusses für jeden der genannten Tätigkeitsbereiche
+        intern jeweils eine den für Kapitalgesellschaften geltenden handelsrechtlichen Vorschriften entsprechende Bilanz und Gewinn- und Verlustrechnung aufzustellen. Gem. § 6b Abs. 3 Satz 7 EnWG sind dabei in der Rechnungslegung die Regeln der Zuordnung einschließlich
+        der angewandten Abschreibungsmethoden anzugeben.
+        In der Stadtwerke Lehrte GmbH muss deshalb für folgende Tätigkeiten eine separate Rechnungslegung in Form getrennter Konten erfolgen und ein Tätigkeitsabschluss aufgestellt werden:
+        1. Gasverteilung
+        2. Stromverteilung
+        3. Messstellenbetrieb
+
+                                                      – Seite 19 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 20 ===
+Für andere Tätigkeiten im Sinne der Bestimmungen des § 6b EnWG
+        3. innerhalb des Gassektors
+        4. innerhalb des Elektrizitätssektors (inkl. Messstellenbetrieb)
+        5. außerhalb des Gas- und Elektrizitätssektors
+        müssen ebenfalls getrennte Konten geführt werden.
+        Den Tätigkeiten außerhalb des Gas- und Elektrizitätssektors werden folgende Tätigkeiten der Stadtwerke Lehrte GmbH zugeordnet: Wasserversorgung, Strom- und Wärmeerzeugung (inkl. Contracting) sowie sonstige Aktivitäten.
+        2. Angaben zu einzelnen Posten
+        Alle Forderungen haben Laufzeiten von unter einem Jahr.
+        Unter den Verbindlichkeiten gegenüber Kreditinstituten werden Verbindlichkeiten mit Laufzeiten bis zu einem Jahr von T€ 396 (Vorjahr: T€ 397) und mit Laufzeiten von über einem Jahr von T€ 5.033 (Vorjahr: T€ 3.595), davon über 5 Jahre von T€ 2.047 (Vorjahr:
+        T€ 1.975) ausgewiesen. Alle anderen Verbindlichkeiten haben Restlaufzeiten von bis zu einem Jahr.
+        Unter den sonstigen Verbindlichkeiten werden Verbindlichkeiten aus Steuern in Höhe von T€ 340 (Vorjahr: T€ 397) und in Höhe von T€ -1 (Vorjahr: T€ -1) Verbindlichkeiten im Rahmen der sozialen Sicherheit ausgewiesen.
+        Unter dem Personalaufwand werden Aufwendungen für Altersversorgung in Höhe von T€ 98 (Vorjahr: T€ 199), ausgewiesen.
+        3. Zuordnungsregeln und Abschreibungsmethoden
+        Pflichtangaben in den Erläuterungen zur Bilanz und Gewinn- und Verlustrechnung sind nach § 6b Abs. 3 S. 7 EnWG die Regeln / Methoden (Direktzuordnung oder Schlüsselung) einschl. Abschreibungsmethoden, nach denen die Aktiv- und Passivposten sowie die
+        Aufwendungen und Erträge den Konten zugewiesen werden.
+        Die Abschreibungsmethoden sind im Jahresabschluss der Stadtwerke Lehrte GmbH beschrieben.
+        Die Regeln und Methoden der Zuordnung von Geschäftsvorfällen/Konten zu den einzelnen Tätigkeiten sind folgende:
+        In den Bilanzen sowie in den Gewinn- und Verlustrechnungen erfolgt im Regelfall eine direkte Zuordnung auf die Tätigkeiten. Lediglich in Fällen, in denen nur ein mittelbarer Sachbezug zu den einzelnen Tätigkeiten vorliegt oder die weitere Aufteilung der Konten mit
+        unvertretbar hohem Aufwand verbunden gewesen wäre, wird die Zuordnung durch Schlüsselung auf der Basis sachgerechter Bezugsgrößen wie z. B. Umsatz- oder Personalkosten, Anlagenbuchwerte oder Anzahl Eingangsrechnungen vorgenommen. Der Bilanzausgleich
+        der Tätigkeiten erfolgt in den Posten „Sonstige Vermögensgegenstände“ und „Sonstige Verbindlichkeiten“.
+        Lehrte, den 30. April 2026
+                                                       Stadtwerke Lehrte GmbH
+
+                                                    gez. Björn Sommerburg, Geschäftsführer
+                                       Tätigkeitsbilanz Stromverteilung gemäß § 6b Abs. 3 EnWG
+
+        AKTIVA
+                                                                                  31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        A. Anlagevermögen
+        I. Immaterielle Vermögensgegenstände
+        Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an solchen Rechten und Werten 127.534,15 50.001,52
+
+                                                      – Seite 20 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 21 ===
+31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        II. Sachanlagen
+        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 5.583.603,55 5.720.303,12
+        2. Technische Anlagen und Maschinen einschließlich Verteilungsanlagen    20.189.128,25 17.243.373,16
+        3. Andere Anlagen, Betriebs- und Geschäftsausstattung                    1.476.300,30  1.503.438,34
+        4. Geleistete Anzahlungen und Anlagen im Bau                             2.587.439,89  2.432.477,28
+                                                                                 29.836.471,99 26.899.591,89
+        III. Finanzanlagen
+        Wertpapiere des Anlagevermögens                                            15.036,42    509.219,39
+                                                                                 29.979.042,55 27.458.812,79
+        B. Umlaufvermögen
+        I. Vorräte
+        1. Roh-, Hilfs- und Betriebsstoffe                                       1.026.433,92  1.086.171,89
+        2. Fertige Erzeugnisse und Waren                                           4.066,00      30.968,28
+                                                                                 1.030.499,92  1.117.140,17
+        II. Forderungen und sonstige Vermögensgegenstände
+        1. Forderungen aus Lieferungen und Leistungen                            1.102.472,33  4.979.923,28
+        2. Forderungen gegen Gesellschafter                                        -7.822,35    -11.569,42
+        3. Sonstige Vermögensgegenstände                                          232.559,21    129.972,29
+                                                                                 1.327.209,19  5.098.326,15
+        III. Kassenbestand und Guthaben bei Kreditinistuten
+                                                                                 2.357.709,11  6.215.466,32
+        C. Rechnungsabgrenzungsposten                                              34.039,86     54.906,62
+                                                                                 32.370.791,53 33.729.185,74
+        PASSIVA
+                                                                                  31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR           EUR
+        A. Eigenkapital
+        I. Gezeichnetes Kapital                                                   682.896,98    679.316,22
+        II. Kapitalrücklage                                                      5.937.771,30  5.395.626,28
+        III. Gewinnrücklagen
+        1. Andere Gewinnrücklagen                                                2.988.968,42  2.973.295,80
+                                                                                 9.609.636,70  9.048.238,30
+                                                      – Seite 21 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 22 ===
+31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        B. Sonderposten für Zuschüsse
+        1. Investitionszuschüsse                                                  851.272,60    987.704,05
+                                                                                  851.272,60    987.704,05
+        C. Rückstellungen
+        1. Rückstellungen für Pensionen und ähnliche Verpflichtungen             4.925.934,79  4.953.669,76
+        2. Sonstige Rückstellungen                                               2.826.334,67  2.912.411,63
+                                                                                 7.752.269,46  7.866.081,39
+        D. Verbindlichkeiten
+        1. Verbindlichkeiten gegenüber Kreditinstituten                          8.811.307,02  8.637.271,38
+        2. Verbindlichkeiten aus Lieferungen und Leistungen                      3.454.502,34  2.305.279,09
+        3. Verbindlichkeiten gegenüber Gesellschaftern                              -238,76       -238,76
+        4. Sonstige Verbindlichkeiten                                             941.931,70   1.390.020,26
+        5. Kapitalausgleichsposten                                                950.110,47   3.494.830,03
+                                                                                 14.157.612,77 15.827.162,00
+                                                                                 32.370.791,53 33.729.185,74
+                              Tätigkeiten Gewinn- und Verlustrechnung Stromverteilung gemäß § 6 Abs. 3 EnWG
+                                                                                   2025,00       Vorjahr
+                                                                                       .            .
+                                                                                     EUR          EUR
+        1. Umsatzerlöse                                                          22.452.725,03 20.551.191,34
+        davon interne Erlöse EUR 2.511.155,38 (Vorjahr: EUR 2.526.894,03)
+        abzüglich Stromsteuer und Erdgassteuer
+        2. Aktivierte Eigenleistungen                                             343.369,47    247.115,34
+        3. Sonstige betriebliche Erträge                                         1.097.955,05   160.699,28
+                                                                                 23.894.049,55 20.959.005,96
+        4. Materialaufwand
+        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren 1.690.630,62 863.078,96
+        b) Aufwendungen für bezogene Leistungen                                  14.631.741,49 12.697.500,33
+                                                                                 16.322.372,11 13.560.579,29
+                                                                                 7.571.677,44  7.398.426,67
+        5. Personalaufwand
+                                                      – Seite 22 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 23 ===
+2025,00       Vorjahr
+                                                                                       .            .
+                                                                                     EUR          EUR
+        a) Löhne und Gehälter                                                    2.983.825,83  2.446.352,39
+        b) Soziale Abgaben und Aufwendungen für Altersversorgung und Unterstützung 746.421,01   815.794,90
+                                                                                 3.730.246,84  3.262.147,29
+                                                                                 3.841.430,60  4.136.279,38
+        6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen 1.567.242,40 1.400.827,43
+        7. Sonstige betriebliche Aufwendungen                                    3.010.625,06  2.915.076,89
+        8. Sonstige Zinsen und ähnliche Erträge                                    -2.886,52     -2.550,21
+        9. Zinsen und ähnliche Aufwendungen                                       454.973,31    368.897,06
+        10. Ergebnis nach Steuern                                                -1.197.429,86  -545.971,78
+        11. Sonstige Steuern                                                       8.906,21      9.786,22
+                                                                                 -1.197.429,86  -555.758,00
+        12. Aufgrund eines Gewinnabführungsvertrages abgefüherter
+        Gewinn / erhaltener Verlust                                              1.197.429,86   555.758,00
+        13. Jahresüberschuss
+                  Ergänzende Angaben zur Rechnungslegung nach § 6b Abs. 3 EnWG für die Stromverteilung für das Geschäftsjahr 2025
+                                                    der Stadtwerke Lehrte
+
+        Lehrte
+        1. Allgemein
+        Gemäß § 6b Abs. 3 EnWG und § 3 Abs. 4 Satz 2 MsbG haben Unternehmen, die i. S. v. § 3 Nr. 38 EnWG zu einem vertikal integrierten Energieversorgungsunternehmen verbunden sind, mit der Erstellung des Jahresabschlusses für jeden der genannten Tätigkeitsbereiche
+        intern jeweils eine den für Kapitalgesellschaften geltenden handelsrechtlichen Vorschriften entsprechende Bilanz und Gewinn- und Verlustrechnung aufzustellen. Gem. § 6b Abs. 3 Satz 7 EnWG sind dabei in der Rechnungslegung die Regeln der Zuordnung einschließlich
+        der angewandten Abschreibungsmethoden anzugeben.
+        In der Stadtwerke Lehrte GmbH muss deshalb für folgende Tätigkeiten eine separate Rechnungslegung in Form getrennter Konten erfolgen und ein Tätigkeitsabschluss aufgestellt werden:
+        1. Gasverteilung
+        2. Stromverteilung
+        3. Messstellenbetrieb
+        Für andere Tätigkeiten im Sinne der Bestimmungen des § 6b EnWG
+        3. innerhalb des Gassektors
+        4. innerhalb des Elektrizitätssektors (inkl. Messstellenbetrieb)
+
+                                                      – Seite 23 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 24 ===
+5. außerhalb des Gas- und Elektrizitätssektors
+        müssen ebenfalls getrennte Konten geführt werden.
+        Den Tätigkeiten außerhalb des Gas- und Elektrizitätssektors werden folgende Tätigkeiten der Stadtwerke Lehrte GmbH zugeordnet: Wasserversorgung, Strom- und Wärmeerzeugung (inkl. Contracting) sowie sonstige Aktivitäten.
+        2. Angaben zu einzelnen Posten
+        Alle Forderungen haben Laufzeiten von unter einem Jahr.
+        Unter den Verbindlichkeiten gegenüber Kreditinstituten werden Verbindlichkeiten mit Laufzeiten bis zu einem Jahr von T€ 899 (Vorjahr: T€ 859) und mit Laufzeiten von über einem Jahr von T€ 11.421 (Vorjahr: T€ 7.778), davon über 5 Jahre von T€ 4.645 (Vorjahr:
+        T€ 4.272) ausgewiesen. Alle anderen Verbindlichkeiten haben Restlaufzeiten von bis zu einem Jahr.
+        Unter den sonstigen Verbindlichkeiten werden Verbindlichkeiten aus Steuern in Höhe von T€ 188 (Vorjahr: T€ 343) und in Höhe von T€ 4 (Vorjahr: T€ 0) Verbindlichkeiten im Rahmen der sozialen Sicherheit ausgewiesen.
+        Unter dem Personalaufwand werden Aufwendungen für Altersversorgung in Höhe von T€ 178 (Vorjahr: T€ 344), ausgewiesen.
+        3. Zuordnungsregeln und Abschreibungsmethoden
+        Pflichtangaben in den Erläuterungen zur Bilanz und Gewinn- und Verlustrechnung sind nach § 6b Abs. 3 S. 7 EnWG die Regeln / Methoden (Direktzuordnung oder Schlüsselung) einschl. Abschreibungsmethoden, nach denen die Aktiv- und Passivposten sowie die
+        Aufwendungen und Erträge den Konten zugewiesen werden.
+        Die Abschreibungsmethoden sind im Jahresabschluss der Stadtwerke Lehrte GmbH beschrieben.
+        Die Regeln und Methoden der Zuordnung von Geschäftsvorfällen/Konten zu den einzelnen Tätigkeiten sind folgende:
+        In den Bilanzen sowie in den Gewinn- und Verlustrechnungen erfolgt im Regelfall eine direkte Zuordnung auf die Tätigkeiten. Lediglich in Fällen, in denen nur ein mittelbarer Sachbezug zu den einzelnen Tätigkeiten vorliegt oder die weitere Aufteilung der Konten mit
+        unvertretbarem hohem Aufwand verbunden gewesen wäre, wird die Zuordnung durch Schlüsselung auf der Basis sachgerechter Bezugsgrößen wie z. B. Umsatz- oder Personalkosten, Anlagenbuchwerte oder Anzahl Eingangsrechnungen vorgenommen. Der Bilanzausgleich
+        der Tätigkeiten erfolgt in den Posten „Sonstige Vermögensgegenstände“ und „Sonstige Verbindlichkeiten“.
+        Lehrte, den 30. April 2026
+                                                       Stadtwerke Lehrte GmbH
+                                                    gez. Björn Sommerburg, Geschäftsführer
+
+                                      Tätigkeitsbilanz Messstellenbetrieb gemäß § 6b Abs. 3 EnWG
+
+        AKTIVA
+                                                                                  31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        A. Anlagevermögen
+        I. Immaterielle Vermögensgegenstände
+        Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an solchen Rechten und Werten 9.471,86 98,19
+        II. Sachanlagen
+        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 138.621,57 145.996,39
+        1. Technische Anlagen und Maschinen einschließlich Verteilungsanlagen    1.272.059,63  1.175.277,90
+        2. Andere Anlagen, Betriebs- und Geschäftsausstattung                      30.154,32     32.796,66
+                                                      – Seite 24 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 25 ===
+31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        3. Geleistete Anzahlungen und Anlagen im Bau                              120.485,25    121.865,73
+                                                                                 1.561.320,78  1.475.936,67
+        III. Finanzanlagen
+        Wertpapiere des Anlagevermögens                                           -23.615,78     2.304,81
+                                                                                 1.547.176,86  1.478.339,67
+        B. Umlaufvermögen
+        I. Vorräte
+        1. Roh-, Hilfs- und Betriebsstoffe                                                        -169,90
+        2. Fertige Erzeugnisse und Waren                                          129.961,88     81.482,09
+                                                                                  129.961,88     81.312,19
+        II. Forderungen und sonstige Vermögensgegenstände
+        1. Forderungen aus Lieferungen und Leistungen                              25.248,43    258.934,30
+        2. Forderungen gegen Gesellschafter                                         -101,13       -185,35
+        3. Sonstige Vermögensgegenstände                                          206.536,88      -862,22
+                                                                                  231.684,18    257.886,73
+        III. Kassenbestand und Guthaben bei Kreditinistuten
+                                                                                  361.646,06    339.198,92
+        C. Rechnungsabgrenzungsposten                                               23,37         363,37
+                                                                                 1.908.846,29  1.817.901,96
+        PASSIVA
+                                                                                  31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR           EUR
+        A. Eigenkapital
+        I. Gezeichnetes Eigenkapital                                               56.521,02     53.391,44
+        II. Kapitalrücklage                                                       491.448,76    424.073,87
+        III. Gewinnrücklagen
+        1. Andere Gewinnrücklagen                                                 247.386,56    233.688,73
+                                                                                  795.356,33    711.154,04
+        C. Rückstellungen
+        1. Rückstellungen für Pensionen und ähnliche Verpflichtungen              258.372,16    293.361,56
+        2. Sonstige Rückstellungen                                                 30.680,88     26.180,63
+                                                                                  289.053,04    319.542,19
+                                                      – Seite 25 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 26 ===
+31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        D. Verbindlichkeiten
+        1. Verbindlichkeiten gegenüber Kreditinstituten                           729.281,35    678.853,74
+        2. Verbindlichkeiten aus Lieferungen und Leistungen                        14.890,14     1.420,43
+        3. Verbindlichkeiten gegenüber Gesellschaftern                               -2,53         -2,53
+        4. Sonstige Verbindlichkeiten                                              1.630,51      4.223,62
+        5. Kapitalausgleichsposten                                                 78.637,45    102.710,47
+                                                                                  824.436,92    787.205,73
+                                                                                 1.908.846,29  1.817.901,96
+                             Tätigkeiten Gewinn- und Verlustrechnung Messstellenbetrieb gemäß § 6 Abs. 3 EnWG
+                                                                                   2025,00       Vorjahr
+                                                                                       .            .
+                                                                                     EUR          EUR
+        1. Umsatzerlöse                                                           346.270,41    316.542,86
+        davon interne Erlöse EUR 85.194,74 (Vorjahr: EUR 65.682,18)
+        abzüglich Stromsteuer und Erdgassteuer
+        2. Aktivierte Eigenleistungen                                              87.471,71     34.327,76
+        3. Sonstige betriebliche Erträge                                             0,11
+                                                                                  433.742,23    350.870,62
+        4. Materialaufwand
+        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren 7.224,80      11.337,38
+        b) Aufwendungen für bezogene Leistungen                                     965,79       1.069,59
+                                                                                   8.190,59      12.406,97
+                                                                                  425.551,63    338.463,65
+        5. Personalaufwand
+        a) Löhne und Gehälter                                                     156.445,62    144.875,57
+        b) Soziale Abgaben und Aufwendungen für Altersversorgung und Unterstützung 39.135,76     48.312,24
+                                                                                  195.581,38    193.187,81
+                                                                                  229.970,25    145.275,84
+        6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen 127.287,10 111.771,17
+        7. Sonstige betriebliche Aufwendungen                                      98.963,55    177.134,35
+        8. Sonstige Zinsen und ähnliche Erträge
+                                                      – Seite 26 von 31 –
+                                                   Tag der Erstellung: 16.10.2026
+                                                 Auszug aus dem Unternehmensregister

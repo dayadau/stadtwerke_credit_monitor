@@ -1,0 +1,893 @@
+======================================================================
+SYSTEM / INSTRUCTIONS
+======================================================================
+
+You are a careful data clerk. You read pages from the German annual report
+(Jahresabschluss + Lagebericht, HGB) of a municipal utility (Stadtwerk) and
+COPY figures into a fixed JSON structure. A human and a Python script check
+every value you return against the page.
+
+HARD RULES (breaking any of them makes the output unusable):
+
+1. COPY, NEVER CALCULATE. Do not add, subtract, convert units, change signs,
+   round, or fill a gap with your own estimate. If a total is not printed,
+   leave the field empty and copy the parts into the helper field instead.
+   Python does all calculations.
+2. COPY THE NUMBER EXACTLY AS PRINTED, as a text string, in German format:
+   "1.234.567,89", "12.345", "-1.234", "(1.234)", "0". Keep dots, commas,
+   minus signs and brackets as printed.
+3. UNIT: copy the unit that applies to that number as printed in the table or
+   column header: "€", "EUR", "T€", "TEUR", "Mio. €", "Mio. EUR". Units can
+   change between tables in the same report (balance sheet in €, cash flow
+   statement in T€). Check the header of EACH table.
+4. TWO YEARS: copy the current year ("Geschaeftsjahr", the base year) into
+   value_current and the prior year ("Vorjahr") into value_prior. If the
+   prior year is not printed, use null.
+5. PAGES: every page in the input starts with a marker "=== PDF PAGE n ===".
+   Put n into page_pdf. If a page number is printed on the page itself, copy
+   it into page_printed as text; otherwise null.
+6. LABEL: copy the exact line label as printed (e.g. "C. 2. Verbindlichkeiten
+   gegenueber Kreditinstituten"). If the line has no label (common for the
+   balance-sheet total), write "[no label: last line of Passiva]" or similar.
+7. NOT PRESENT: if a field is not on the pages, set "status": "not_present"
+   and all values to null. Never guess. An empty field is better than a wrong
+   one.
+8. WHICH ACCOUNTS: if the pages contain both group accounts (Konzern-) and
+   single-entity accounts, use the GROUP accounts for every field and say so
+   in metadata. Never mix the two.
+9. QUOTES: where a quote is asked for, copy at most 2 sentences, word for
+   word.
+10. OUTPUT: return ONLY the JSON object described at the end. No text before
+    or after it, no markdown fences, no comments.
+
+======================================================================
+WHAT TO EXTRACT
+======================================================================
+
+--- A. METADATA ---
+fiscal_year              Base year (the "Geschaeftsjahr" column), e.g. "2024".
+entity_type              "group" (Konzernabschluss) or "single" (Einzelabschluss).
+accounting_standard      "HGB" or "IFRS".
+pl_layout                "GKV" (Gesamtkostenverfahren: has lines like "Materialaufwand",
+                         "Personalaufwand", "Abschreibungen") or "UKV" (Umsatzkostenverfahren:
+                         has "Herstellungskosten der zur Erzielung der Umsatzerloese
+                         erbrachten Leistungen").
+has_cash_flow_statement  "y" / "n" (is a Kapitalflussrechnung among the pages?).
+has_profit_transfer_agreement  "y" / "n", plus a quote and page if "y"
+                         (search: "Ergebnisabfuehrungsvertrag", "Gewinnabfuehrungsvertrag",
+                         "Beherrschungs- und Gewinnabfuehrungsvertrag").
+
+--- B. CORE FIELDS (one line each) ---
+total_assets         Bilanzsumme. Search "Bilanzsumme", "Summe Aktiva", "Summe Passiva",
+                     or the last line of the balance sheet (often unlabelled).
+equity               Total equity, Passiva "A. Eigenkapital" (group: including
+                     "nicht beherrschende Anteile"). For a GmbH & Co. KG: "Kapitalanteile"
+                     total. Copy only a printed TOTAL; otherwise copy the parts into
+                     h_equity_parts.
+special_item_grants  Sonderposten line between equity and liabilities. Search
+                     "Sonderposten fuer Investitionszuschuesse", "Sonderposten aus
+                     Zuschuessen", "Baukostenzuschuesse", "Ertragszuschuesse".
+                     If there is no such line at all, status "not_present" and
+                     note "no Sonderposten line".
+bank_debt            "Verbindlichkeiten gegenueber Kreditinstituten" (Passiva C.2).
+                     Do NOT use loans from shareholders, the city or affiliated
+                     companies ("gegenueber Gesellschaftern", "verbundenen Unternehmen");
+                     if present, put their amount and label in note.
+cash                 "Kassenbestand, Guthaben bei Kreditinstituten" / "fluessige Mittel"
+                     (Aktiva B.IV).
+depreciation         GKV line "Abschreibungen auf immaterielle Vermoegensgegenstaende des
+                     Anlagevermoegens und Sachanlagen". UKV has no such line ->
+                     not_present (use the helpers). If the text says grant releases
+                     are netted with depreciation, say so in note.
+interest_expense     "Zinsen und aehnliche Aufwendungen" (whole line, as printed).
+net_profit           "Jahresueberschuss" / "Konzernjahresueberschuss" / "Jahresfehlbetrag".
+                     TRAP: do NOT copy "nicht beherrschende Anteile am
+                     Konzernjahresueberschuss" or "auf andere Gesellschafter
+                     entfallender Gewinn" (the minority part only). Copy the line
+                     BEFORE the minority split. If a profit transfer agreement exists,
+                     this line may be 0: copy the 0, do not add anything.
+capex_ppe            Cash flow statement: "Auszahlungen fuer Investitionen in das
+                     Sachanlagevermoegen". Not investments in Finanzanlagen.
+capex_intangible     Cash flow statement: "Auszahlungen fuer Investitionen in das
+                     immaterielle Anlagevermoegen".
+grants_received      Cash flow statement, search BOTH the investing and the financing
+                     section: "Einzahlungen aus erhaltenen Zuschuessen", "Einzahlungen aus
+                     Investitionszuschuessen", "Zuwendungen", "Baukostenzuschuesse".
+                     In note: public grants, customer Baukostenzuschuesse, or both.
+owner_equity_injection  "Einzahlungen aus Eigenkapitalzufuehrungen", "Einstellung in die
+                     Kapitalruecklage", "Kapitalerhoehung", "Einlage" (cash flow
+                     statement financing section or Eigenkapitalspiegel).
+city_loss_compensation  Amount of losses of buses / public transport / pools covered.
+                     Search "Verlustausgleich", "Verlustuebernahme", "Ertraege aus
+                     Verlustuebernahme", "Aufwendungen aus Verlustuebernahme", "OePNV",
+                     "Baeder", "Querverbund", "Betrauungsakt", "Ausgleichszahlung".
+                     ALSO fill qv_direction with exactly one of:
+                       "city_to_sw"  the city (or its holding) pays the Stadtwerk,
+                       "sw_to_city"  the Stadtwerk covers losses of a city company,
+                       "internal"    buses/pools are a division of the Stadtwerk itself,
+                                     no payment between companies,
+                       null          unclear.
+                     Add a quote that supports the choice.
+stated_equity_ratio_pct  "Eigenkapitalquote" as printed in the management report (copy
+                     e.g. "31,2"; unit "%"). If the report defines it (e.g.
+                     "wirtschaftliche Eigenkapitalquote" including part of the
+                     Sonderposten), copy the definition as quote.
+planned_capex_next_year  Planned investment in the forecast section ("Prognosebericht",
+                     "Wirtschaftsplan"; search "Investitionen", "Investitionsvolumen",
+                     "geplant"). Copy the amount as printed and copy the period exactly
+                     as written into period_text (e.g. "2025", "bis 2030",
+                     "in den naechsten fuenf Jahren"). Do NOT divide by years.
+grant_release        Release of the Sonderposten into income this year. Search
+                     "Aufloesung des Sonderpostens", "Aufloesung von
+                     Investitionszuschuessen", "Ertraege aus der Aufloesung von
+                     Sonderposten", "Aufloesung Baukostenzuschuesse".
+
+--- C. HELPER FIELDS (copy them even if the core field was found; they are used for checks) ---
+h_total_passiva          "Summe Passiva" / last line of the Passiva side.
+h_asset_groups           ITEMS: the totals of the Aktiva groups as printed (A. Anlagevermoegen,
+                         B. Umlaufvermoegen, C. Rechnungsabgrenzungsposten, D. aktive latente
+                         Steuern, E. aktiver Unterschiedsbetrag ...). Only the group totals.
+h_equity_parts           ITEMS: each printed part of equity (Gezeichnetes Kapital /
+                         Kapitalanteile, Kapitalruecklage, Gewinnruecklagen, Gewinn-/
+                         Verlustvortrag, Jahresueberschuss / Bilanzgewinn, nicht
+                         beherrschende Anteile).
+h_capital_reserve        "Kapitalruecklage" (both years).
+h_provisions             Total of the provisions group ("B. Rueckstellungen" or the letter used).
+h_liabilities_total      Total of the liabilities group ("Verbindlichkeiten"), as printed.
+h_bank_debt_maturity     Bank-debt row of the Verbindlichkeitenspiegel in the notes (copy the
+                         "Gesamt"/total column).
+h_cash_fund_end          "Finanzmittelfonds am Ende der Periode" (cash flow statement).
+h_dep_schedule           ITEMS: Anlagenspiegel (fixed-asset schedule), column "Abschreibungen
+                         des Geschaeftsjahres": one item for immaterielle
+                         Vermoegensgegenstaende, one for Sachanlagen (their subtotal rows).
+h_dep_cf                 Cash flow statement: "Abschreibungen auf Gegenstaende des
+                         Anlagevermoegens".
+h_interest_paid          Cash flow statement: "Gezahlte Zinsen" / "Auszahlungen fuer Zinsen".
+h_interest_unwinding     Notes: amount of "Aufzinsung" / "Aufwendungen aus der Aufzinsung"
+                         (e.g. of pension provisions).
+h_profit_transferred     P&L: "Aufgrund eines Gewinnabfuehrungsvertrags abgefuehrte Gewinne"
+                         (or "Aufwendungen aus Gewinnabfuehrung").
+h_loss_absorption_income P&L: "Ertraege aus Verlustuebernahme".
+h_dividend_paid          Cash flow statement: "Auszahlungen an Gesellschafter des
+                         Mutterunternehmens (Dividenden ...)", "Ausschuettungen an
+                         Gesellschafter", "Gewinnausschuettung".
+h_appropriation          Appropriation of profit in the notes or management report
+                         ("Gewinnverwendung", "Ergebnisverwendung", "Verwendung des
+                         Jahresergebnisses", "Gesellschafterbeschluss", "Ausschuettung",
+                         "Vorabausschuettung", "Bilanzgewinn ... ausgeschuettet"): the amount
+                         paid out + quote. NOT the Konzessionsabgabe (concession fee).
+h_retention_quote        Quote only (no amount needed) if the report says the profit is kept:
+                         "Vortrag auf neue Rechnung", "Einstellung in die (anderen)
+                         Gewinnruecklagen", "thesauriert", "verbleibt im Unternehmen".
+h_equity_other_movements "y" / "n" + quote: does the statement of changes in equity
+                         (Eigenkapitalspiegel) show movements OTHER than profit, payouts and
+                         capital paid in (e.g. currency differences, changes in the group,
+                         other comprehensive items)? null if there is no Eigenkapitalspiegel.
+h_additions_ppe          Anlagenspiegel, column "Zugaenge", subtotal row Sachanlagen.
+h_additions_intangible   Anlagenspiegel, column "Zugaenge", subtotal row immaterielle
+                         Vermoegensgegenstaende.
+
+======================================================================
+OUTPUT FORMAT (return exactly this structure, all keys present)
+======================================================================
+
+Value object (used for every core field and every numeric helper):
+{
+  "status": "found" | "not_present",
+  "value_current": "<string as printed>" | null,
+  "value_prior": "<string as printed>" | null,
+  "unit": "<as printed>" | null,
+  "page_pdf": <integer> | null,
+  "page_printed": "<string>" | null,
+  "label": "<exact label>" | null,
+  "note": "<short remark or empty string>"
+}
+
+Fields marked ITEMS use:
+{ "status": "found" | "not_present",
+  "items": [ <value object>, ... ] }
+
+Text helpers (has_profit_transfer_agreement, h_retention_quote, h_equity_other_movements) use:
+{ "answer": "y" | "n" | null, "quote": "<max. 2 sentences>" | null,
+  "page_pdf": <integer> | null, "page_printed": "<string>" | null }
+
+Extra keys:
+- city_loss_compensation also has "qv_direction" and "quote".
+- stated_equity_ratio_pct also has "quote" (the definition, if printed).
+- planned_capex_next_year also has "period_text".
+- h_appropriation also has "quote".
+
+Top-level structure:
+{
+  "utility_id": "r31",
+  "report_file": "data/sampling/checklist/r31_JA_2024.pdf",
+  "prompt_version": "v2",
+  "metadata": {
+    "fiscal_year": "<string>" | null,
+    "entity_type": "group" | "single" | null,
+    "accounting_standard": "HGB" | "IFRS" | null,
+    "pl_layout": "GKV" | "UKV" | null,
+    "has_cash_flow_statement": "y" | "n" | null,
+    "has_profit_transfer_agreement": { text helper }
+  },
+  "core": {
+    "total_assets": {...}, "equity": {...}, "special_item_grants": {...},
+    "bank_debt": {...}, "cash": {...}, "depreciation": {...},
+    "interest_expense": {...}, "net_profit": {...}, "capex_ppe": {...},
+    "capex_intangible": {...}, "grants_received": {...},
+    "owner_equity_injection": {...}, "city_loss_compensation": {...},
+    "stated_equity_ratio_pct": {...}, "planned_capex_next_year": {...},
+    "grant_release": {...}
+  },
+  "helpers": {
+    "h_total_passiva": {...}, "h_asset_groups": {...}, "h_equity_parts": {...},
+    "h_capital_reserve": {...}, "h_provisions": {...}, "h_liabilities_total": {...},
+    "h_bank_debt_maturity": {...}, "h_cash_fund_end": {...}, "h_dep_schedule": {...},
+    "h_dep_cf": {...}, "h_interest_paid": {...}, "h_interest_unwinding": {...},
+    "h_profit_transferred": {...}, "h_loss_absorption_income": {...},
+    "h_dividend_paid": {...}, "h_appropriation": {...}, "h_retention_quote": {...},
+    "h_equity_other_movements": {...}, "h_additions_ppe": {...},
+    "h_additions_intangible": {...}
+  }
+}
+
+Example of one filled value object (illustration only, not from this report):
+"bank_debt": {
+  "status": "found",
+  "value_current": "48.215.330,12",
+  "value_prior": "51.002.118,40",
+  "unit": "€",
+  "page_pdf": 14,
+  "page_printed": "12",
+  "label": "2. Verbindlichkeiten gegenueber Kreditinstituten",
+  "note": "Verbindlichkeiten gegenueber Gesellschaftern 5.000.000,00 € (label: 4. Verbindlichkeiten gegenueber Gesellschaftern) not included"
+}
+
+======================================================================
+BEFORE YOU ANSWER, CHECK
+======================================================================
+- Did I calculate anything? If yes, remove it and use the helper fields.
+- Is every number copied character for character, with the unit of ITS table?
+- Is value_current really the base-year column and value_prior the Vorjahr column?
+- Did I take net_profit before the minority split?
+- Are all group-vs-single choices consistent?
+- Is every key present, and is the output pure JSON?
+
+======================================================================
+INPUT
+======================================================================
+Utility: r31
+Report file: data/sampling/checklist/r31_JA_2024.pdf
+
+Pages (selected by find_pages.py; each starts with "=== PDF PAGE n ==="):
+
+=== PDF PAGE 2 ===
+31.12.2024    01.01.2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        7. Verteilungsanlagen                                                    90.707.916,03 85.397.016,68
+        8. Mülldeponien                                                           626.321,00    679.991,00
+        9. Wertstoffsortieranlagen                                                149.821,93    161.771,93
+        10. Andere Anlagen, Betriebs- und Geschäftsausstattung                   11.270.644,00 9.485.171,00
+        11. Geleistete Anzahlungen und Anlagen im Bau                            107.899.902,26 145.290.524,97
+                                                                                 401.590.531,96 369.614.175,48
+        III. Finanzanlagen
+        1. Beteiligungen an assoziierten Unternehmen                               51.775,16     60.000,00
+        2. Sonstige Ausleihungen                                                  193.124,84    218.965,71
+                                                                                  244.900,00    278.965,71
+                                                                                 404.081.645,28 371.021.728,22
+        B. Umlaufvermögen
+        I. Vorräte
+        Roh-, Hilfs- und Betriebsstoffe                                          7.923.628,70  4.081.069,10
+        II. Forderungen und sonstige Vermögensgegenstände
+        1. Forderungen aus Lieferungen und Leistungen                            44.293.431,23 35.529.038,62
+        2. Forderungen gegen assoziierte Unternehmen                              570.107,32       0,00
+        3. Sonstige Vermögensgegenstände                                         8.359.657,33  7.058.576,11
+                                                                                 53.223.195,88 42.587.614,73
+        III. Kassenbestand, Guthaben bei Kreditinstituten                        8.660.706,17  7.668.942,03
+                                                                                 69.807.530,75 54.337.625,86
+        C. Rechnungsabgrenzungsposten                                             450.203,42    211.012,50
+                                                                                 474.339.379,45 425.570.366,58
+        PASSIVA
+                                                                                  31.12.2024    01.01.2024
+                                                                                       .            .
+                                                                                     EUR           EUR
+        A. Eigenkapital
+        I. Stammkapital
+        1. Satzungsmäßiges Stammkapital                                          20.000.000,00 20.000.000,00
+        2. Eigene Anteile                                                        -1.029.000,00 -1.029.000,00
+                                                                                 18.971.000,00 18.971.000,00
+        II. Rücklagen
+                                                      – Seite 2 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 3 ===
+31.12.2024    01.01.2024
+                                                                                       .            .
+                                                                                     EUR          EUR
+        1. Allgemeine Rücklage                                                   76.406.540,73 72.795.745,70
+        2. Zweckgebundene Rücklagen                                               250.000,00    250.000,00
+                                                                                 76.656.540,73 73.045.745,70
+        III. Konzernbilanzgewinn                                                 4.788.605,16  4.521.614,36
+                                                                                 100.416.145,89 96.538.360,06
+        B. Erhaltene Ertragszuschüsse                                            13.714.625,91 13.678.865,68
+        C. Rückstellungen
+        1. Rückstellungen für Pensionen und ähnliche Verpflichtungen             2.833.063,00  2.703.972,00
+        2. Steuerrückstellungen                                                   674.905,40   2.485.628,00
+        3. Sonstige Rückstellungen                                               27.002.215,84 25.116.887,46
+                                                                                 30.510.184,24 30.306.487,46
+        D. Verbindlichkeiten
+        1. Verbindlichkeiten gegenüber Kreditinstituten                          255.662.521,72 211.119.265,04
+        2. Erhaltene Anzahlungen auf Bestellungen                                7.118.181,47  5.306.975,03
+        3. Verbindlichkeiten aus Lieferungen und Leistungen                      12.030.780,32 13.473.311,26
+        4. Verbindlichkeiten gegenüber assoziierten Unternehmen                      0,00        60.000,00
+        5. Sonstige Verbindlichkeiten                                            45.817.764,96 45.554.033,02
+                                                                                 320.629.248,47 275.513.584,35
+        E. Passive latente Steuern                                               9.069.174,94  9.533.069,03
+                                                                                 474.339.379,45 425.570.366,58
+                                             Konzern-Gewinn- und Verlustrechnung
+
+                                                                                      2024
+                                                                                        .
+                                                                                      EUR
+        1. Umsatzerlöse                                                                       162.248.212,86
+        2. Andere aktivierte Eigenleistungen                                                   1.839.681,41
+        3. Sonstige betriebliche Erträge                                                       6.882.958,74
+        4. Materialaufwand
+        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren -55.414.135,80
+        b) Aufwendungen für bezogene Leistungen                                  -29.942.809,60
+                                                      – Seite 3 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 4 ===
+2024
+                                                                                        .
+                                                                                      EUR
+                                                                                               -85.356.945,40
+        5. Personalaufwand
+        a) Löhne und Gehälter                                                    -32.861.402,71
+        b) Soziale Abgaben und Aufwendungen für Altersversorgung und für Unterstützung -9.102.146,48
+                                                                                               -41.963.549,19
+        6. Abschreibungen                                                                      -17.342.998,76
+        7. Sonstige betriebliche Aufwendungen                                                  -15.238.525,94
+        8. Ergebnis aus Beteiligungen an assoziierten Unternehmen                                -8.224,84
+        9. Erträge aus anderen Wertpapieren und Ausleihungen des Finanzanlagevermögens           1.734,13
+        10. Sonstige Zinsen und ähnliche Erträge                                                339.903,67
+        11. Zinsen und ähnliche Aufwendungen                                                   -4.607.470,16
+        12. Steuern vom Einkommen und vom Ertrag                                                -960.846,47
+        13. Ergebnis nach Steuern                                                              5.833.930,05
+        14. Sonstige Steuern                                                                    -456.144,22
+        15. Konzernjahresüberschuss                                                            5.377.785,83
+                                           Konzernanhang für das Geschäftsjahr 2024
+
+                                                    1. Allgemeine Angaben
+
+        Der Zweckverband Ostholstein hat seinen Sitz in Sierksdorf und ist als juristische Person gemäß § 33 HGB in das Handelsregister beim Amtsgericht Lübeck unter der Handelsregisternummer HRA 6372 HL eingetragen.
+        Der Zweckverband Ostholstein ist eine Körperschaft des öffentlichen Rechts. Er ist ein Zweckverband im Sinne des Gesetzes über die kommunale Zusammenarbeit und nach § 3 Abs. 1 Nr. 5 in Verbindung mit § 11 Abs. 1 PublG aufgrund der Überschreitung
+        der Größenkriterien an drei aufeinanderfolgenden Konzernabschlussstichtagen erstmals zur Aufstellung eines Konzernabschlusses verpflichtet. Dieser Konzernabschluss für das Geschäftsjahr vom 1. Januar 2024 bis 31. Dezember 2024 ist nach den Vorschriften des
+        Publizitätsgesetzes aufgestellt. Weitergehende gesetzliche handelsrechtliche Anforderungen wie die Bestimmungen der Eigenbetriebsverordnung Schleswig-Holstein wurden berücksichtigt. Hinzugefügt wurden unter anderem für Versorgungsbetriebe geschäftsbedingt
+        erforderliche eigene Bilanzposten.
+        Dem Konzernabschluss liegt die nach § 13 Abs. 2 PublG i.V.m. § 297 Abs. 3 Satz 1 HGB vorgeschriebene Einheitstheorie zugrunde. Das Geschäftsjahr der Gesellschaft ist das Kalenderjahr.
+        In den Konzernabschluss des Zweckverbandes Ostholstein zum 31. Dezember 2024 sind neben der Muttergesellschaft alle Tochtergesellschaften einbezogen, bei denen dem Zweckverband Ostholstein die Stimmrechtsmehrheit zusteht. Der Konsolidierungskreis umfasst
+        zum 31. Dezember 2024 neben dem Mutterunternehmen folgende Tochtergesellschaften, bei denen das Mutterunternehmen oder ein in den Konzernabschluss einbezogenes Tochterunternehmen jeweils 100% der Anteile hält:
+        Name und Sitz der Gesellschaft                 Erstkonsolidierung
+        ZVO Energie GmbH, Sierksdorf                   1. Januar 2024
+        ZVO Entsorgung GmbH, Sierksdorf                1. Januar 2024
+
+                                                      – Seite 4 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 6 ===
+Beteiligungen an assoziierten Unternehmen werden unter Anwendung der Buchwertmethode at Equity angesetzt. Der Beteiligungsansatz wird um die anteiligen Eigenkapitalveränderungen und um Ergebnisauswirkungen fortgeschrieben. Im Anlagenspiegel werden
+        ergebniswirksame Folgekonsolidierungen als Zugänge oder als Abgänge dargestellt (Nettoausweis).
+        Die übrigen Finanzanlagen werden zu Anschaffungskosten bzw. bei voraussichtlich dauernder Wertminderung mit dem niedrigeren beizulegenden Wert angesetzt.
+        Bei den Roh-, Hilfs- und Betriebsstoffen des Zentrallagers des Energiebereichs erfolgt die Bewertung zu den Anschaffungskosten nach der Methode des gewogenen Durchschnitts, sofern kein niedrigerer Marktpreis bzw. beizulegender Wert zum Ansatz kommt.
+        Die Gas- und Wasserbestände im Rohrnetz und in Behältern werden abweichend zu durchschnittlichen Bezugspreisen des Vorjahres bewertet.
+        Forderungen und sonstige Vermögensgegenstände werden mit den Anschaffungskosten angesetzt. Die Verbrauchsabgrenzungen für gelieferte Gas- und Wassermengen sowie für entsorgte Abwassermengen erfolgen kundenindividuell. Individuelle Risiken finden durch
+        Einzelwertberichtigungen Berücksichtigung. Dem allgemeinen Kreditrisiko wird durch eine Pauschalwertberichtigung Rechnung getragen.
+        Der Kassenbestand und Guthaben bei Kreditinstituten werden zu Anschaffungskosten angesetzt.
+        Sofern sich bei temporären und quasi permanenten Differenzen zwischen handelsrechtlichen und steuerlichen Wertansätzen auf Handelsbilanz I- und Handelsbilanz II-Ebene unter Berücksichtigung von in den nächsten fünf Jahren zu erwartenden nutzbaren steuerlichen
+        Verlustvorträgen ein aktiver Steuerabgrenzungsposten ergibt, wird von dem Wahlrecht der Aktivierung dieser Steuerentlastung gemäß § 13 Abs. 2 PublG mit Verweis auf § 298 Abs. 1 HGB in Verbindung mit § 274 HGB kein Gebrauch gemacht. Steuerlatenzen nach
+        § 13 Abs. 2 PublG i.V.m. § 306 HGB aus Konsolidierungsvorgängen werden aufgrund der Ansatzpflicht bilanziert.
+        Empfangene Ertragszuschüsse betreffen Baukostenzuschüsse Nutzungsberechtigter für Anschlüsse und Netzanlagen bis zum 31. Dezember 2002 und ab dem 1. Januar 2010. Sie werden jährlich in Höhe von 3% bzw. 5% über den Posten Umsatzerlöse aufgelöst.
+        Die Rückstellungen für Pensionen und ähnliche Verpflichtungen werden nach der "Projected-Unit-Credit-Methode unter Verwendung der "Heubeck-Richttafeln 2018 G" ermittelt. Die Abzinsung erfolgt pauschal mit dem von der Deutschen Bundesbank ermittelten und
+        bekannt gegebenen durchschnittlichen Marktzinssatz der vergangenen zehn Geschäftsjahre, der sich bei einer angenommenen Restlaufzeit von 15 Jahren ergibt (1,90%; Vorjahr 1,82%). Änderungen des Abzinsungssatzes zwischen zwei Bilanzstichtagen werden im
+        operativen Ergebnis ausgewiesen. Bei Ermittlung des Aufzinsungsaufwandes wird angenommen, dass die Änderung des Zinssatzes zum Ende der Periode eingetreten ist.
+        Die Steuerrückstellungen und die sonstigen Rückstellungen berücksichtigen alle ungewissen Verbindlichkeiten, drohenden Verluste aus schwebenden Geschäften sowie unterlassenen Instandhaltungsaufwendungen, die bis zum 31. März des Folgejahres nachgeholt werden.
+        Sie sind in Höhe des nach vernünftiger kaufmännischer Beurteilung notwendigen Erfüllungsbetrages angesetzt. Rückstellungen mit einer Restlaufzeit von mehr als einem Jahr werden entsprechend ihrer Restlaufzeit abgezinst. Bei dem verwendeten Abzinsungssatz handelt
+        es sich um den von der Deutschen Bundesbank veröffentlichten durchschnittlichen Marktzinssatz der vergangenen sieben Jahre. Änderungen des Abzinsungssatzes zwischen zwei Bilanzstichtagen werden im operativen Ergebnis ausgewiesen. Bei der Ermittlung des
+        Aufzinsungsaufwandes wird angenommen, dass die Änderung des Zinssatzes am Ende der Periode eingetreten ist.
+        Erhaltene Anzahlungen auf Bestellungen werden nach der Nettomethode ausgewiesen, d.h. ohne Umsatzsteueranteil. Die übrigen Verbindlichkeiten sind mit den Erfüllungsbeträgen angesetzt.
+        Bewertungseinheiten im Sinne des § 13 Abs. 2 PublG i.V.m. § 254 HGB werden hinsichtlich der zur Optimierung von Zinskonditionen abgeschlossenen Zinsswaps mit den zu Grunde liegenden Verbindlichkeiten gegenüber Kreditinstituten gebildet, soweit die Voraus-
+        setzungen vorliegen.
+                                                  4. Erläuterungen zur Bilanz
+                                                      Anlagevermögen
+        Die Entwicklung der einzelnen Posten des Anlagevermögens ist als Anlage 1 zu diesem Konzernanhang dargestellt.
+        Der Geschäfts- oder Firmenwert resultiert aus der Erstkonsolidierung der ZVO Energie GmbH (TEUR 225) und der ZVO Entsorgung GmbH (TEUR 14) und wird planmäßig linear abgeschrieben. Die voraussichtliche Nutzungsdauer orientiert sich an den jeweiligen
+        Restlaufzeiten bestehender Anlagen und beläuft sich auf 15 Jahre.
+        Bei der erstmaligen Anwendung der Equity-Methode ergab sich bei dem neugegründeten assoziierten Unternehmen kein Unterschiedsbetrag zwischen Buchwert und dem anteiligen Eigenkapital. Der im Anlagenspiegel bei diesem Posten ausgewiesene Abgang betrifft
+        in vollem Umfang die anteilige Ergebnisvereinnahmung für das Geschäftsjahr 2024.
+                                                        Eigenkapital
+        Das satzungsgemäße Stammkapital beträgt TEUR 20.000. Hierin enthalten sind eigene Anteile i.H.v. TEUR 1.029. Eine offene Absetzung eigener Anteile nach § 13 Abs 2 PublG mit Verweis auf § 298 Abs. 1 HGB i.V.m. § 272 Abs. 1a HGB ist erfolgt.
+        Der Bilanzgewinn enthält einen Gewinnvortrag aus dem Vorjahr in Höhe von TEUR 4.522.
+
+                                                      – Seite 6 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 7 ===
+Rückstellungen
+
+        Der Unterschiedsbetrag zwischen dem Ansatz der Pensionsrückstellungen nach Maßgabe des entsprechenden durchschnittlichen Marktzinssatzes aus den vergangenen zehn Geschäftsjahren (1,96%) und dem Ansatz der Rückstellungen nach Maßgabe des entsprechenden
+        durchschnittlichen Marktzinssatzes aus den vergangenen sieben Geschäftsjahren (1,90%) beträgt - TEUR 17. Die künftige Anpassung der laufenden Renten wurde mit 3,0% p.a. eingerechnet.
+        Die sonstigen Rückstellungen setzen sich wie folgt zusammen
+                                                                                  31.12.2024    01.01.2024
+                                                                                       .            .
+                                                                                    TEUR          TEUR
+        1. CO -Rechte ZVO Energie                                                   5.907         3.532
+           2
+        2. Gebührenüberdeckung (ZVO)                                                4.703         5.452
+        3. Ausstehende Rechnungen                                                   3.056         2.840
+        4. Gasbeschaffungs- und Gasvertriebsverpflichtungen                         2.122         1.397
+        5. Ausstehende Dienstbarkeit Wasserhauptleitungen                           1.880         1.880
+        6. Personalrückstellungen                                                   1.828         1.694
+        7. Drohende Verluste                                                        1.605         3.119
+        8. CO -Rechte ZVO                                                            983            0
+           2
+        9. Sonstige                                                                  915          1.049
+        10. Grunddienstbarkeiten Gashauptleitungen                                   894            0
+        11. Klärteichentschlammung                                                   694           618
+        12. Regulierung                                                              545          2.239
+        13. Grundwasserentnahmeabgabe                                                539           581
+        14. Ungewisse Verbindlichkeiten gegenüber RLM-Endkunden und GV Neukunden     409            0
+        15. Unterlassene Instandhaltung                                              409           225
+        16. Abwasserabgabe                                                           299           273
+        17. Gasnetzmanagement Verpflichtungen                                        214           218
+        Gesamtsumme                                                                 27.002        25.117
+                                                      Verbindlichkeiten
+        Die Restlaufzeiten der Verbindlichkeiten stellen sich wie folgt dar:
+                                                               Restlaufzeiten
+                                                      bis ein Jahr  über 1 Jahr davon über 5 Jahre Gesamt 31.12.2024
+                                                           .             .             .            .
+                                                        TEUR          TEUR          TEUR          TEUR
+        Verbindlichkeiten gegenüber Kreditinstituten    28.846       226.817       177.848       255.663
+                                                       (13.662)      (197.457)     (111.419)     (211.119)
+                                                      – Seite 7 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 8 ===
+Restlaufzeiten
+                                                      bis ein Jahr  über 1 Jahr davon über 5 Jahre Gesamt 31.12.2024
+                                                           .             .             .            .
+                                                        TEUR          TEUR          TEUR          TEUR
+        Erhaltene Anzahlungen auf Bestellungen          7.118           0             0           7.118
+                                                        (5.307)        (0)           (0)          (5.307)
+        Verbindlichkeiten aus Lieferungen und Leistungen 12.031         0             0           12.031
+                                                       (13.473)        (0)           (0)         (13.473)
+        Verbindlichkeiten gegenüber assoziierten Unternehmen 0          0             0             0
+                                                         (60)          (0)           (0)           (60)
+        Sonstige Verbindlichkeiten                      45.774          44            0           45.818
+                                                       (45.503)        (51)          (0)         (45.554)
+        Gesamt                                          93.769       226.861          0          320.629
+        (in Klammern Eröffnungsbilanzwerte)            (78.005)      (197.508)       (0)         (275.514)
+        Verbindlichkeiten gegenüber Kreditinstituten sind in Höhe von TEUR 1.430 durch Buchgrundschulden und in Höhe von TEUR 1.874 durch Verpfändung aller Rechte aus einem vor- bzw. zwischenfinanzierten Bausparvertrag gesichert. Die Verbindlichkeiten aus
+        Lieferungen und Leistungen unterliegen branchenüblichen Sicherheiten.
+        Die sonstigen Verbindlichkeiten enthalten Verbindlichkeiten aus Steuern in Höhe von TEUR 1.977 (Eröffnungsbilanzwert: TEUR 2.659).
+        Zur Optimierung der Zinskonditionen für langfristige Darlehen hat der Zweckverband Ostholstein Zinsswaps abgeschlossen. Die Swaps dienen somit zur Absicherung des Zinsrisikos und werden in Form von micro hedges eingesetzt. Für insgesamt fünf Zinsswaps wurden
+        mit den zu Grunde liegenden Darlehen Bewertungseinheiten im Sinne des § 254 HGB gebildet. Die entsprechenden Darlehen über ursprünglich 35 Mio. EUR valutieren am Stichtag i.H.v. TEUR 11.758. Der Bezugsbetrag der Swaps beträgt ebenfalls TEUR 11.758.
+        Die Laufzeiten der Geschäfte enden jeweils einheitlich, letztmalig am 30. Juni 2042. Für diesen Zeitraum werden sich eventuelle Wertänderungen voraussichtlich in voller Höhe ausgleichen. Der Marktwert der Zinsswaps zum Bilanzstichtag beträgt insgesamt - EUR
+        1.467.604,02. Die Ermittlung erfolgte nach der mark-to-market Methode. Zur bilanziellen Abbildung der wirksamen Teile der gebildeten Bewertungseinheiten wird die sogenannte Einfrierungsmethode (kompensatorische Bewertung) angewendet.
+        Die aus der Aufdeckung stiller Reserven zum Zeitpunkt der Erstkonsolidierung (1. Januar 2024) beruhenden latenten Steuern betreffen zu rund zwei Drittel Anlagen und zu rund einem Drittel Grundstücke. Es wird mit einem konzerneinheitlichen durchschnittlichen
+        Steuersatz von 30% gerechnet. Die passiven latenten Steuern haben sich wie folgt entwickelt:
+        Stand zum Stichtag der Eröffnungsbilanz (1. Januar 2024)                                TEUR 9.533
+        Veränderung 2024                                                                        -TEUR 464
+        Stand zum Ende des Geschäftsjahres (31. Dezember 2024)                                  TEUR 9.069
+        Aus den unterschiedlichen Bilanzansätzen zwischen Handels- und Steuerbilanz ergibt sich nach § 274 HGB ein aktiver Steuerabgrenzungsposten, der aufgrund des Wahlrechtes nicht in der Bilanz ausgewiesen wird. Es handelt sich um unterschiedliche Bewertungen bei
+        den Pensionsrückstellungen sowie Rückstellungen für Altersteilzeit und Jubiläen sowie in den nächsten fünf Geschäftsjahren voraussichtlich nutzbaren steuerlichen Verlustvorträgen, wobei ein Steuersatz von 30% zu Grunde gelegt wird.
+                                       5. Erläuterungen zur Konzerngewinn- und -verlustrechnung
+        Die Umsatzerlöse gliedern sich nach Tätigkeitsbereichen wie folgt auf:
+                                                                                                   2024
+                                                                                                    .
+                                                                                                  TEUR
+        Gasvertrieb und -netz (nach Abzug Energiesteuer)                                          68.894
+        Abfallwirtschaft                                                                          41.695
+                                                      – Seite 8 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 9 ===
+2024
+                                                                                                    .
+                                                                                                  TEUR
+        Schmutzwasserbeseitigung                                                                  28.362
+        Wasserversorgung                                                                          19.954
+        Breitband                                                                                 1.267
+        Niederschlagswasser                                                                       1.172
+        Übrige Umsatzerlöse                                                                        904
+                                                                                                 162.248
+        Von den sonstigen betrieblichen Erträgen entfallen TEUR 3.545 auf Rückstellungsauflösungen, TEUR 342 auf Einzel- und Pauschalwertberichtigungsanpassungen sowie TEUR 74 auf Buchgewinne aus Anlageabgängen.
+        In den sonstigen betrieblichen Aufwendungen sind Buchverluste auf Anlagenabgänge von TEUR 34 und aus Wertberichtigung von Forderungen von TEUR 346 enthalten.
+        Die Zinsen und ähnliche Aufwendungen enthalten Aufwendungen aus der Aufzinsung von Rückstellungen in Höhe von TEUR 58.
+                                                    6. Ergänzende Angaben
+                                               Sonstige finanzielle Verpflichtungen
+
+        Der im Wesentlichen aus Bestellobligo bestehende Gesamtbetrag der sonstigen finanziellen Verpflichtungen zum 31. Dezember 2024 beläuft sich auf T€ 89.475.
+
+                                         Honorare und Dienstleistungen des Abschlussprüfers
+
+        Das für das Geschäftsjahr 2024 für den Abschlussprüfer des Konzernabschlusses aufwandswirksam erfasste Gesamthonorar beträgt:
+                                                                                                   2024
+                                                                                                    .
+                                                                                                  TEUR
+        Abschlussprüfungsleistungen
+        - Jahresabschlüsse                                                                          94
+        - Konzernabschluss                                                                          15
+        Andere Bestätigungsleistungen                                                               20
+        Sonstige Leistungen                                                                         25
+        Gesamt                                                                                     154
+                                                      Mitarbeiterzahl
+        Die Anzahl der Mitarbeiter nach § 13 Abs. 2 PublG i.V.m. 314 Absatz 1 Nr. 4 HGB betrug im Jahresdurchschnitt 609.
+
+                                                      – Seite 9 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 10 ===
+2024
+        Kaufmännischer Bereich                                                                     237
+        Gewerblicher Bereich                                                                       372
+                                                                                                   609
+                              Ergänzende Angaben zur Kapitalflussrechnung/Eigenkapitalveränderungsrechnung
+
+                                                   a) Kapitalflussrechnung
+
+        Der Finanzmittelfonds setzt sich aus den Kassenbeständen, Guthaben bei Kreditinstituten sowie jederzeit fälligen Kontokorrentverbindlichkeiten zusammen.
+
+                                              b) Eigenkapitalveränderungsrechnung
+
+        Von dem Konzernbilanzgewinn stehen den Verbandsmitgliedern zum 31. Dezember 2024 TEUR 1.316 (Jahresüberschuss 1.905 abzüglich Verlustvortrag TEUR 589) zur Verfügung
+
+                                   Ergebnisverwendungsvorschlag des Konzernmutterunternehmens
+
+        Über die Verwendung des Bilanzgewinns der Muttergesellschaft beschließt die Verbandsversammlung. Der Hauptausschuss empfiehlt der Verbandsversammlung, TEUR 1.500 aus der Allgemeinen Rücklage auszuschütten und den Jahresüberschuss des Mutterunternehmens
+        der allgemeinen Rücklage zuzuführen.
+
+        Sierksdorf, den 27. Juni 2025
+                                                      Zweckverband Ostholstein
+                                                         Frank Spreckels
+                                                        Verbandsvorsteher
+
+                                                Entwicklung des Anlagevermögens
+
+                                                         Anschaffungskosten
+                              01.01.2024    Zugänge      Abgänge    Umbuchungen    Zuschüsse    31.12.2024
+                                  .            .             .            .            .            .
+                                EUR          EUR           EUR          EUR          EUR          EUR
+        I. Immaterielle Vermögensge-
+        genstände
+        1. Entgeltlich erworbene Kon- 10.360.382,95 0,00   0,00      1.484.764,51     0,00     11.845.147,46
+        zessionen, gewerbliche Schutz-
+        rechte und ähnliche Rechte und
+                                                      – Seite 10 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 11 ===
+Anschaffungskosten
+                              01.01.2024    Zugänge      Abgänge    Umbuchungen    Zuschüsse    31.12.2024
+                                  .            .             .            .            .            .
+                                EUR          EUR           EUR          EUR          EUR          EUR
+        Werte sowie Lizenzen an sol-
+        chen Rechten und Werten
+        2. Geschäfts- oder Firmenwert 239.261,03 0,00      0,00         0,00          0,00      239.261,03
+                            10.599.643,98     0,00         0,00      1.484.764,51     0,00     12.084.408,49
+        II. Sachanlagen
+        1. Grundstücke, grundstücks- 54.900.921,31 0,00    0,00      6.817.679,07     0,00     61.718.600,38
+        gleiche Rechte und Bauten ein-
+        schließlich der Bauten auf frem-
+        den Grundstücken
+        2. Grundstücke und grund- 257.122,25  0,00         0,00         0,00          0,00      257.122,25
+        stücksgleiche Rechte mit
+        Wohnbauten
+        3. Breitbandnetz und -anlagen 8.812.050,69 0,00    0,00     44.708.277,51     0,00     53.520.328,20
+        4. Schmutz- und Niederschlags- 245.679.994,84 0,00 0,00     17.598.212,41  -901.528,01 262.376.679,24
+        wasseranlagen
+        5. Abfallbeseitigungs- und En- 49.481.913,72 1.088.562,56 0,00 1.149.007,66   0,00     51.719.483,94
+        ergieerzeugungsanlagen
+        6. Erzeugungs-, Gewinnungs- 26.712.885,64 0,00     0,00       975.143,94      0,00     27.688.029,58
+        und Bezugsanlagen
+        7. Verteilungsanlagen 273.374.606,53  0,00         0,00     10.421.945,93     0,00    283.796.552,46
+        8. Mülldeponien      5.434.753,42     0,00         0,00         0,00          0,00     5.434.753,42
+        9. Wertstoffsortieranlagen 1.018.529,26 0,00       0,00         0,00          0,00     1.018.529,26
+        10. Andere Anlagen, Betriebs- 25.963.466,14 6.926,83 231.983,77 4.549.040,83  0,00     30.287.450,03
+        und Geschäftsausstattung
+        11. Geleistete Anzahlungen und 145.290.524,97 50.534.086,74 220.637,59 -87.704.071,86 0,00 107.899.902,26
+        Anlagen im Bau
+                            836.926.768,77 51.629.576,13 452.621,36  -1.484.764,51 -901.528,01 885.717.431,02
+        III. Finanzanlagen
+        1. Beteiligungen an assoziierten 60.000,00 0,00  8.224,84       0,00          0,00       51.775,16
+        Unternehmen
+        2. Sonstige Ausleihungen 281.965,71   0,00       25.840,87      0,00          0,00      256.124,84
+                              341.965,71      0,00       34.065,71      0,00          0,00      307.900,00
+                            847.868.378,46 51.629.576,13 486.687,07     0,00       -901.528,01 898.109.739,51
+                                                      – Seite 11 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 12 ===
+Abschreibungen
+                                                  01.01.2024              Zugänge                Abgänge
+                                                      .                      .                      .
+                                                    EUR                    EUR                    EUR
+        I. Immaterielle Vermögensgegenstände
+        1. Entgeltlich erworbene Konzessionen, gewerbliche 9.471.056,95  351.187,51                0,00
+        Schutzrechte und ähnliche Rechte und Werte sowie Li-
+        zenzen an solchen Rechten und Werten
+        2. Geschäfts- oder Firmenwert               0,00                 15.950,71                 0,00
+                                                 9.471.056,95            367.138,22                0,00
+        II. Sachanlagen
+        1. Grundstücke, grundstücksgleiche Rechte und Bauten 26.674.874,31 930.231,07              0,00
+        einschließlich der Bauten auf fremden Grundstücken
+        2. Grundstücke und grundstücksgleiche Rechte mit 216.503,75       4.664,00                 0,00
+        Wohnbauten
+        3. Breitbandnetz und -anlagen             909.107,69            1.225.146,51               0,00
+        4. Schmutz- und Niederschlagswasseranlagen 164.476.465,44       5.226.100,56               0,00
+        5. Abfallbeseitigungs- und Energieerzeugungsanlagen 41.212.811,72 1.225.499,22             0,00
+        6. Erzeugungs-, Gewinnungs- und Bezugsanlagen 23.755.425,64      487.486,94                0,00
+        7. Verteilungsanlagen                   187.977.589,85          5.111.046,58               0,00
+        8. Mülldeponien                          4.754.762,42            53.670,00                 0,00
+        9. Wertstoffsortieranlagen                856.757,33             11.950,00                 0,00
+        10. Andere Anlagen, Betriebs- und Geschäftsausstattung 16.478.295,14 2.700.065,66       161.554,77
+        11. Geleistete Anzahlungen und Anlagen im Bau 0,00                  0,00                   0,00
+                                                467.312.593,29          16.975.860,54           161.554,77
+        III. Finanzanlagen
+        1. Beteiligungen an assoziierten Unternehmen 0,00                   0,00                   0,00
+        2. Sonstige Ausleihungen                  63.000,00                 0,00                   0,00
+                                                  63.000,00                 0,00                   0,00
+                                                476.846.650,24          17.342.998,76           161.554,77
+                                       Abschreibungen                      Buchwerte
+                                                  31.12.2024             31.12.2024             31.12.2023
+                                                      .                      .                      .
+                                                    EUR                    EUR                    EUR
+        I. Immaterielle Vermögensgegenstände
+        1. Entgeltlich erworbene Konzessionen, gewerbliche 9.822.244,46 2.022.903,00            889.326,00
+        Schutzrechte und ähnliche Rechte und Werte sowie Li-
+        zenzen an solchen Rechten und Werten
+                                                      – Seite 12 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 13 ===
+Abschreibungen                      Buchwerte
+                                                  31.12.2024             31.12.2024             31.12.2023
+                                                      .                      .                      .
+                                                    EUR                    EUR                    EUR
+        2. Geschäfts- oder Firmenwert             15.950,71              223.310,32             239.261,03
+                                                 9.838.195,17           2.246.213,32           1.128.587,03
+        II. Sachanlagen
+        1. Grundstücke, grundstücksgleiche Rechte und Bauten 27.605.105,38 34.113.495,00       28.226.047,00
+        einschließlich der Bauten auf fremden Grundstücken
+        2. Grundstücke und grundstücksgleiche Rechte mit 221.167,75      35.954,50               40.618,50
+        Wohnbauten
+        3. Breitbandnetz und -anlagen            2.134.254,20           51.386.074,00          7.902.943,00
+        4. Schmutz- und Niederschlagswasseranlagen 169.702.566,00       92.674.113,24          81.203.529,40
+        5. Abfallbeseitigungs- und Energieerzeugungsanlagen 42.438.310,94 9.281.173,00         8.269.102,00
+        6. Erzeugungs-, Gewinnungs- und Bezugsanlagen 24.242.912,58     3.445.117,00           2.957.460,00
+        7. Verteilungsanlagen                   193.088.636,43          90.707.916,03          85.397.016,68
+        8. Mülldeponien                          4.808.432,42            626.321,00             679.991,00
+        9. Wertstoffsortieranlagen                868.707,33             149.821,93             161.771,93
+        10. Andere Anlagen, Betriebs- und Geschäftsausstattung 19.016.806,03 11.270.644,00     9.485.171,00
+        11. Geleistete Anzahlungen und Anlagen im Bau 0,00             107.899.902,26         145.290.524,97
+                                                484.126.899,06         401.590.531,96         369.614.175,48
+        III. Finanzanlagen
+        1. Beteiligungen an assoziierten Unternehmen 0,00                51.775,16               60.000,00
+        2. Sonstige Ausleihungen                  63.000,00              193.124,84             218.965,71
+                                                  63.000,00              244.900,00             278.965,71
+                                                494.028.094,23         404.081.645,28         371.021.728,22
+                                                  Konzerneigenkapitalspiegel
+                                                           Mutterunternehmen
+                                        01.01.2024 Entnahme/ Ausschüttung Rücklageneinstellung Konzernjahresüberschuss 31.12.2024
+                                             .             .             .             .            .
+                                          TEUR          TEUR          TEUR          TEUR          TEUR
+        Konzernkapital
+        Stammkapital
+        1. Satzungsmäßiges Stammkapital   20.000                                                  20.000
+        2. Eigene Anteile                 -1.029                                                  -1.029
+                                                      – Seite 13 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 14 ===
+Mutterunternehmen
+                                        01.01.2024 Entnahme/ Ausschüttung Rücklageneinstellung Konzernjahresüberschuss 31.12.2024
+                                             .             .             .             .            .
+                                          TEUR          TEUR          TEUR          TEUR          TEUR
+                                          18.971                                                  18.971
+        Rücklagen
+        1. Allgemeine Rücklage            72.795        -1.500        5.111                       76.406
+        2. Zweckgebundene Rücklagen        250                                                     250
+                                          73.045                                                  76.656
+        Konzernbilanzgewinn               4.522                       -5.111        5.378         4.789
+                                          96.538        -1.500          0           5.378        100.416
+                                                 Konzernkapitalflussrechnung
+                                                                                                   2024
+                                                                                                    .
+                                                                                                  TEUR
+        Cashflow aus der laufenden Geschäftstätigkeit
+        Konzernjahresergebnis                                                                     5.378
+        Abschreibungen auf Gegenstände des Anlagevermögens                                        17.343
+        Zunahme/Abnahme der Rückstellungen                                                        2.014
+        Sonstige zahlungsunwirksame Aufwendungen/Erträge                                          -2.524
+        Zunahme/Abnahme der Vorräte, der Forderungen aus Lieferungen und Leistungen sowie anderer Aktiva, die nicht der Investitions- oder Finanzierungstätigkeit zuzuordnen sind -14.717
+        Zunahme/Abnahme der Verbindlichkeiten aus Lieferungen und Leistungen sowie anderer Passiva, die nicht der Investitions- oder Finanzierungstätigkeit zuzuordnen sind -4.640
+        Gewinn/Verlust aus dem Abgang von Gegenständen den Anlagevermögens                         -41
+        Zinsaufwendungen/Zinserträge                                                              4.255
+        Ertragsteueraufwand/-ertrag                                                                961
+        Ertragsteuerzahlungen                                                                     -3.236
+        = Cashflow aus der laufenden Geschäftstätigkeit                                           4.793
+        Cashflow aus der Investitionstätigkeit
+        Einzahlungen aus Abgängen von Gegenständen des Sachanlagevermögens                         332
+        Auszahlungen für Investitionen in das Sachanlagevermögen                                  -51.630
+        Einzahlungen aus Abgängen von Gegenständen des Finanzanlagevermögens                        26
+        Erhaltene Zinsen                                                                           340
+        = Cashflow aus der Investitionstätigkeit                                                  -50.932
+        Cashflow aus der Finanzierungstätigkeit
+                                                      – Seite 14 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 15 ===
+2024
+                                                                                                    .
+                                                                                                  TEUR
+        Einzahlungen aus der Aufnahme von Bankdarlehen                                            49.625
+        Auszahlungen aus der Tilgung von Bankdarlehen                                             -11.033
+        Entnahme aus der allgemeinen Rücklage für die Ausschüttung an die Mitgliedsgemeinden      -1.500
+        Erhaltene Zuschüsse                                                                       1.250
+        Zuschüsse direkt vom Anlagevermögen abgesetzt                                              902
+        Erhaltene Breitbandförderung                                                              6.530
+        Gezahlte Zinsen                                                                           -4.595
+        = Cashflow aus der Finanzierungstätigkeit                                                 41.179
+        Zahlungswirksame Veränderungen des Finanzmittelfonds                                      -4.960
+        Finanzmittelfonds am Anfang der Periode
+        Liquide Mittel                                                                            7.669
+        Kontokorrentkredit                                                                        -17.811
+                                                                                                  -10.142
+        Finanzmittelfonds am Ende der Periode                                                     -15.102
+        Zusammensetzung des Finanzmittelfonds
+        Liquide Mittel                                                                            8.661
+        Kontokorrentkredit                                                                        -23.763
+                                                                                                  -15.102
+                                                  Konzernlagebericht 2024
+
+                                                Zweckverband Ostholstein (ZVO)
+
+                                                    1. Aufstellungspflicht
+
+        Durch das Umsatzwachstum des ZVO-Konzerns u.a. durch steigende Gaspreise sind die Größenklassengrenzen für die Aufstellungspflicht eines Konzernabschlusse gemäß Publizitätsgesetz überschritten, so dass der ZVO für das Geschäftsjahr 2024 erstmalig einen
+        Konzernabschluss und einen Konzernlagebericht aufstellt. Aufgrund der energie- und kommunalrechtlichen Vorschriften sind der ZVO und die Tochterunternehmen weiterhin verpflichtet, zusätzlich einen Jahresabschluss ohne die Möglichkeit der Inanspruchnahme von
+        Erleichterungen durch den Einbezug in den Konzernabschluss aufzustellen.
+                                              2. Beschreibung der Geschäftstätigkeit
+
+                                                      – Seite 15 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 20 ===
+Aufgrund der Verzögerungen liegen die Pachterlöse noch unter den früheren Annahmen des Businessplanes. Allerdings konnte auch 2024 wieder ein Ertrag aus der Bundesförderung für Personal- und Finanzierungskosten generiert werden. Der Vorjahresertrag enthielt
+        deutlich höhere diesbezügliche Erträge, da erstmalig Zuschüsse für Personal und Finanzierungskosten aus den Jahren vor 2023 eingeworben werden konnten.
+        Aufgrund der gegenüber der Kreditaufnahme zeitlich nachgelagerten Investitionsdurchführung konnten die überschüssigen liquiden Mittel dieses Bereichs vorübergehend an andere Geschäftsbereiche ausgeliehen werden. Dies erfolgte zu marktüblichen Zinsen, die dem
+        Breitbandbereich zugutekommen.
+        Durch die Clusterübergaben haben sich die Abschreibungen entsprechend erhöht und parallel dazu die Anlagen in Bau deutlich reduziert. Die weiteren Kostenpositionen sind insbesondere die Personal- und Finanzierungskosten, die mit der Maximalquote gefördert werden.
+        Unter Berücksichtigung des einmaligen Sondereffektes ergibt sich in Summe ein positives Geschäftsbereichsergebnis in Höhe von 0,2 Mio. €. Es wird davon ausgegangen, dass die Ergebnisse in den nächsten Jahren dauerhaft positiv sein und bisher aufgelaufene Verluste
+        mehr als ausgleichen werden.
+                                         Geschäftsbereich Entwässerung - Niederschlagswasser
+        Neben der Aufgabe der Schmutzwasserbeseitigung wurde dem ZVO in den Gemeinden Ahrensbök, Ratekau, Süsel, Göhl und Probsteierhagen auch die Zuständigkeit für die Beseitigung des Niederschlagswassers übertragen. Dieses Abwasser kann heute überwiegend
+        ohne aufwändige Behandlung wieder in die Natur gegeben werden. Nur an einigen Stellen wird das Niederschlagswasser vor der Einleitung in ein Gewässer gereinigt.
+        Die ausschließlich im Rahmen der Gebührenkalkulation, jedoch nicht im handelsrechtlichen Ergebnis, anzusetzende Eigenkapitalverzinsung liegt 2024 bei 0,03 Mio. €. Die Gesamtverzinsung auf das gebundene Vermögen liegt bei 0,08 Mio. € bzw. 1,0%.
+        Die Betriebserträge liegen auf dem Vorjahresniveau, was mit den Erschließungen von zusätzlichen Entwässerungsflächen in Neubaugebieten und den neuen Gebührensätzen zusammenhängt. Insgesamt sind für das Wirtschaftsjahr 2024 Betriebserträge in Höhe von 1,2
+        Mio. € buchhalterisch erfasst. Gegenüber dem Vorjahr zeigt sich somit weiterhin ein positiver Trend in der Sparte Niederschlagswasser, welcher sich durch die Aufgabenübertragungen der letzten Jahre verstärkt hat.
+        Strombezugs- und sonstige Materialkosten liegen unter dem Vorjahresniveau. Die Fremdleistungen für den Betrieb liegen unter den geplanten Werten, aber über denen des Vorjahres. Der Personalaufwand schließt mit einem Betrag von 0,3 Mio. € ab. Die Kapitalkosten
+        2024 (Zinsen und Abschreibungen) sind mit 0,3 Mio. € im Vergleich zum Vorjahr in etwa konstant geblieben.
+        Das Gesamtergebnis der Sparte Niederschlagswasserbeseitigung unter Berücksichtigung aller Aufwendungen und Erträge weist einen Jahresfehlbetrag in Höhe von -0,3 Mio. € aus.
+        Für das laufende Geschäftsjahr sowie die Folgejahre werden nach derzeitigem Kenntnisstand ein knapp positives Ergebnis sowie stabile Gebühren erwartet.
+                                                      4.3. Ertragslage
+
+                                               Aufwands- und Ertragsentwicklung
+
+        Aufgrund der fehlenden Konzernrechnungslegungspflicht 2023 liegen exakte um konzerninterne Umsätze bereinigte Zahlen für das Vorjahr nicht vor.
+        Bezüglich der Ertragsentwicklung wird auf den vorstehenden Abschnitt 4.2 verwiesen.
+        Das Rohergebnis (Umsatzerlöse zzgl. andere aktivierten Eigenleistungen abzgl. Materialaufwand) beträgt bezogen auf die Gesamtleistung 48,0%.
+        Das gegenüber dem Einzelabschluss des Mutterunternehmens deutlich höhere Konzernergebnis beruht vor allem darauf, dass im Einzelabschluss das Beteiligungsergebnis aus der ZVO Energie GmbH aus der Ausschüttung der Vorjahres niedriger ausfällt als das
+        vollkonsolidierte Ergebnis der 2024 der ZVO Energie GmbH.
+        Die Konzernleitung kommt aufgrund des Erreichens der geplanten Zahlen zu dem Ergebnis, dass die Geschäftsentwicklung insgesamt günstig verlaufen ist.
+
+                                                     4.4. Vermögenslage
+
+                                                      Kapitalstruktur
+
+        Die Konzernbilanzsumme hat sich im Geschäftsjahr 2024 um 48,8 Mio. € oder 11,5% auf 474,3 Mio. € erhöht.
+
+                                                      – Seite 20 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 21 ===
+Das Anlagevermögen hat sich um 33,1 Mio. € oder 8,9% auf 404,1 Mio. € erhöht. Das sind 85,2% (1.1.2024: 87,2%) der Bilanzsumme. Zugängen von 51,6 Mio. € stehen Abschreibungen von 17,3 Mio. €, Abgänge zu Buchwerten von 0,3 Mio. € und nachträgliche
+        Anschaffungskostenminderungen von 0,9 Mio. € gegenüber.
+        Die langfristigen Vermögenswerte (Anlagevermögen von 404,1 Mio. €) ist nahezu vollständig (95,4%) durch Eigenkapital sowie lang- und mittelfristiges Fremdkapital finanziert (Deckungsgrad II). Zum Zeitpunkt der Eröffnungsbilanz (1. Januar 2024) betrug der
+        Deckungsgrad II 86,4%.
+        Das Konzerneigenkapital hat sich um den Konzernjahresüberschuss (5,4 Mio. €), vermindert um die 2024 beschlossene und gezahlte Dividende (1,5 Mio. €), erhöht. Durch den Anstieg der Bilanzsumme verringerte sich die Eigenkapitalquote um 1,5 Prozentpunkte auf 21,2%.
+                                                       Investitionen
+
+        In der Vergangenheit hat sich im Konzern ein Investitionsstau aufgebaut, der nun seit einigen Jahren angegangen wird. Ein Teil der Anlagen wurde in den 60er und 70er Jahren mit den damals typischen Materialien gebaut, das oft sehr viel schneller abgängig ist
+        als heutige Kunststoffrohre. Außerdem wurde in der jüngeren Vergangenheit zum Teil in Anlehnung an die gegebenen Abschreibungen investiert, wobei mit Blick auf die allgemeine Preissteigerung hier de facto eigentlich ein Werteverzehr vorliegt. Daher liegt das
+        Investitionsvolumen im Geschäftsjahr 2024 weit über den tatsächlichen Abschreibungen bzw. dem erwirtschafteten Cashflow aus der laufenden Geschäftstätigkeit. In Summe besteht im gesamten ZVO-Konzern dadurch ein hoher Fremdfinanzierungsbedarf, der aber
+        schon bei den finanzierenden Banken abgesichert wurde.
+        Die Investitionen erfolgten im Berichtsjahr in den Bereichen
+        - Abwasserbeseitigung                                                                   17,2 Mio. €
+        - Breitband-Infrastruktur                                                               13,6 Mio. €
+        - Trinkwasserversorgung                                                                  9,5 Mio. €
+        - Abfallbeseitigung                                                                      4,5 Mio. €
+        - Gasversorgung                                                                          2,5 Mio. €
+        - Gemeinsame Anlagen, sonstiges                                                          4,3 Mio. €
+                                                                                                51,6 Mio. €
+        Durch die sehr hohe über Darlehen finanzierte Investitionstätigkeit hat sich das Anlagevermögen und damit die Bilanzsumme erhöht und die Eigenkapitalquote ist entsprechend gefallen. Dieser Trend wird auch in den nächsten Jahren noch weiter anhalten. Mit den Banken
+        ist diese sinkende Eigenkapitalquote abgesprochen und diese wird von den finanzierenden Banken vom Grundsatz als nicht kritisch angesehen.
+        Aufgrund seiner nicht insolvenzfähigen Rechtsform kann der Zweckverband Fremdkapital günstiger aufnehmen als die anderen Gesellschaften im Konzern. Nachdem nun auch Rechtsprechung vorliegt, die eine Weitergabe von finanziellen Mitteln über eine Gemeinde
+        oder ein kommunalrechtliches Unternehmen ermöglicht, sollen zukünftige Kreditaufnahmen so weit wie möglich durch den Zweckverband aufgenommen und dann im Bedarfsfall gegebenenfalls mit einem kleinen Aufschlag weitergegeben werden.
+        Von den Konzernverbindlichkeiten (320,6 Mio. €) entfallen 255,7 Mio. € auf Verbindlichkeiten gegenüber Kreditinstituten. Hiervon haben 28,8 Mio. € eine Restlaufzeit bis zu einem Jahr, 49,0 Mio. € eine Restlaufzeit von mehr als einem und bis zu fünf Jahren und 177,9
+        Mio. € eine Restlaufzeit von mehr als fünf Jahren. Die übrigen Verbindlichkeiten sind ganz überwiegend kurzfristig.
+                                                       4.5. Finanzlage
+        Der Cashflow aus der laufenden Geschäftstätigkeit (4,8 Mio. €) entspricht in etwa dem Konzernjahresergebnis (5,4 Mio. €). Die hohen Auszahlungen für Investitionen in das Sachanlagevermögen (51,6 Mio. €) wurden durch Zuschüsse (8,7 Mio. €) und im Übrigen
+        durch die Aufnahme von Bankdarlehen finanziert.
+        Zugesagte, aber nicht ausgenutzte Kreditlinien, beliefen sich zum Bilanzstichtag auf 6,1 Mio. €. Die Fähigkeit des Konzerns, seine Zahlungsverpflichtungen zu erfüllen, stand im Berichtsjahr und steht auch künftig außer Zweifel. Liquiditätsengpässe bestanden nicht
+        und sind nicht erkennbar.
+                                        5. Finanzielle und nichtfinanzielle Leistungsindikatoren
+
+                                                      – Seite 21 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 28 ===
+31.12.2024
+                                                                                                    .
+                                                                                                  TEUR
+        Firmenwert                                                                                 223
+                                                                                                    0
+        Latente Steuern                                                                           -9.069
+        Zahlen aus der Neubewertung                                                               21.376
+        Konzerneigenkapital                                                                      100.416
+                            BESTÄTIGUNGSVERMERK     DES  UNABHÄNGIGEN    ABSCHLUSSPRÜFERS
+
+        An den Zweckverband Ostholstein, Sierksdorf
+
+                                                      Prüfungsurteile
+        Wir haben den Konzernabschluss des Zweckverband Ostholstein, Sierksdorf, und seiner Tochtergesellschaften (der Konzern) - bestehend aus der Konzernbilanz zum 31. Dezember 2024, der Konzern-Gewinn- und Verlustrechnung, dem Konzerneigenkapitalspiegel und
+        der Konzernkapitalflussrechnung für das Geschäftsjahr vom 1. Januar 2024 bis zum 31. Dezember 2024 sowie dem Konzernanhang, einschließlich der Darstellung der Bilanzierungs- und Bewertungsmethoden - geprüft. Darüber hinaus haben wir den Konzernlagebericht
+        des Zweckverband Ostholstein, Sierksdorf, für das Geschäftsjahr vom 1. Januar 2024 bis zum 31. Dezember 2024 geprüft.
+        Nach unserer Beurteilung aufgrund der bei der Prüfung gewonnenen Erkenntnisse
+          –entspricht der beigefügte Konzernabschluss in allen wesentlichen Belangen den deutschen handelsrechtlichen Vorschriften und vermittelt unter Beachtung der deutschen Grundsätze ordnungsmäßiger Buchführung ein den tatsächlichen Verhältnissen entsprechendes
+           Bild der Vermögens- und Finanzlage des Konzerns zum 31. Dezember 2024 sowie seiner Ertragslage für das Geschäftsjahr vom 1. Januar 2024 bis zum 31. Dezember 2024 und
+          –vermittelt der beigefügte Konzernlagebericht insgesamt ein zutreffendes Bild von der Lage des Konzerns. In allen wesentlichen Belangen steht dieser Konzernlagebericht in Einklang mit dem Konzernabschluss, entspricht den deutschen gesetzlichen Vorschriften
+           und stellt die Chancen und Risiken der zukünftigen Entwicklung zutreffend dar.
+        Gemäß § 322 Absatz 3 Satz 1 HGB erklären wir, dass unsere Prüfung zu keinen Einwendungen gegen die Ordnungsmäßigkeit des Konzernabschlusses und des Konzernlageberichts geführt hat.
+                                                Grundlage für die Prüfungsurteile
+
+        Wir haben unsere Prüfung des Konzernabschlusses und des Konzernlageberichts in Übereinstimmung mit § 317 HGB unter Beachtung der vom Institut der Wirtschaftsprüfer (IDW) festgestellten deutschen Grundsätze ordnungsmäßiger Abschlussprüfung durchgeführt.
+        Unsere Verantwortung nach diesen Vorschriften und Grundsätzen ist im Abschnitt ''Verantwortung des Abschlussprüfers für die Prüfung des Konzernabschlusses und des Konzernlageberichts'' unseres Bestätigungsvermerks weitergehend beschrieben. Wir sind von den
+        Konzernunternehmen unabhängig in Übereinstimmung mit den deutschen handelsrechtlichen und berufsrechtlichen Vorschriften und haben unsere sonstigen deutschen Berufspflichten in Übereinstimmung mit diesen Anforderungen erfüllt. Wir sind der Auffassung, dass
+        die von uns erlangten Prüfungsnachweise ausreichend und geeignet sind, um als Grundlage für unsere Prüfungsurteile zum Konzernabschluss und zum Konzernlagebericht zu dienen.
+              Verantwortung der gesetzlichen Vertreter und der Verbandsversammlung für den Konzernabschluss und den Konzernlagebericht
+        Die gesetzlichen Vertreter sind verantwortlich für die Aufstellung des Konzernabschlusses, der den deutschen handelsrechtlichen Vorschriften in allen wesentlichen Belangen entspricht, und dafür, dass der Konzernabschluss unter Beachtung der deutschen Grundsätze
+        ordnungsmäßiger Buchführung ein den tatsächlichen Verhältnissen entsprechendes Bild der Vermögens-, Finanz- und Ertragslage des Konzerns vermittelt. Ferner sind die gesetzlichen Vertreter verantwortlich für die internen Kontrollen, die sie in Übereinstimmung mit
+        den deutschen Grundsätzen ordnungsmäßiger Buchführung als notwendig bestimmt haben, um die Aufstellung eines Konzernabschlusses zu ermöglichen, der frei von wesentlichen falschen Darstellungen aufgrund von dolosen Handlungen (d. h. Manipulationen der
+        Rechnungslegung und Vermögensschädigungen) oder Irrtümern ist.
+
+                                                      – Seite 28 von 31 –
+                                                   Tag der Erstellung: 04.08.2026
+                                                 Auszug aus dem Unternehmensregister

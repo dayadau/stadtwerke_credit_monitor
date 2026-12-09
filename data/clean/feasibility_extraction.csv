@@ -1,0 +1,35 @@
+utility,entity_type,gaap,fiscal_year,field,value,unit,page,label_in_report,status,note
+Osnabrück,Konzern,HGB,2025,equity,231732208.03,EUR,3,A. Eigenkapital,found,
+Osnabrück,Konzern,HGB,2025,total_assets,1006076244.62,EUR,3,Bilanzsumme (Aktiva = Passiva),found,same on both sides
+Osnabrück,Konzern,HGB,2025,operating_cf,75928,TEUR,21,12. = Cashflow aus der laufenden Geschäftstätigkeit,found,
+Osnabrück,Konzern,HGB,2025,capex,110548,TEUR,21,16. Auszahlungen für Investitionen in das Sachanlagevermögen + 14. ... immaterielle Anlagevermögen,found,sum of 109147 (Sachanlagen) + 1401 (immaterielle)
+Osnabrück,Konzern,HGB,2025,net_profit,21494200.92,EUR,4,22. Konzernjahresüberschuss,found,
+Osnabrück,Konzern,HGB,2025,querverbund_loss,17.3,Mio EUR,32,Jahresfehlbetrag SWO Mobil (Gewinnabführungsvertrag),found,ÖPNV loss taken over by SWO; city pays 16.8 Mio EUR subsidy to SWO. Bäder: 6.4 Mio EUR loss compensation from city (p.31)
+Osnabrück,Konzern,HGB,2025,planned_capex,137.8,Mio EUR,37,Prognosebericht Plan 2026,partial,only 2026 found; later years not found (text cut off)
+Osnabrück,Konzern,HGB,2025,stated_equity_ratio,23.0,%,35,Eigenkapitalquote,found,prior year 20.1%
+MVV,Konzern,IFRS,2025 (FY to 30.9.2025),equity,2615202,TEUR,241,(unlabelled total row; p.242 'Gesamtes Kapital'),partial,total row has no label in table
+MVV,Konzern,IFRS,2025 (FY to 30.9.2025),total_assets,6634104,TEUR,240-241,(unlabelled total rows Aktiva/Passiva),partial,same on both sides; rows unlabelled
+MVV,Konzern,IFRS,2025 (FY to 30.9.2025),operating_cf,462318,TEUR,243,Cashflow aus der laufenden Geschäftstätigkeit,found,
+MVV,Konzern,IFRS,2025 (FY to 30.9.2025),capex,466404,TEUR,243,"Auszahlungen für Investitionen in immaterielle Vermögenswerte, Sachanlagen ...",found,label continues; Lagebericht p.55 states total investment 501 Mio EUR (different definition)
+MVV,Konzern,IFRS,2025 (FY to 30.9.2025),net_profit,186803,TEUR,238,Jahresüberschuss,found,124540 attributable to MVV shareholders
+MVV,Konzern,IFRS,2025 (FY to 30.9.2025),querverbund_loss,,,,,missing,not applicable / not reported (listed AG)
+MVV,Konzern,IFRS,2025 (FY to 30.9.2025),planned_capex,7000,Mio EUR,61 (Lagebericht),rund 7 Mrd Euro ... investieren,partial,no end year given
+MVV,Konzern,IFRS,2025 (FY to 30.9.2025),stated_equity_ratio,44.1,%,54 (Lagebericht),bereinigte Eigenkapitalquote,found,ADJUSTED ratio (IFRS 9 effects removed); prior year 42.5%
+Osterholz,Einzelabschluss (GmbH & Co. KG),HGB,2025,equity,47411403.10,EUR,13-14,(total after V. Jahresüberschuss; no separate label),partial,Lagebericht p.9 confirms T€ 47.411
+Osterholz,Einzelabschluss (GmbH & Co. KG),HGB,2025,total_assets,120704821.03,EUR,13-14,Bilanzsumme (Aktiva = Passiva),found,same on both sides
+Osterholz,Einzelabschluss (GmbH & Co. KG),HGB,2025,operating_cf,15328,TEUR,10 (Lagebericht),Aus laufender Geschäftstätigkeit,partial,no Kapitalflussrechnung in Jahresabschluss; only Lagebericht table. Prior year only 707 TEUR
+Osterholz,Einzelabschluss (GmbH & Co. KG),HGB,2025,capex,11200,TEUR,8 (Lagebericht),GESAMTBETRAG DER INVESTITIONEN,found,cash outflow from investing -9521 TEUR (p.10)
+Osterholz,Einzelabschluss (GmbH & Co. KG),HGB,2025,net_profit,5470238.08,EUR,15-16,16. JAHRESÜBERSCHUSS,found,
+Osterholz,Einzelabschluss (GmbH & Co. KG),HGB,2025,querverbund_loss,,,,,missing,Bäderbetriebe GmbH is Kommanditist (47.38%) but no loss figures shown
+Osterholz,Einzelabschluss (GmbH & Co. KG),HGB,2025,planned_capex,,,12,Prognosebericht,missing,only revenue/earnings forecast 2026-2028
+Osterholz,Einzelabschluss (GmbH & Co. KG),HGB,2025,stated_equity_ratio,39.3,%,9,Eigenkapitalquote,found,prior year 40.9%; prior-year figures were adjusted
+Köln,Konzern,HGB,2025,total_assets,7888949282.52,EUR,1 (public notice),Bilanzsumme,found,only figure in 2025 public notice; full 2025 report not online
+Köln,Konzern,HGB,2024,equity,2528.1,Mio EUR,42 (Lagebericht text),Das Eigenkapital beläuft sich ... auf,partial,from Lagebericht text not balance sheet table (fallback year 2024)
+Köln,Konzern,HGB,2024,total_assets,7709.3,Mio EUR,42-43 (Lagebericht),Konzern-Bilanzsumme,partial,balance sheet p.61 not in extracted text
+Köln,Konzern,HGB,2024,operating_cf,664.1,Mio EUR,44,Cashflow aus der laufenden Geschäftstätigkeit (Kurzfassung),found,
+Köln,Konzern,HGB,2024,capex,715.3,Mio EUR,44,Auszahlungen ... für Investitionen in Sachanlagen; immaterielle Vermögenswerte und Finanzanlagen,found,includes Finanzanlagen (different definition)
+Köln,Konzern,HGB,2024,net_profit,299.7,Mio EUR,38,Konzernjahresüberschuss,found,press article on 2025 results gives prior year as 299.8
+Köln,Konzern,HGB,2024,querverbund_loss,185.1,Mio EUR,41,Verlustübernahme gegenüber der KVB,found,KölnBäder not found
+Köln,Konzern,HGB,2024,planned_capex,750-1000,Mio EUR,8 (Vorwort),Bandbreite von 750 bis 1.000 Mio. € (2025),partial,only next year
+Köln,Konzern,HGB,2024,stated_equity_ratio,32.8,%,42,Eigenkapitalquote,found,prior year 31.0%
+Augsburg,Konzern,HGB,2025,all,,,,,missing,Holding report not found online; only subsidiary swa Netze GmbH audit report public

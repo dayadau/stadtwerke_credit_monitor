@@ -1,0 +1,136 @@
+{
+ "script": "code/find_pages.py",
+ "version": "1.1",
+ "run_at": "2026-12-07T12:22:34",
+ "keywords_file": "config/page_keywords.json",
+ "keywords_version": "1.2",
+ "keywords_sha256": "fae23fe22d3e77f8787108af622fe76b63ae6b8cf736e5801df7dd029a9b14db",
+ "utilities": [
+  {
+   "utility_id": "r02",
+   "report_file": "data/sampling/checklist/r02_JA_2025.pdf",
+   "pdf_sha256": "a0f07750893c993e59ea86c0226098f0875c97de85fe143f23dce5d12e14fdf4",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 42,
+   "n_pages_selected": 28,
+   "warning": ""
+  },
+  {
+   "utility_id": "r05",
+   "report_file": "data/sampling/checklist/r05_JA_2025.pdf",
+   "pdf_sha256": "a156a50e2d9908f7f18f3ff5237d6bb870b376ee722fe3b761258eb0a342de91",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 31,
+   "n_pages_selected": 19,
+   "warning": ""
+  },
+  {
+   "utility_id": "r06",
+   "report_file": "data/sampling/checklist/r06_JA_2025.pdf",
+   "pdf_sha256": "137ec5db1a8f53dc8a28c5eb78552fd1a9dc5ea6de002ce575a539ffb35a294c",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 18,
+   "n_pages_selected": 14,
+   "warning": ""
+  },
+  {
+   "utility_id": "r08",
+   "report_file": "data/sampling/checklist/r08_JA_2025.pdf",
+   "pdf_sha256": "8604deacda2744df4ebade4a8251c1de2094ffdb6879453c28ed986b362bc0c7",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 38,
+   "n_pages_selected": 22,
+   "warning": ""
+  },
+  {
+   "utility_id": "r11",
+   "report_file": "data/sampling/checklist/r11_JA_2025.pdf",
+   "pdf_sha256": "ca8b699251d1ad57e8cfffa73581cc43286503cd3bcb8234843738b44b3df760",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 31,
+   "n_pages_selected": 22,
+   "warning": ""
+  },
+  {
+   "utility_id": "r12",
+   "report_file": "data/sampling/checklist/r12_JA_2025.pdf",
+   "pdf_sha256": "2e12f5e505552e57517d2ebabf5b26fec5aa0699a5d600cf6249ac7137c336a2",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 34,
+   "n_pages_selected": 23,
+   "warning": ""
+  },
+  {
+   "utility_id": "r14",
+   "report_file": "data/sampling/checklist/r14_JA_2025.pdf",
+   "pdf_sha256": "ebf34f6f035f97d9dc5c2b2c4678c5b1974a701c62b644ff8c4998c8f30f814f",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 26,
+   "n_pages_selected": 19,
+   "warning": ""
+  },
+  {
+   "utility_id": "r15",
+   "report_file": "data/sampling/checklist/r15_JA_2025.pdf",
+   "pdf_sha256": "e02e1d087fe04c213fd37cddcb58ff95636b56d895b201ba81c3b4f740a162a2",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 28,
+   "n_pages_selected": 16,
+   "warning": ""
+  },
+  {
+   "utility_id": "r16",
+   "report_file": "data/sampling/checklist/r16_JA_2024.pdf",
+   "pdf_sha256": "a3e1a043ce6538b10fabc25d4eaf6e945476b7c39394ae5df8ca07c6484f03c9",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 47,
+   "n_pages_selected": 29,
+   "warning": ""
+  },
+  {
+   "utility_id": "r17",
+   "report_file": "data/sampling/checklist/r17_JA_2024.pdf",
+   "pdf_sha256": "28f37c09c02a614b7305c3b1ae040c90ec6d8b7e4d50c73c6b9673464e54cf26",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 23,
+   "n_pages_selected": 18,
+   "warning": ""
+  },
+  {
+   "utility_id": "r22",
+   "report_file": "data/sampling/checklist/r22_JA_2024.pdf",
+   "pdf_sha256": "c9bac424981b5a21406fce973a5cdda2c012febdc2035b9879cdeea9bd17a87b",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 24,
+   "n_pages_selected": 18,
+   "warning": ""
+  },
+  {
+   "utility_id": "r31",
+   "report_file": "data/sampling/checklist/r31_JA_2024.pdf",
+   "pdf_sha256": "578732de15aea23d67b7c7a889e044949a38a2bbb6bf7af5aa59b2ab4ad7010f",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 31,
+   "n_pages_selected": 16,
+   "warning": ""
+  },
+  {
+   "utility_id": "r37",
+   "report_file": "data/sampling/checklist/r37_JA_2025.pdf",
+   "pdf_sha256": "7b39d2db1532b62d44e64e72d0e66b94e7e7fd42031700481b634fdb7422577b",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 9,
+   "n_pages_selected": 6,
+   "warning": ""
+  },
+  {
+   "utility_id": "r50",
+   "report_file": "data/sampling/checklist/r50_JA_2024.pdf",
+   "pdf_sha256": "4a595962a7812f5321ea43e504d354e98244b733f02e427937523b8692291ea4",
+   "extractor": "pdfplumber 0.11.10",
+   "n_pages_total": 24,
+   "n_pages_selected": 14,
+   "warning": ""
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+mastr_id,name,state,source_file,excluded_keyword
+SNB982046657236,50Hertz Transmission GmbH,Berlin,mastr_strom_2026-12-02.csv,50Hertz
+SNB976890256486,Amprion GmbH,Nordrhein-Westfalen,mastr_strom_2026-12-02.csv,Amprion
+SNB914411628732,BASF InfraService & Solutions Lausitz GmbH,Brandenburg,mastr_strom_2026-12-02.csv,Infraserv
+SNB903166209006,CCF Cassella Chemiepark Frankfurt GmbH,Hessen,mastr_strom_2026-12-02.csv,Chemiepark
+SNB942182027607,"DB Energie GmbH (Bahnstromnetz 16,7 Hz)",Hessen,mastr_strom_2026-12-02.csv,DB Energie
+SNB960263813482,DB Energie GmbH (Verteilernetz 50 Hz),Hessen,mastr_strom_2026-12-02.csv,DB Energie
+SNB935015390610,enercity Flughafen Netz GmbH,Niedersachsen,mastr_strom_2026-12-02.csv,Flughafen
+SNB958116260552,Flughafen Düsseldorf GmbH,Nordrhein-Westfalen,mastr_strom_2026-12-02.csv,Flughafen
+SNB939548785561,Flughafen Energie & Wasser GmbH,Berlin,mastr_strom_2026-12-02.csv,Flughafen
+SNB971155221315,Flughafen Köln/Bonn GmbH,Nordrhein-Westfalen,mastr_strom_2026-12-02.csv,Flughafen
+SNB990792528632,Flughafen Leipzig/Halle Gesellschaft mit beschränkter Haftung,Sachsen,mastr_strom_2026-12-02.csv,Flughafen
+SNB919526009605,Flughafen München GmbH,Bayern,mastr_strom_2026-12-02.csv,Flughafen
+SNB938180557147,Flughafen Nürnberg Energie GmbH,Bayern,mastr_strom_2026-12-02.csv,Flughafen
+SNB946934291780,Flughafen Stuttgart Energie GmbH,Baden-Württemberg,mastr_strom_2026-12-02.csv,Flughafen
+GNB986777188069,Industriepark Werk Bobingen GmbH & Co. KG,Bayern,mastr_gas_2026-12-02.csv,Industriepark
+GNB945559281084,InfraServ GmbH & Co. Gendorf KG,Bayern,mastr_gas_2026-12-02.csv,Infraserv
+GNB968473558469,Infraserv GmbH & Co. Höchst KG,Hessen,mastr_gas_2026-12-02.csv,Infraserv
+SNB960884494671,InfraServ GmbH & Co. Wiesbaden KG,Hessen,mastr_strom_2026-12-02.csv,Infraserv
+SNB942732578894,InfraServ Gendorf Netze GmbH,Bayern,mastr_strom_2026-12-02.csv,Infraserv
+SNB977535807001,Infraserv Netze GmbH,Hessen,mastr_strom_2026-12-02.csv,Infraserv
+GNB972235472726,Open Grid Europe GmbH,Nordrhein-Westfalen,mastr_gas_2026-12-02.csv,Open Grid Europe
+SNB944835186174,TenneT Offshore 1. Beteiligungsgesellschaft mbH,Bayern,mastr_strom_2026-12-02.csv,TenneT
+SNB976089191796,TenneT Offshore 9. Beteiligungsgesellschaft mbH,Bayern,mastr_strom_2026-12-02.csv,TenneT
+SNB970734009313,TenneT Offshore DolWin3 GmbH & Co. KG,Bayern,mastr_strom_2026-12-02.csv,TenneT
+SNB970033313272,TenneT TSO GmbH,Bayern,mastr_strom_2026-12-02.csv,TenneT
+SNB984944755380,TransnetBW GmbH,Baden-Württemberg,mastr_strom_2026-12-02.csv,TransnetBW
+SNB933760214908,Veolia Industriepark Deutschland GmbH,Nordrhein-Westfalen,mastr_strom_2026-12-02.csv,Industriepark

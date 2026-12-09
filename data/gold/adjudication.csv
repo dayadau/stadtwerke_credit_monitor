@@ -1,0 +1,11 @@
+﻿utility_id;field;gold_label;haiku;sonnet;gold_page;pdf_check_what_the_report_says;verdict (gold_error / model_error / both_ok / unclear);corrected_gold_value;checked_on
+r05;net_profit;7.285.165,03 €;7.285.166,03 EUR;7.285.166,03 EUR;4;It stated 7.285.165,03;both_ok;7.285.165,03 €;2026-12-07
+r02;interest_expense;384.526,82 €;1.022.882,65 €;1.022.882,65 €;4;"Used line ""10. Sonstige Zinsen und ähnliche Erträge"" instead";gold_error;1.022.882,65;2026-12-07
+r05;entity_type;single;group;group;;Mistake with r37;gold_error;group;2026-12-07
+r05;capex_ppe;-2.202 T€;-30.347 TEUR;-30.347 TEUR;19;Mistaked between PPE and Intangible cap_ex;gold_error;-30.347 TEUR;2026-12-07
+r05;capex_intangible;-30.347 T€;-2.202 TEUR;-2.202 TEUR;19;Mistaked between PPE and Intangible cap_ex;gold_error;-2.202 TEUR;2026-12-07
+r37;entity_type;group;single;single;;Mistake with r5;gold_error;single;2026-12-07
+r02;owner_equity_injection;;0,00 T€;0,00 T€;;Do not fill because could not find any information. AI directly fill 0;both_ok;0,00 T€;2026-12-07
+r02;h_bank_debt_maturity;;46.934.640,30 €;46.934.640,30 €;;Did not fill in gold_set because bank_debt was available;both_ok;46.934.640,30 €;2026-12-07
+r02;has_profit_transfer_agreement;n;y;y;;Couldnt find information in PDF therefore concluded no;gold_error;y;2026-12-07
+r05;has_profit_transfer_agreement;y;n;(empty);;Couldnt find information in PDF therefore concluded no. Label as yes earlier must be human error;gold_error;n;2026-12-07

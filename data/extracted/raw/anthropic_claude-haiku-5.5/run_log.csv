@@ -1,0 +1,16 @@
+timestamp_utc,model,utility_id,prompt_sha12,status,prompt_tokens,completion_tokens,cost_usd,seconds,note
+2026-12-06T14:52:10+00:00,anthropic/claude-haiku-5.5,r02,8d5eae6b8a8f,ok,48962,13489,0.0116407,49.3,
+2026-12-06T14:53:01+00:00,anthropic/claude-haiku-5.5,r05,8d5eae6b8a8f,ok,42225,14053,0.011249,50.8,
+2026-12-06T14:53:37+00:00,anthropic/claude-haiku-5.5,r37,8d5eae6b8a8f,ok,16299,9970,0.0066149,36.2,
+2026-12-06T18:52:17+00:00,anthropic/claude-haiku-5.5,r06,8d5eae6b8a8f,ok,24306,11093,0.0079771,38.1,
+2026-12-06T18:53:00+00:00,anthropic/claude-haiku-5.5,r08,8d5eae6b8a8f,ok,43655,11998,0.0103645,42.3,
+2026-12-06T18:53:44+00:00,anthropic/claude-haiku-5.5,r11,8d5eae6b8a8f,ok,42196,12282,0.0103606,43.8,
+2026-12-06T18:54:23+00:00,anthropic/claude-haiku-5.5,r12,8d5eae6b8a8f,ok,45512,10623,0.0098627,39.4,
+2026-12-06T18:55:23+00:00,anthropic/claude-haiku-5.5,r14,8d5eae6b8a8f,truncated,39421,16000,0.0119421,59.7,hit max_tokens
+2026-12-06T18:56:04+00:00,anthropic/claude-haiku-5.5,r15,8d5eae6b8a8f,ok,28411,11362,0.0085221,41.1,
+2026-12-06T18:56:57+00:00,anthropic/claude-haiku-5.5,r16,8d5eae6b8a8f,ok,42785,14208,0.0113825,52.8,
+2026-12-06T18:57:39+00:00,anthropic/claude-haiku-5.5,r17,8d5eae6b8a8f,ok,38801,12068,0.0099141,42.1,
+2026-12-06T18:58:23+00:00,anthropic/claude-haiku-5.5,r22,8d5eae6b8a8f,ok,35781,12461,0.0098086,44.6,
+2026-12-06T18:59:10+00:00,anthropic/claude-haiku-5.5,r31,8d5eae6b8a8f,ok,30081,13222,0.0096191,46.9,
+2026-12-06T18:59:45+00:00,anthropic/claude-haiku-5.5,r50,8d5eae6b8a8f,ok,27539,10128,0.0078179,35.1,
+2026-12-07T12:19:53+00:00,anthropic/claude-haiku-5.5,r14,8d5eae6b8a8f,ok,39421,14600,0.0112421,54.2,

@@ -1,0 +1,11 @@
+﻿until,item,pwc_eur_bn,model_eur_bn,difference_pct
+2030,investment,138,137.9,-0.1
+2030,grants,10,14.2,41.7
+2030,depreciation,89,83.2,-6.5
+2030,release_of_grants,10,8.3,-16.5
+2030,net_financing_need,49,48.9,-0.2
+2035,investment,343,342.5,-0.1
+2035,grants,32,39.5,23.5
+2035,depreciation,193,195.5,1.3
+2035,release_of_grants,21,20.0,-4.7
+2035,net_financing_need,138,127.5,-7.6

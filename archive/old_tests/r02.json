@@ -1,0 +1,484 @@
+{
+  "utility_id": "r02",
+  "report_file": "data/sampling/checklist/r02_JA_2025.pdf",
+  "prompt_version": "v2",
+  "metadata": {
+    "fiscal_year": "2025",
+    "entity_type": "group",
+    "accounting_standard": "HGB",
+    "pl_layout": "GKV",
+    "has_cash_flow_statement": "y",
+    "has_profit_transfer_agreement": {
+      "answer": "y",
+      "quote": "Zudem befasste sich das Gremium mit dem weiteren Vorgehen zur Anpassung der im Ergebnisabführungsvertrag zwischen der Stadtwerke Ettlingen GmbH und ihrer Tochtergesellschaft SWE Netz GmbH festgelegten festen Ausgleichszahlung an deren Minderheitsgesellschafter.",
+      "page_pdf": 41,
+      "page_printed": "41"
+    }
+  },
+  "core": {
+    "total_assets": {
+      "status": "found",
+      "value_current": "134.281.136,46",
+      "value_prior": "128.908.908,63",
+      "unit": "€",
+      "page_pdf": 5,
+      "page_printed": "5",
+      "label": "Summe Aktiva",
+      "note": "Konzernbilanz. Summe Passiva on page 6 shows the same figures."
+    },
+    "equity": {
+      "status": "found",
+      "value_current": "50.518.741,00",
+      "value_prior": "51.047.679,24",
+      "unit": "€",
+      "page_pdf": 6,
+      "page_printed": "6",
+      "label": "Summe Eigenkapital",
+      "note": "Konzernbilanz. Includes VI. Eigenkapitalanteile anderer Gesellschafter and VII. Neubewertungsrücklage."
+    },
+    "special_item_grants": {
+      "status": "found",
+      "value_current": "9.678.315,96",
+      "value_prior": "9.476.439,57",
+      "unit": "€",
+      "page_pdf": 6,
+      "page_printed": "6",
+      "label": "Summe Sonderposten",
+      "note": "Only line in group: Sonderposten für Investitionszuschüsse des Anlagevermögens (same figures). Separate line C. Empfangene Ertragszuschüsse 0,00 / 0,00. Notes p.9: Sonderposten contains only Ertragszuschüsse received since 2003."
+    },
+    "bank_debt": {
+      "status": "found",
+      "value_current": "46.934.640,30",
+      "value_prior": "38.246.772,27",
+      "unit": "€",
+      "page_pdf": 6,
+      "page_printed": "6",
+      "label": "1. Verbindlichkeiten gegenüber Kreditinstituten",
+      "note": "Verbindlichkeiten gegenüber dem Gesellschafter 241.688,41 € (Vorjahr 243.117,41 €) (label: 4. Verbindlichkeiten gegenüber dem Gesellschafter) not included"
+    },
+    "cash": {
+      "status": "found",
+      "value_current": "450.973,85",
+      "value_prior": "784.978,54",
+      "unit": "€",
+      "page_pdf": 5,
+      "page_printed": "5",
+      "label": "III. Kassenbestand, Guthaben bei Kreditinstituten",
+      "note": ""
+    },
+    "depreciation": {
+      "status": "found",
+      "value_current": "7.117.985,90",
+      "value_prior": "6.850.209,57",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen",
+      "note": "The text does not say grant releases are netted with depreciation. Notes p.9 only say the Sonderposten is released to income in line with the asset's depreciation."
+    },
+    "interest_expense": {
+      "status": "found",
+      "value_current": "1.022.882,65",
+      "value_prior": "873.090,95",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "11. Zinsen und ähnliche Aufwendungen",
+      "note": "davon aus der Aufzinsung von Rückstellungen 12.059,82 (Vorjahr 16.791,20)"
+    },
+    "net_profit": {
+      "status": "found",
+      "value_current": "-528.938,24",
+      "value_prior": "384.877,84",
+      "unit": "T€",
+      "page_pdf": 19,
+      "page_printed": "19",
+      "label": "Konzernjahresfehlbetrag(-) / überschuss(+)",
+      "note": "No P&L line before the minority split is printed. The P&L bottom line 'Konzernjahresfehlbetrag/Konzernjahresüberschuss' -494.653,79 / 425.745,79 € (p.8) comes AFTER '14. Jahresergebnis anderer Gesellschafter' 34.284,45 / 40.867,95 and after '15. Aufgrund eines Ergebnisabführungsvertrages abgeführter Gewinn' 239.000,00 / 239.000,00. Value copied from the Konzern-Eigenkapitalspiegel, column 'Gesamtes EK' (Eigenes EK -494.653,79, Minderheiten -34.284,45). The table header says 'in T€', but the figures have cents and match the € balance sheet (e.g. Gesamtes EK 50.518.741,00), so the header looks misprinted. Please check."
+    },
+    "capex_ppe": {
+      "status": "found",
+      "value_current": "-15.700",
+      "value_prior": "-9.659",
+      "unit": "T€",
+      "page_pdf": 20,
+      "page_printed": "20",
+      "label": "Auszahlungen für Investitionen in das Sachanlagevermögen(saldiert mit Baukostenzuschüssen)",
+      "note": "Konzern-Kapitalflussrechnung. Net of Baukostenzuschüsse, as the label says."
+    },
+    "capex_intangible": {
+      "status": "found",
+      "value_current": "-19",
+      "value_prior": "-32",
+      "unit": "T€",
+      "page_pdf": 20,
+      "page_printed": "20",
+      "label": "Auszahlungenfür Investitionen in das immaterielle Anlagevermögen",
+      "note": "Konzern-Kapitalflussrechnung"
+    },
+    "grants_received": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No separate grant line in the investing or financing section of the Konzern-Kapitalflussrechnung (p.20). Customer Baukostenzuschüsse are netted in the capex_ppe line ('saldiert mit Baukostenzuschüssen')."
+    },
+    "owner_equity_injection": {
+      "status": "found",
+      "value_current": "0,00",
+      "value_prior": "0,00",
+      "unit": "T€",
+      "page_pdf": 19,
+      "page_printed": "19",
+      "label": "Einlage des Gesellschafters",
+      "note": "Konzern-Eigenkapitalspiegel, 0,00 in all columns for both years. The header says 'in T€', but the figures look like €. The cash flow statement has no equity injection line."
+    },
+    "city_loss_compensation": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Verlustausgleich, Verlustübernahme, Querverbund or Betrauungsakt amount found. 'Ausgleichszahlung' only refers to the fixed payment to SWN minority shareholders under the EAV (p.41). Pools show up as SWE's own business segment 'Schwimmbäder' in the revenue table (p.13). No buses/ÖPNV mentioned.",
+      "qv_direction": "internal",
+      "quote": "Weitere Beratungsschwerpunkte waren das neue Überdachungskonzept für das Waldbad Schöllbronn sowie die allgemeine Sicherheitslage und die Haus- und Badeordnung in den Ettlinger Bädern."
+    },
+    "stated_equity_ratio_pct": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Eigenkapitalquote printed on the given pages. P.28 only mentions 'hohen Eigenkapital' and the 'eigenkapitalähnlichen Positionen Sonderposten und Ertragszuschüsse'.",
+      "quote": null
+    },
+    "planned_capex_next_year": {
+      "status": "found",
+      "value_current": null,
+      "value_prior": null,
+      "unit": "T€",
+      "page_pdf": 28,
+      "page_printed": "28",
+      "label": "Investitionen",
+      "note": "No group total printed. Wirtschaftsplan 2026 shows one figure per company: SWE 11.372, SWN 8.322, GVMD 1.420 (T€). Python should sum them.",
+      "period_text": "2026"
+    },
+    "grant_release": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No amount printed. Notes p.9 say the Sonderposten is released in line with depreciation, but give no figure. The CF line 'Sonstige zahlungsunwirksame Erträge (-)' -545 / -550 T€ (p.20) is not labelled as grant release."
+    }
+  },
+  "helpers": {
+    "h_total_passiva": {
+      "status": "found",
+      "value_current": "134.281.136,46",
+      "value_prior": "128.908.908,63",
+      "unit": "€",
+      "page_pdf": 6,
+      "page_printed": "6",
+      "label": "Summe Passiva",
+      "note": ""
+    },
+    "h_asset_groups": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "115.260.229,59",
+          "value_prior": "106.232.062,96",
+          "unit": "€",
+          "page_pdf": 5,
+          "page_printed": "5",
+          "label": "Summe Anlagevermögen",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "18.987.406,87",
+          "value_prior": "22.643.345,67",
+          "unit": "€",
+          "page_pdf": 5,
+          "page_printed": "5",
+          "label": "Summe Umlaufvermögen",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "33.500,00",
+          "value_prior": "33.500,00",
+          "unit": "€",
+          "page_pdf": 5,
+          "page_printed": "5",
+          "label": "C. Rechnungsabgrenzungsposten",
+          "note": ""
+        }
+      ]
+    },
+    "h_equity_parts": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "13.000.000,00",
+          "value_prior": "13.000.000,00",
+          "unit": "€",
+          "page_pdf": 6,
+          "page_printed": "6",
+          "label": "I. Gezeichnetes Kapital",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "21.227.186,60",
+          "value_prior": "21.227.186,60",
+          "unit": "€",
+          "page_pdf": 6,
+          "page_printed": "6",
+          "label": "II. Kapitalrücklage",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "10.544.948,48",
+          "value_prior": "10.544.948,48",
+          "unit": "€",
+          "page_pdf": 6,
+          "page_printed": "6",
+          "label": "andere Gewinnrücklagen",
+          "note": "Under III. Gewinnrücklagen. No subtotal line printed in the group balance sheet."
+        },
+        {
+          "status": "found",
+          "value_current": "-6.072.578,70",
+          "value_prior": "-6.498.324,49",
+          "unit": "€",
+          "page_pdf": 6,
+          "page_printed": "6",
+          "label": "IV. Verlustvortrag",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "-494.653,79",
+          "value_prior": "425.745,79",
+          "unit": "€",
+          "page_pdf": 6,
+          "page_printed": "6",
+          "label": "V. Konzernjahresfehlbetrag / Konzernjahresüberschuss",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "3.914.970,91",
+          "value_prior": "3.949.255,36",
+          "unit": "€",
+          "page_pdf": 6,
+          "page_printed": "6",
+          "label": "VI. Eigenkapitalanteile anderer Gesellschafter",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "8.398.867,50",
+          "value_prior": "8.398.867,50",
+          "unit": "€",
+          "page_pdf": 6,
+          "page_printed": "6",
+          "label": "VII. Neubewertungsrücklage",
+          "note": ""
+        }
+      ]
+    },
+    "h_capital_reserve": {
+      "status": "found",
+      "value_current": "21.227.186,60",
+      "value_prior": "21.227.186,60",
+      "unit": "€",
+      "page_pdf": 6,
+      "page_printed": "6",
+      "label": "II. Kapitalrücklage",
+      "note": ""
+    },
+    "h_provisions": {
+      "status": "found",
+      "value_current": "5.984.213,00",
+      "value_prior": "7.640.478,00",
+      "unit": "€",
+      "page_pdf": 6,
+      "page_printed": "6",
+      "label": "Summe Rückstellungen",
+      "note": "Group heading is 'C. Rückstellungen'. The letter C. is also used for 'C. Empfangene Ertragszuschüsse'."
+    },
+    "h_liabilities_total": {
+      "status": "found",
+      "value_current": "66.878.732,82",
+      "value_prior": "59.406.263,52",
+      "unit": "€",
+      "page_pdf": 6,
+      "page_printed": "6",
+      "label": "Summe Verbindlichkeiten",
+      "note": ""
+    },
+    "h_bank_debt_maturity": {
+      "status": "found",
+      "value_current": "46.934.640,30",
+      "value_prior": "38.246.772,27",
+      "unit": "Euro",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "Verbindlichkeiten gegenüber Kreditinstituten",
+      "note": "Table 'in Euro (Konzern)'. davon bis zu 1 Jahr 11.923.053,78 (Vorjahr 5.727.706,22), über 5 Jahre 5.907.933,67 (Vorjahr 6.621.337,73). Text: Laufzeit mehr als ein Jahr im Konzern 35.012 T€ (Vorjahr 32.519 T€)."
+    },
+    "h_cash_fund_end": {
+      "status": "found",
+      "value_current": "-2.043",
+      "value_prior": "785",
+      "unit": "T€",
+      "page_pdf": 20,
+      "page_printed": "20",
+      "label": "Finanzmittelfonds am Ende der Periode",
+      "note": "Negative fund. The Zusammensetzung is cut off on the page (only Kasse 34 / 32 visible)."
+    },
+    "h_dep_schedule": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "138.402,78",
+          "value_prior": null,
+          "unit": "Euro",
+          "page_pdf": 18,
+          "page_printed": "18",
+          "label": "Summe Immaterielle Vermögensgegenstände",
+          "note": "Konzern-Anlagenspiegel, column 'Zugang' under 'Abschreibungen'. Unit taken from the table header on p.17 ('in Euro')."
+        },
+        {
+          "status": "found",
+          "value_current": "6.979.583,12",
+          "value_prior": null,
+          "unit": "Euro",
+          "page_pdf": 18,
+          "page_printed": "18",
+          "label": "Summe Sachanlagen",
+          "note": "Konzern-Anlagenspiegel, column 'Zugang' under 'Abschreibungen'. Unit taken from the table header on p.17 ('in Euro')."
+        }
+      ]
+    },
+    "h_dep_cf": {
+      "status": "found",
+      "value_current": "7.118",
+      "value_prior": "6.850",
+      "unit": "T€",
+      "page_pdf": 20,
+      "page_printed": "20",
+      "label": "Abschreibungen (+)auf Gegenstände des Anlagevermögens",
+      "note": ""
+    },
+    "h_interest_paid": {
+      "status": "found",
+      "value_current": "-1.204",
+      "value_prior": "-1.007",
+      "unit": "T€",
+      "page_pdf": 20,
+      "page_printed": "20",
+      "label": "Gezahlte Zinsen (-)",
+      "note": "Financing section"
+    },
+    "h_interest_unwinding": {
+      "status": "found",
+      "value_current": "12.059,82",
+      "value_prior": "16.791,20",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "davon aus der Aufzinsung von Rückstellungen",
+      "note": "Taken from the davon line under '11. Zinsen und ähnliche Aufwendungen' in the Konzern-GuV. No separate amount found in the notes."
+    },
+    "h_profit_transferred": {
+      "status": "found",
+      "value_current": "239.000,00",
+      "value_prior": "239.000,00",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "15. Aufgrund eines Ergebnisabführungsvertrages abgeführter Gewinn",
+      "note": "Konzern-GuV"
+    },
+    "h_loss_absorption_income": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No such line in the Konzern-GuV. The single-entity GuV (p.4) has '9. Erträge aus Ergebnisabführungsverträgen' 0,00 / 3.358,18, not used (group accounts)."
+    },
+    "h_dividend_paid": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No dividends-paid line in the Konzern-Kapitalflussrechnung. It only has 'Erhaltene Dividenden (+)'."
+    },
+    "h_appropriation": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No payout. The appropriation decision (p.42) is made at GmbH (single-entity) level: the 2025 Jahresfehlbetrag is carried forward.",
+      "quote": "Der Jahresfehlbetrag 2025 der Stadtwerke Ettlingen GmbH in Höhe von 216.069,27 EUR wird auf neue Rechnung vorgetragen."
+    },
+    "h_retention_quote": {
+      "answer": "y",
+      "quote": "Der Jahresfehlbetrag 2025 der Stadtwerke Ettlingen GmbH in Höhe von 216.069,27 EUR wird auf neue Rechnung vorgetragen.",
+      "page_pdf": 42,
+      "page_printed": "42"
+    },
+    "h_equity_other_movements": {
+      "answer": "n",
+      "quote": null,
+      "page_pdf": 19,
+      "page_printed": "19"
+    },
+    "h_additions_ppe": {
+      "status": "found",
+      "value_current": "16.378.562,10",
+      "value_prior": null,
+      "unit": "Euro",
+      "page_pdf": 17,
+      "page_printed": "17",
+      "label": "Summe Sachanlagen",
+      "note": "Konzern-Anlagenspiegel, column 'Zugang' under 'Anschaffungs- und Herstellungskosten'"
+    },
+    "h_additions_intangible": {
+      "status": "found",
+      "value_current": "19.278,00",
+      "value_prior": null,
+      "unit": "Euro",
+      "page_pdf": 17,
+      "page_printed": "17",
+      "label": "Summe Immaterielle Vermögensgegenstände",
+      "note": "Konzern-Anlagenspiegel, column 'Zugang' under 'Anschaffungs- und Herstellungskosten'"
+    }
+  }
+}

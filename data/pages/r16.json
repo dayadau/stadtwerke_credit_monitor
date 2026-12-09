@@ -1,0 +1,657 @@
+{
+ "utility_id": "r16",
+ "report_file": "data/sampling/checklist/r16_JA_2024.pdf",
+ "pdf_sha256": "a3e1a043ce6538b10fabc25d4eaf6e945476b7c39394ae5df8ca07c6484f03c9",
+ "extractor": "pdfplumber 0.11.10",
+ "n_pages_total": 47,
+ "n_pages_empty": 0,
+ "warning": "",
+ "n_pages_selected": 29,
+ "groups": {
+  "balance_sheet": {
+   "pages": [
+    4,
+    5,
+    10,
+    11,
+    12,
+    22,
+    23,
+    24,
+    28,
+    29
+   ],
+   "best_score": 12.0,
+   "candidates": 10
+  },
+  "income_statement": {
+   "pages": [
+    11,
+    12,
+    13,
+    23,
+    24,
+    25
+   ],
+   "best_score": 8.5,
+   "candidates": 9
+  },
+  "cash_flow": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "fixed_asset_schedule": {
+   "pages": [
+    25,
+    26,
+    27,
+    30,
+    31,
+    32,
+    35,
+    36
+   ],
+   "best_score": 10.5,
+   "candidates": 11
+  },
+  "liabilities_schedule": {
+   "pages": [
+    16,
+    17,
+    41,
+    42,
+    43
+   ],
+   "best_score": 4.85,
+   "candidates": 3
+  },
+  "equity_statement": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "profit_appropriation": {
+   "pages": [
+    13,
+    18,
+    47
+   ],
+   "best_score": 3.0,
+   "candidates": 5
+  },
+  "querverbund": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "grant_notes": {
+   "pages": [
+    5,
+    14
+   ],
+   "best_score": 1.0,
+   "candidates": 6
+  },
+  "interest_notes": {
+   "pages": [
+    12,
+    13
+   ],
+   "best_score": 1.0,
+   "candidates": 9
+  },
+  "equity_ratio": {
+   "pages": [
+    4,
+    5
+   ],
+   "best_score": 1.0,
+   "candidates": 2
+  },
+  "forecast": {
+   "pages": [
+    2,
+    8
+   ],
+   "best_score": 1.0,
+   "candidates": 2
+  }
+ },
+ "pages": [
+  {
+   "page_pdf": 2,
+   "groups": {
+    "forecast": {
+     "score": 1.0,
+     "hits": [
+      "investitionen"
+     ]
+    }
+   },
+   "text": "Sowohl der Strombezug als auch der Gasbezug sind durch geeignete Lieferverträge mit leistungsfähigen Vorlieferanten gesichert. Durch die Beteiligung der Klever Versorgungsbetriebe GmbH, Kleve, an der Quantum GmbH, Düsseldorf, ist die Möglichkeit eines\n        preisgünstigen Energieeinkaufs zur Stärkung der Wettbewerbsposition gegeben.\n        Die Beschaffungspolitik der Gesellschaft ist darauf ausgerichtet, Bewegungen auf den liberalisierten Märkten zeitnah einzubeziehen.\n        Im Strombereich wirkten sich zu Jahresbeginn für den Allgemeinen Tarif die Minderung der Beschaffungskosten durch geringere Einkaufspreise an den Energiebörsen und reduzierte staatliche Umlagen preissenkend auf den Strompreis aus. Für das CleverStrom\n        Kundensegment kam es, infolge der Preisgarantie des Vorgängerproduktes auf niedrigem Niveau, zu einer Preiserhöhung in Folge gestiegener Beschaffungskosten. Zum 01. März 2024 wirkte sich die Weitergabe der Mehrkosten im Bundeshaushalt für 2024 durch gestiegene\n        Netzentgelte und gestiegene staatliche Belastungen für alle Verbraucher preiserhöhend aus.\n        Im Gasbereich wirkten sich die gestiegenen Netzentgelte und die gestiegenen CO2 -Preise preiserhöhend aus. Durch die Reduzierung der Beschaffungskosten des Allgemeinen Tarifs konnten die gestiegenen Netzentgelte und der gestiegene CO2 -Preis überkompensiert\n        werden. Beim CleverGas2024-Produkt hingegen wirkten, analog zum Strombereich, infolge der Preisgarantie des CleverGas2023-Produktes zusätzlich die gestiegenen Beschaffungskosten preiserhöhend.\n        Das Trinkwasser wird im Wesentlichen aus eigenen Wassergewinnungsanlagen gefördert. Ein Wasserrecht steht in ausreichender Höhe zur Verfügung.\n                                                D. Investitionen und Finanzierung\n        Die Investitionen in das Anlagevermögen beliefen sich im Jahre 2024 auf 7.548 TEUR. Davon entfallen auf die Stromversorgung 4.212 TEUR, auf die Gasversorgung 210 TEUR, auf die Wasserversorgung 2.571 TEUR sowie auf die gemeinsamen Anlagen und die\n        sonstigen Bereiche (Contracting, Parkhaus) insgesamt 555 TEUR. Durch Zuschüsse in Höhe von 7 TEUR werden die Investitionen gemindert. Den Schwerpunkt der Investitionen bildete mit 4.836 TEUR der Ausbau der Verteilungsanlagen. Davon entfielen 2.376 TEUR\n        auf den Ausbau der Stromverteilungsanlagen, 197 TEUR wurden in das Gasverteilnetz investiert und auf das Wassernetz entfielen 2.263 TEUR.\n        Für das Geschäftsjahr 2025 sind Investitionen in Höhe von 13,5 Mio. EUR geplant. Davon sind für die Stromversorgung 4,7 Mio. EUR, für die Gasversorgung 0,3 Mio. EUR, für die Wasserversorgung 5,3 Mio. EUR und für gemeinsame Anlagen und sonstige Bereiche\n        3,2 Mio. EUR vorgesehen. Den Schwerpunkt im Bereich der Investitionen bildet der Ausbau und die Erneuerung des Verteilnetzes.\n                                                 E. Personal- und Sozialbereich\n\n        Im Jahre 2024 beschäftigte unsere Gesellschaft in den nachfolgend dargestellten Bereichen durchschnittlich 98 Mitarbeiter sowie 4 Auszubildende.\n        Bereich                                                                                   Anzahl\n        Geschäftsführung                                                                            1\n        Kaufmännische Angestellte                                                                   38\n        Technische Angestellte                                                                      22\n        Stromversorgung                                                                             11\n        Gas- und Wasserversorgung                                                                   24\n        Lagerverwaltung                                                                             1\n        Reinigungskräfte                                                                            2\n        Auszubildende                                                                               4\n        Gesamtbelegschaft                                                                          102\n        Gesamtbelegschaft inkl. Geschäftsführung                                                   103\n        Die Vergütung der Mitarbeiter/-innen erfolgte im Rahmen der tarifvertraglichen Regelungen des TV-V (Tarifvertrag Versorgungsbetriebe). Zur Sicherung der tarifvertraglich zugesicherten Altersversorgung ist die Gesellschaft Mitglied der Rheinischen Zusatzversorgungs-\n        kasse Köln.\n                                                      F. Umweltschutz\n\n                                                      – Seite 2 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 4,
+   "groups": {
+    "balance_sheet": {
+     "score": 9.85,
+     "hits": [
+      "aktiva",
+      "passiva",
+      "anlagevermoegen",
+      "umlaufvermoegen",
+      "eigenkapital",
+      "gezeichnetes kapital",
+      "rueckstellungen",
+      "rechnungsabgrenzungsposten"
+     ]
+    },
+    "equity_ratio": {
+     "score": 1.0,
+     "hits": [
+      "eigenkapitalquote"
+     ]
+    }
+   },
+   "text": "31.12.2024                  31.12.2023\n                                                                         .                          .\n                                                        TEUR           %           TEUR           %\n        Aktiva\n        Anlagevermögen\n        Immaterielle Vermögensgegenstände                522           0,7           454           0,6\n        Sachanlagen                                     51.773         65,0         48.356         63,7\n        Finanzanlagen                                     8            0,0            0            0,0\n        Zwischensumme                                   52.303         65,7         48.810         64,3\n        Umlaufvermögen\n        Vorräte                                         4.665          5,9          3.825          5,0\n        Forderungen und sonstige Vermögensgegenstände   20.982         26,3         17.631         23,2\n        Flüssige Mittel                                 1.592          2,0          5.654          7,5\n        Zwischensumme                                   27.239         34,2         27.110         35,7\n        Rechnungsabgrenzungsposten                        80           0,1            18           0,0\n        Gesamt                                          79.622        100,0         75.938        100,0\n        Passiva\n        Eigenkapital\n        Gezeichnetes Kapital                            12.000         15,1         12.000         15,8\n        Rücklagen                                       19.025         23,9         18.525         24,4\n        Zwischensumme                                   31.025         39,0         30.525         40,2\n        Fremdkapital\n        Langfristige Verbindlichkeiten\n        1. gegenüber Kreditinstituten                   14.148         17,8         11.496         15,1\n        2. Rückstellungen                               7.716          9,7          7.789          10,3\n        3. Lieferungen und Leistungen                     30           0,0            55           0,1\n        4. Rechnungsabgrenzungsposten                   6.827          8,6          6.553          8,6\n        Kurzfristige Verbindlichkeiten\n        1. gegenüber Kreditinstituten                    344           0,4           284           0,4\n        2. Lieferungen und Leistungen                   3.415          4,3          4.190          5,5\n        3. Übrige                                       16.117         20,2         15.046         19,8\n        Zwischensumme                                   48.597         61,0         45.413         59,8\n        Gesamt                                          79.622        100,0         75.938        100,0\n        Die Deckung des Anlagevermögens durch das Eigenkapital beträgt 59,3%, die Eigenkapitalquote verringerte sich auf 39,0%.\n                                                      – Seite 4 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 5,
+   "groups": {
+    "balance_sheet": {
+     "score": 7.4,
+     "hits": [
+      "anlagevermoegen",
+      "umlaufvermoegen",
+      "eigenkapital",
+      "kapitalruecklage",
+      "rueckstellungen",
+      "verbindlichkeiten gegenueber kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ],
+     "neighbour_of": 4
+    },
+    "grant_notes": {
+     "score": 1.0,
+     "hits": [
+      "ertragszuschuesse"
+     ]
+    },
+    "equity_ratio": {
+     "score": 1.0,
+     "hits": [
+      "eigenkapitalquote"
+     ]
+    }
+   },
+   "text": "Das Anlagevermögen des Stromverteilnetzes ist mit 67,2% durch das Eigenkapital gedeckt, die Eigenkapitalquote beträgt 49,3%. Beim Gasverteilnetz ergibt sich eine Deckung des Anlagevermögens durch das Eigenkapital von 31,9% sowie eine Eigenkapitalquote\n        in Höhe von 28,8%.\n        2. Finanzlage\n                                                                                                   2024\n                                                                                                    .\n                                                                                    TEUR           %\n        Mittelbedarf\n        Investitionen abzüglich Anlagenabgänge                                      7.159          92,3\n        Erhöhung des Umlaufvermögens (inkl. aktiver RAP)                             191           2,5\n        Auflösung Rechnungsabgrenzungsposten (Ertragszuschüsse)                      331           4,3\n        Minderung der langfristigen Verbindlichkeiten                                 25           0,3\n        Minderung der Rückstellungen                                                  45           0,6\n        Gesamt                                                                      7.751         100,0\n        Mittelherkunft\n        Außenfinanzierung\n        Erhöhung der Verbindlichkeiten gegenüber Kreditinstituten                   2.711          35,0\n        Rechnungsabgrenzungsposten (Ertragszuschüsse)                                605           7,8\n        Innenfinanzierung\n        Zuführung Kapitalrücklage                                                    500           6,5\n        Erhöhung der kurzfristigen Verbindlichkeiten                                 269           3,5\n        Abschreibungen                                                              3.666          47,2\n        Gesamt                                                                      7.751         100,0\n        Die durch die Gesellschaft getätigten Investitionen, insbesondere die Investitionen in die Verteilungsnetze, in Höhe von insgesamt 7.548 TEUR wurden überwiegend durch verdiente Abschreibungen und weitere Innenfinanzierung gedeckt.\n        Im Jahr 2024 wurde ein langfristiges Darlehen von einem Kreditinstitut in Höhe von 3.000 TEUR aufgenommen.\n        3. Ertragslage\n        In 2024 konnte ein überdurchschnittliches Geschäftsergebnis verzeichnet werden.\n        Die Geschäftszweige Strom-, Gas- und Wasserversorgung sowie Contracting haben im abgelaufenen Geschäftsjahr jeweils Überschüsse erwirtschaftet. Der Dienstleistungsbereich Parkhaus konnte nicht kostendeckend geführt werden.\n        In den Tätigkeitsbereichen Stromverteilung, Gasverteilung, Messstellenbetrieb sowie Ladepunkte für Elektromobile konnten den regulatorischen Vorschriften entsprechend angemessene Ergebnisse erwirtschaftet werden.\n                                                H. Besondere Darstellungsformen\n        Den Vorschriften des § 6b Abs. 3 Energiewirtschaftsgesetz entsprechend, erstellt die Gesellschaft einen Segmentabschluss. Die Tätigkeiten der Gesellschaft umfassen insbesondere die Strom- und Gasverteilung sowie den Messstellenbetrieb und die Ladepunkte für\n        Elektromobile.\n        Die Angaben gemäß § 6b Abs. 7 Satz 4 EnWG zu den Tätigkeiten nach § 6b Abs. 3. EnWG sind unter den jeweiligen Abschnitten des Lageberichts enthalten.\n\n                                                      – Seite 5 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 8,
+   "groups": {
+    "forecast": {
+     "score": 1.0,
+     "hits": [
+      "investitionen"
+     ]
+    }
+   },
+   "text": "•Makroökonomische Entwicklung (Anzahl 5)\n          •Technologische Entwicklung (Anzahl 3)\n          •Politisch-rechtliche Entwicklung (Anzahl 21)\n          •Ökologische Entwicklung (Anzahl 1)\n          •Wettbewerber (Anzahl 4)\n          •Lieferanten (Anzahl 3)\n          •Kunden (Anzahl 4)\n          •Strategie/Planung (Anzahl 8)\n          •Personalressourcen (Anzahl 4)\n          •Finanzen (finanzielle Ressourcen) (Anzahl 4)\n          •Vermögensgegenstände/Betriebsmittel (Anzahl 8)\n\n          •Organisation (Anzahl 9)\n          •Geschäftsprozesse/Projekte (Anzahl 4)\n                               K. Ausblick und Hinweise auf die Chancen und Risiken der künftigen Entwicklung\n\n        Im Rahmen der Risikoüberwachung werden bestehende Verträge laufend auf Grundlage der Erkenntnisse aus der Rechtsprechung aktualisiert.\n        Die Gesellschaft hat sich in den vergangenen Jahren allen Herausforderungen erfolgreich gestellt.\n        So wurden im Rahmen der Anreizregulierung die aktuellen Aufgaben aus der Regulierung der Netze erfolgreich bewältigt.\n        Die vierte Regulierungsperiode hat für das Elektrizitätsnetz zum 1. Januar 2024 und die vierte Regulierungsperiode für das Gasnetz zum 1. Januar 2023 begonnen. Es ist tendenziell damit zu rechnen, dass die Regulierung auch für Netzbetreiber mit vergleichsweise guten\n        Effizienzwerten zu erheblichen Einbußen führen wird. Wenn auch für im Rahmen der Energiewende erforderliche Neuinvestitionen höhere Eigenkapitalzinssätze festgelegt worden sind, so werden dennoch die für die vierte Regulierungsperiode festgelegten, vergleichsweise\n        niedrigen Eigenkapitalzinssätze für Altanlagen über die Regulierungsperiode hinweg dämpfend wirken.\n        Zukünftig erhält die Bundesnetzagentur aufgrund eines EuGH-Urteils von 2021 mehr Unabhängigkeit im Bereich der Energieregulierung. Das derzeitige normative Regulierungssystem läuft zum Ende der vierten Regulierungsperiode zum 31.12.2027 (Gas) bzw. 31.12.2028\n        (Strom) aus und wird durch noch zu erlassene BNetzA-Festlegungen ersetzt.\n        Den Herausforderungen aus der weiteren Intensivierung des Wettbewerbs wird sich die Gesellschaft ebenso wie in den vergangenen Jahren stellen. Den erhöhten Beschaffungs- und Absatzrisiken, die sich sowohl aus dem Preisrisiko als auch dem Prognoserisiko ergeben,\n        begegnet die Gesellschaft mit größtmöglicher Aufmerksamkeit und einer dynamischen Anpassung ihrer Strategien an aktuelle Entwicklungen.\n        In den folgenden Jahren sind neben der wirtschaftlichen und technischen Entwicklung sowie der Rechtsprechung insbesondere die (Welt)-politischen Einflüsse aufmerksam zu beobachten.\n        Auf Grund der sehr schlanken Organisation und auf Grund der günstigen Verteilung von Fixkosten und variablen Kosten wird das Unternehmen in der Lage sein, flexibel zu handeln.\n        In Bezug auf die Entwicklung der Umsatzerlöse ist die Gesellschaft insbesondere vor dem Hintergrund des guten Preisniveaus und der durch kompetente Serviceleistungen geprägten Kundennähe in allen Sparten zuversichtlich, die Marktanteile auch im folgenden\n        Geschäftsjahr sichern zu können.\n        Der Strompreis des Allgemeinen Tarifs blieb im Geschäftsjahr 2025 unverändert. Die gestiegenen Netzentgelte und staatlichen Belastungen wurden durch die gesunkenen Beschaffungskosten kompensiert. Beim CleverStrom-Produkt konnten die gestiegenen Netzentgelte\n        und staatlichen Belastungen nicht vollständig durch gesunkene Beschaffungskosten kompensiert werden. Zudem wurde der Grundpreis geringfügig erhöht.\n        Im Gasbereich blieben die Gaspreise unverändert. Der Erhöhung der Netzentgelte, des CO2 -Preises und der Speicherumlage steht eine Senkung der Beschaffungskosten in gleicher Höhe entgegen.\n\n                                                      – Seite 8 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 10,
+   "groups": {
+    "balance_sheet": {
+     "score": 7.0,
+     "hits": [
+      "umlaufvermoegen",
+      "eigenkapital",
+      "kassenbestand",
+      "guthaben bei kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ],
+     "neighbour_of": 11
+    }
+   },
+   "text": "31.12.2024    31.12.2023\n                                                                                       .            .\n                                                                       EUR           EUR          EUR\n        2. geleistete Anzahlungen                                      0,00                      51.484,50\n                                                                                  521.789,66    454.181,41\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 1.413.824,22 1.455.454,49\n        2. technische Anlagen\n        a) Erzeugungs-, Gewinnungs- und Bezugsanlagen               4.760.453,72               5.071.780,97\n        b) Verteilungsanlagen                                      42.295.630,84               39.610.459,48\n        3. andere Anlagen, Betriebs- und Geschäftsausstattung       1.176.264,25                872.465,20\n        4. geleistete Anzahlungen und Anlagen im Bau                2.126.251,89               1.346.056,51\n                                                                                 51.772.424,92 48.356.216,65\n        III. Finanzanlagen\n        1. Beteiligungen                                                           8.400,00        0,00\n                                                                                 52.302.614,58 48.810.398,06\n        B. Umlaufvermögen\n        I. Vorräte\n        1. Roh-, Hilfs- und Betriebsstoffe                          1.646.823,53               1.807.493,64\n        2. sonstige Vorräte                                         3.018.656,01               2.017.752,85\n                                                                                 4.665.479,54  3.825.246,49\n        II. Forderungen und sonstige Vermögensgegenstände\n        1. Forderungen aus Lieferungen und Leistungen              19.077.151,61               15.170.459,16\n        2. Forderungen gegen verbundene Unternehmen                 446.412,86                  379.608,45\n        3. Forderungen gegen Gesellschafter                         122.413,02                  391.248,14\n        4. sonstige Vermögensgegenstände                            1.336.319,54               1.689.738,61\n                                                                                 20.982.297,03 17.631.054,36\n        III. Kassenbestand, Guthaben bei Kreditinstituten                        1.591.261,77  5.653.607,70\n                                                                                 27.239.038,34 27.109.908,55\n        C. Rechnungsabgrenzungsposten                                              79.985,90     18.015,66\n                                                                                 79.621.638,82 75.938.322,27\n        Passivseite\n                                                                                  31.12.2024    31.12.2023\n                                                                                       .            .\n                                                                       EUR           EUR           EUR\n        A. Eigenkapital\n                                                      – Seite 10 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 11,
+   "groups": {
+    "balance_sheet": {
+     "score": 8.0,
+     "hits": [
+      "gezeichnetes kapital",
+      "kapitalruecklage",
+      "gewinnruecklagen",
+      "rueckstellungen",
+      "verbindlichkeiten gegenueber kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ]
+    },
+    "income_statement": {
+     "score": 6.0,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "umsatzerloese",
+      "materialaufwand",
+      "sonstige betriebliche ertraege"
+     ],
+     "neighbour_of": 12
+    }
+   },
+   "text": "31.12.2024    31.12.2023\n                                                                                       .            .\n                                                                       EUR           EUR          EUR\n        I. Gezeichnetes Kapital                                    12.000.000,00               12.000.000,00\n        II. Kapitalrücklage                                        18.884.005,49               18.384.005,49\n        III. Andere Gewinnrücklagen                                 141.371,02                  141.371,02\n                                                                                 31.025.376,51 30.525.376,51\n        B. Rückstellungen\n        1. Rückstellungen für Pensionen und ähnliche Verpflichtungen 5.725.772,00              5.798.115,00\n        2. sonstige Rückstellungen                                  7.871.422,40               7.844.578,04\n                                                                                 13.597.194,40 13.642.693,04\n        C. Verbindlichkeiten\n        1. Verbindlichkeiten gegenüber Kreditinstituten            14.492.318,89               11.780.792,21\n        2. Verbindlichkeiten aus Lieferungen und Leistungen         3.445.524,00               4.244.509,86\n        3. Verbindlichkeiten gegenüber Gesellschafter               2.427.195,15                416.128,44\n        4. sonstige Verbindlichkeiten                               7.807.031,87               8.776.215,21\n        davon aus Steuern: 739.864,31 EUR (Vj. 177.244,09 EUR)\n        davon im Rahmen der sozialen Sicherheit: 0,00 EUR (Vj. 0,00 EUR)\n                                                                                 28.172.069,91 25.217.645,72\n        D. Rechnungsabgrenzungsposten                                            6.826.998,00  6.552.607,00\n                                                                                 79.621.638,82 75.938.322,27\n                              Gewinn- und Verlustrechnung für das Geschäftsjahr 2024 (01.01. bis 31.12.)\n\n                                               der Stadtwerke Kleve GmbH, Kleve\n\n                                                                                2024\n                                                                                  .\n                                           EUR               EUR                EUR               EUR\n        1. Umsatzerlöse                112.027.193,54                                          118.200.351,15\n        davon Stromsteuer/Erdgassteuer  5.575.058,06     106.452.135,48                        5.669.432,88\n        2. andere aktivierte Eigenleistungen               632.722,74\n        3. sonstige betriebliche Erträge                  1.081.859,81      108.166.718,03\n        4. Materialaufwand\n\n                                                      – Seite 11 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 12,
+   "groups": {
+    "balance_sheet": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 11
+    },
+    "income_statement": {
+     "score": 7.55,
+     "hits": [
+      "umsatzerloese",
+      "personalaufwand",
+      "sonstige betriebliche ertraege",
+      "zinsen und aehnliche aufwendungen",
+      "steuern vom einkommen",
+      "jahresueberschuss"
+     ]
+    },
+    "interest_notes": {
+     "score": 1.0,
+     "hits": [
+      "aufzinsung"
+     ]
+    }
+   },
+   "text": "2024\n                                                                                  .\n                                           EUR               EUR                EUR               EUR\n        a) Aufwendungen für Roh-,Hilfs- und Be-\n        triebs-\n        stoffe und für bezogene Waren  79.200.081,20                                           88.328.385,75\n        b) Aufwendungen für bezogene Leistungen 3.255.343,65 82.455.424,85                     3.166.492,96\n        5. Personalaufwand\n        a) Löhne und Gehälter           6.484.501,99                                           6.266.862,97\n        b) soziale Abgaben und Aufwendungen für\n        Altersversorgung und für Unterstützung,\n        davon für Altersversorgung 537.110,23 EUR 2.034.272,38 8.518.774,37                    1.907.175,14\n        (Vj. 628.483,84 EUR)\n        6. Abschreibungen auf immaterielle Vermö-         3.666.579,79\n        gensgegenstände des Anlagevermögens und\n        Sachanlagen\n        7. sonstige betriebliche Aufwendungen             6.701.876,47      101.342.655,48\n        8. sonstige Zinsen und ähnliche Erträge                               170.089,23\n        davon Erträge aus der Abzinsung 752,08\n        EUR (Vj. 3.746,42 EUR)\n        9. Zinsen und ähnliche Aufwendungen                                   388.444,41\n        davon Aufwendungen aus der Aufzinsung\n        39.878,00 EUR (Vj. 111.907,00 EUR)\n        10. Steuern vom Einkommen und vom Ertrag                             1.863.067,00\n        davon Umlage von verbundenen Unterneh-\n        men 1.863.067,00 EUR (Vj. 673.199,00\n        EUR)\n        11. Ergebnis nach Steuern                                            4.742.640,37\n        12. sonstige Steuern                                                  209.695,22\n        13. Aufgrund eines Gewinnabführungsvertra-                           -4.532.945,15\n        ges abgeführter Gewinn\n        14. Jahresüberschuss                                                    0,00\n                                                                                                   2023\n                                                                                                    .\n                                                                   EUR                            EUR\n        1. Umsatzerlöse\n        davon Stromsteuer/Erdgassteuer                         112.530.918,27\n        2. andere aktivierte Eigenleistungen                     617.365,52\n        3. sonstige betriebliche Erträge                        1.000.544,23                   114.148.828,02\n                                                      – Seite 12 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 13,
+   "groups": {
+    "income_statement": {
+     "score": 7.95,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "materialaufwand",
+      "personalaufwand",
+      "abschreibungen auf immaterielle vermoegensgegenstaende",
+      "zinsen und aehnliche aufwendungen",
+      "steuern vom einkommen",
+      "jahresueberschuss"
+     ]
+    },
+    "profit_appropriation": {
+     "score": 1.0,
+     "hits": [
+      "gewinnabfuehrungsvertrag"
+     ]
+    },
+    "interest_notes": {
+     "score": 1.0,
+     "hits": [
+      "aufzinsung"
+     ]
+    }
+   },
+   "text": "2023\n                                                                                                    .\n                                                                   EUR                            EUR\n        4. Materialaufwand\n        a) Aufwendungen für Roh-,Hilfs- und Betriebs-\n        stoffe und für bezogene Waren\n        b) Aufwendungen für bezogene Leistungen                 91.494.878,71\n        5. Personalaufwand\n        a) Löhne und Gehälter\n        b) soziale Abgaben und Aufwendungen für Altersversorgung und für Unter-\n        stützung,\n        davon für Altersversorgung 537.110,23 EUR (Vj. 628.483,84 EUR) 8.174.038,11\n        6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagever- 3.279.412,77\n        mögens und Sachanlagen\n        7. sonstige betriebliche Aufwendungen                   6.361.399,84                  109.309.729,43\n        8. sonstige Zinsen und ähnliche Erträge                                                 192.707,91\n        davon Erträge aus der Abzinsung 752,08 EUR (Vj. 3.746,42 EUR)\n        9. Zinsen und ähnliche Aufwendungen                                                     309.129,33\n        davon Aufwendungen aus der Aufzinsung 39.878,00 EUR (Vj. 111.907,00\n        EUR)\n        10. Steuern vom Einkommen und vom Ertrag                                                673.199,00\n        davon Umlage von verbundenen Unternehmen 1.863.067,00 EUR (Vj.\n        673.199,00 EUR)\n        11. Ergebnis nach Steuern                                                              4.049.478,17\n        12. sonstige Steuern                                                                    165.536,23\n        13. Aufgrund eines Gewinnabführungsvertrages abgeführter Gewinn                        -3.883.941,94\n        14. Jahresüberschuss                                                                       0,00\n                                                     Anhang für 2024\n                                                     Allgemeine Angaben\n        Der Jahresabschluss wurde nach den Vorschriften des Handelsgesetzbuches (HGB) und des Gesetzes betreffend die Gesellschaften mit beschränkter Haftung (GmbHG) aufgestellt. Die Gesellschaft ist im Handelsregister Registergericht Kleve HRB 530 eingetragen.\n        Der vorliegende Jahresabschluss wurde gemäß §§ 242 ff. und §§ 264 ff. HGB sowie nach den einschlägigen Vorschriften des GmbHG und den ergänzenden Bestimmungen des § 6b EnWG aufgestellt. Es gelten die Vorschriften für große Kapitalgesellschaften.\n        Die Gewinn- und Verlustrechnung ist nach dem Gesamtkostenverfahren aufgestellt.\n\n                                                      – Seite 13 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 14,
+   "groups": {
+    "grant_notes": {
+     "score": 1.0,
+     "hits": [
+      "baukostenzuschuesse"
+     ]
+    }
+   },
+   "text": "Bilanzierungs- und Bewertungsmethoden\n\n        Entgeltlich erworbene immaterielle Vermögensgegenstände sind zu Anschaffungskosten bilanziert und werden, sofern sie der Abnutzung unterliegen, entsprechend ihrer betriebsgewöhnlichen Nutzungsdauer (3 - 8 Jahre) um planmäßige Abschreibungen nach der linearen\n        Methode vermindert.\n        Die Sachanlagen werden zu Anschaffungs- bzw. Herstellungskosten abzüglich planmäßiger Abschreibungen entsprechend der betriebsgewöhnlichen Nutzungsdauer (3 - 50 Jahre) nach der linearen Methode bewertet. Die Herstellungskosten umfassen die Einzelkosten\n        und angemessene Gemeinkosten. Im Zugangsjahr werden die Abschreibungen zeitanteilig berechnet.\n        Geringwertige Anlagegüter bis zu einem Wert von 800,00 EUR werden im Jahr des Zugangs voll abgeschrieben.\n        Geleistete Anzahlungen sind zum Nennwert angesetzt.\n        In den Fi nanzanlagen ist eine Beteiligung zu Anschaffungskosten aktiviert.\n        Die Vorräte werden zu durchschnittlichen Einstandspreisen unter Berücksichtigung des Niederstwertprinzips angesetzt. Die Durchschnittsbewertung führt zu keinen wesentlichen Unterschieden. Die Position beinhaltet zusätzlich Emissionszertifikate, die zu den Anschaf-\n        fungskosten bilanziert wurden.\n        Forderungen und sonstige Vermögensgegenstände sind zum Nennwert angesetzt und soweit erforderlich auf den niedrigeren beizulegenden Wert abgewertet.\n        Der Kassenbestand und die Guthaben bei Kreditinstituten sind mit dem Nennbetrag bilanziert.\n        Als aktive Rechnungsabgrenzungsposten sind Auszahlungen vor dem Abschlussstichtag ausgewiesen, soweit sie Aufwand für einen bestimmten Zeitraum nach diesem Tag darstellen.\n        Das gezeichnete Kapital (Stammkapital) ist mit dem Nennbetrag ausgewiesen.\n        Die Kapitalrücklage betrifft Einlagen der Gesellschafter, die mit dem beizulegenden Wert zum Zeitpunkt der Zuführung angesetzt sind.\n        Andere Gewinnrücklagen sind mit dem Nennbetrag ausgewiesen.\n        Baukostenzuschüsse ab dem Geschäftsjahr 2003 werden aktivisch von den Anschaffungs- bzw. Herstellungskosten der Anlagenzugänge im Bereich Verteilungsanlagen abgesetzt. Ab dem Geschäftsjahr 2010 werden die Baukostenzuschüsse unter den passiven Rechnungs-\n        abgrenzungsposten ausgewiesen.\n        Die Rückstellungen sind so bemessen, dass sie nach vernünftiger kaufmännischer Beurteilung notwendigen Risiken Rechnung tragen. Sie sind mit dem notwendigen Erfüllungsbetrag ausgewiesen. Rückstellungen mit einer Restlaufzeit von mehr als einem Jahr werden mit\n        einem von der Deutschen Bundesbank veröffentlichten, ihrer Restlaufzeit entsprechenden durchschnittlichen Marktzinssatz der vergangenen sieben oder zehn Geschäftsjahre abgezinst.\n        Die Rückstellungen für Pensionen und ähnliche Verpflichtungen werden auf der Grundlage versicherungsmathematischer Berechnungen unter Berücksichtigung der Richttafeln 2018 G von Prof. Dr. Klaus Heubeck - die eine generationenabhängige Lebenserwartung\n        berücksichtigen - nach dem Anwartschaftsbarwertverfahren (Projected Unit Credit-Methode) gebildet. Sie wurden mit dem von der Deutschen Bundesbank für Dezember 2024 veröffentlichten durchschnittlichen Marktzinssatz der vergangenen zehn Jahre abgezinst, der\n        sich bei einer angenommenen Restlaufzeit von 15 Jahren (§ 253 Abs. 2 S. 2 HGB) ergibt. Dieser Zinssatz beträgt 1,90%.\n        Im Rahmen weiterer Rechnungsannahmen wurden jährliche Lohn-, Gehalts- und Rentensteigerungen von jeweils 2% unterstellt. Der Unterschiedsbetrag nach § 253 Abs. 6 HGB beträgt -11 TEUR. Die gemäß § 253 Abs. 6 HGB vorgesehene Ausschüttungssperre ist nicht\n        zu berücksichtigen, da eine Abführungssperre bei bestehenden Gewinnabführungsverträgen nicht vorgesehen ist.\n        Die Rückstellungen für mittelbare Pensionsverpflichtungen aus der Unterdeckung der Zusatzversorgungskasse werden ebenfalls auf der Grundlage versicherungsmathematischer Berechnungen unter Berücksichtigung der Richttafeln 2018 G von Prof. Dr. Klaus Heubeck\n        nach dem Anwartschaftsbarwertverfahren (Projected Unit Credit-Methode) gebildet und mit dem von der Deutschen Bundesbank für Dezember 2024 veröffentlichten durchschnittlichen Marktzinssatz der vergangenen zehn Jahre abgezinst. Dieser beträgt 1,90%. Die\n        gemäß § 253 Abs. 6 HGB vorgesehene Ausschüttungssperre ist nicht zu berücksichtigen, da eine Abführungssperre bei bestehenden Gewinnabführungsverträgen nicht vorgesehen ist. Der Unterschiedsbetrag gemäß § 253 Abs. 6 HGB beträgt -161 TEUR.\n        Die Rückstellungen für Altersteilzeit werden ebenfalls auf der Grundlage versicherungsmathematischer Berechnungen unter Berücksichtigung der Richttafeln 2018 G von Prof. Dr. Klaus Heubeck nach dem Anwartschaftsbarwertverfahren gebildet und mit dem von der\n        Deutschen Bundesbank für Dezember 2024 veröffentlichten durchschnittlichen Marktzinssatz der vergangenen sieben Jahre (1,96%) abgezinst.\n        Die Rückstellungen für Deputate werden ebenfalls auf der Grundlage versicherungsmathematischer Berechnungen unter Berücksichtigung der Richttafeln 2018 G von Prof. Dr. Klaus Heubeck nach dem Anwartschaftsbarwertverfahren gebildet und mit dem von der\n        Deutschen Bundesbank für Dezember 2024 veröffentlichten durchschnittlichen Marktzinssatz der vergangenen sieben Jahre (1,96%) abgezinst.\n        Die sonstigen Rückstellungen berücksichtigen die nach vernünftiger kaufmännischer Beurteilung erkennbaren Risiken und ungewissen Verpflichtungen. Sie sind in der Höhe des nach vernünftiger kaufmännischer Beurteilung notwendigen Erfüllungsbetrages angesetzt.\n        Die Verbindlichkeiten sind mit ihren Erfüllungsbeträgen angesetzt.\n                                                      – Seite 14 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 16,
+   "groups": {
+    "liabilities_schedule": {
+     "score": 4.85,
+     "hits": [
+      "verbindlichkeitenspiegel",
+      "restlaufzeit",
+      "verbindlichkeiten gegenueber kreditinstituten"
+     ]
+    }
+   },
+   "text": "Sonstige Rückstellungen\n        Die sonstigen Rückstellungen betreffen überwiegend unterlassene Instandhaltungen im Netzbereich, energiewirtschaftliche Risiken in Form von drohenden Verlusten aus schwebenden Geschäften, Aufbewahrung von Geschäftsunterlagen, Emissionszertifikate aus der\n        CO2 -Steuer sowie Verpflichtungen aus dem Personalbereich.\n        Die sonstigen Aufwandsrückstellungen, die in Ausübung des Wahlrechts nach Art. 67 Abs. 3 Satz 1 EGHGB beibehalten wurden, weisen zum 31. Dezember 2024 einen Betrag in Höhe von 1.991 TEUR aus.\n        Verbindlichkeiten\n        Die Aufgliederung der Verbindlichkeiten nach Restlaufzeiten ergibt sich aus dem nachfolgenden Verbindlichkeitenspiegel:\n        in TEUR Art der Verbindlichkeit\n                      .\n        (in TEUR)                                      ≤ 1 Jahr      > 1 Jahr Restlaufzeit davon >5 Jahre 31.12.2024 Gesamt\n        1. Verbindlichkeiten gegenüber Kreditinstituten  344          14.148        12.679        14.492\n        2. Verbindlichkeiten aus Lieferungen und Leistungen 3.415       30            0           3.445\n        3. Verbindlichkeiten gegenüber Gesellschafter   2.427           0             0           2.427\n        4. Sonstige Verbindlichkeiten                   7.808           0             0           7.808\n        - davon aus Steuern                              740            0             0            740\n        - davon im Rahmen der sozialen Sicherheit         0             0             0             0\n                                                        13.994        14.178        12.679        28.172\n        in TEUR Art der Verbindlichkeit\n                      .\n        (in TEUR)                                      ≤ 1 Jahr      > 1 Jahr Restlaufzeit davon >5 Jahre 31.12.2023 Gesamt\n        1. Verbindlichkeiten gegenüber Kreditinstituten  284          11.497        10.292        11.780\n        2. Verbindlichkeiten aus Lieferungen und Leistungen 4.190       55            0           4.245\n        3. Verbindlichkeiten gegenüber Gesellschafter    416            0             0            416\n        4. Sonstige Verbindlichkeiten                   8.775           0             0           8.775\n        - davon aus Steuern                              177            0             0            177\n        - davon im Rahmen der sozialen Sicherheit         0             0             0             0\n                                                        13.665        11.552        10.292        25.217\n        Zur Besicherung der Verbindlichkeiten gegenüber Kreditinstituten bestehen Bürgschaftserklärungen der Stadt Kleve. Die verbürgte Summe aus Verbindlichkeiten gegenüber der Sparkasse Rhein-Maas, Kleve, beläuft sich zum 31. Dezember 2024 auf 11.594 TEUR\n        Die Position Verbindlichkeiten gegenüber Gesellschafter beinhaltet Verbindlichkeiten gegenüber der Klever Versorgungsbetriebe GmbH in Höhe von 2.427 TEUR (Vorjahr: 416 TEUR). Es wurden Forderungen aus der Finanzdisposition in Höhe von 12.955 TEUR\n        (Vorjahr: 11.400 TEUR), Forderungen aus Lieferungen und Leistungen in Höhe von 301 TEUR (Vorjahr: 308 TEUR) sowie Forderungen aus Steuern in Höhe von 33 TEUR (Vorjahr: 49 TEUR) mit Verbindlichkeiten aus Gewinnabführung in Höhe von 4.533 TEUR\n        (Vorjahr: 3.884 TEUR), sonstigen Verbindlichkeiten in Höhe von 10.903 TEUR (Vorjahr: 7.979 TEUR) sowie Verbindlichkeiten aus Lieferungen und Leistungen in Höhe von 280 TEUR (Vorjahr: 310 TEUR) saldiert.\n        In den sonstigen Verbindlichkeiten sind Überzahlungen aus der Jahresverbrauchsabrechnung und aus Installationsarbeiten in Höhe von 4.199 TEUR, Verbindlichkeiten aus Steuern in Höhe von 740 TEUR, Verbindlichkeiten aus Mehr-/Mindermengen in Höhe von 647\n        TEUR, Verbindlichkeiten aus der Bilanzkreisabrechnung in Höhe von 169 TEUR sowie Konzessionsabgaben an die Nachbar-Gemeinden in Höhe von 43 TEUR enthalten.\n        Rechnungsabgrenzungsposten\n        Der passive Rechnungsabgrenzungsposten betrifft die Ertragszuschüsse ab 2010. Die Auflösung erfolgt linear über die abschreibungskonforme Nutzungsdauer.\n                                           Erläuterungen zur Gewinn- und Verlustrechnung\n                                                      – Seite 16 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 17,
+   "groups": {
+    "liabilities_schedule": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 16
+    }
+   },
+   "text": "Die Gesamtleistung setzt sich wie folgt aus im Inland erzielten Erlösen zusammen:\n        in TEUR                                                                      2024          2023\n        Verkaufserlöse\n        - Stromversorgung                                                           57.123        57.140\n        - Gasversorgung                                                             38.585        45.755\n        - Wasserversorgung                                                          8.932         8.084\n        - Contracting                                                                345           295\n        - Parkhaus Stechbahn                                                         189           191\n        Auflösung empfangener Ertragszuschüsse                                       269           250\n        Sonstige Umsatzerlöse/Nebengeschäfte                                        1.009          816\n                                                                                   106.452       112.531\n        Andere aktivierte Eigenleistungen                                            633           617\n                                                                                   107.085       113.148\n        Die sonstigen betrieblichen Erträge beinhalten periodenfremde Erträge in Höhe von 1.076 TEUR. Diese Position umfasst im Wesentlichen die Erträge aus der Veräußerung von abnutzbaren Vermögensgegenständen des Sachanlagevermögens sowie die Auflösung von\n        Rückstellungen.\n        Im Personalaufwand sind Aufwendungen für Altersversorgung in Höhe von 537.110,23 EUR (Vorjahr: 628.483,84 EUR) enthalten.\n        In den sonstigen betrieblichen Aufwendungen ist die Konzessionsabgabe mit 2.812 TEUR enthalten. Die Konzessionsabgabe wurde im Berichtsjahr voll erwirtschaftet. Periodenfremde Aufwendungen bestehen in Höhe von 184 TEUR aus Anlagenabgängen.\n        Die sonstigen Zinsen und ähnlichen Erträge umfassen Erträge aus der Abzinsung von Rückstellungen in Höhe von 752,08 EUR (Vorjahr: 3.746,42 EUR), Zinserträge aus Lieferungen und Leistungen in Höhe von 1.939,96 EUR (Vorjahr: 4.918,52 EUR) sowie sonstige\n        Zinserträge in Höhe von 167.397,19 EUR (Vorjahr: 184.042,97 EUR).\n        Die Zinsen und ähnlichen Aufwendungen enthalten Aufwendungen aus der Aufzinsung von Rückstellungen in Höhe von 39.878,00 EUR (Vorjahr: 111.907,00 EUR).\n        Die Aufwendungen aus Ertragsteuern beinhalten die von der Klever Versorgungsbetriebe GmbH auf die Stadtwerke Kleve GmbH umgelegte Steuerbelastung in Höhe von 1.863.067,00 EUR (Vorjahr: 673.199,00 EUR).\n                                                      Sonstige Angaben\n\n        Konzernverhältnisse\n        Der Jahresabschluss wird in den Konzernabschluss der Klever Versorgungsbetriebe GmbH, Kleve (oberste Muttergesellschaft), einbezogen, der beim Amtsgericht Kleve (HRB 2048) und im Unternehmensregister elektronisch einsehbar ist. Der Konzernabschluss der\n        Klever Versorgungsbetriebe ist der kleinste und gleichzeitig größte Konsolidierungskreis.\n        Bewertungseinheiten\n        Von der Möglichkeit zur Bildung von bilanziellen Bewertungseinheiten gemäß § 254 HGB (IDW RS ÖFA 3) wurde Gebrauch gemacht.\n        In dieser Bewertungseinheit sind jeweils die bestehenden Strom- und Gasverträge mit Kunden mit den zugehörigen Sicherungsgeschäften als Portfolio-Hedge zusammengefasst. Abgesichert wird das aus Marktpreisschwankungen resultierende Preisänderungsrisiko in\n        Form einer Rückstellung. In dem Vertragsportfolio bestehen keine weiteren Risiken.\n        Die gegenläufigen Wertänderungen gleichen sich auf Grund der vorliegenden Sicherungsbeziehungen in den jeweils betrachteten Jahren aus.\n        Sonstige finanzielle Verpflichtungen und Haftungsverhältnisse\n\n                                                      – Seite 17 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 18,
+   "groups": {
+    "profit_appropriation": {
+     "score": 3.0,
+     "hits": [
+      "gewinnverwendung",
+      "gewinnabfuehrungsvertrag",
+      "gewinnverwendungsvorschlag"
+     ]
+    }
+   },
+   "text": "Zum Bilanzstichtag besteht ein Bestellobligo für Folgejahre in Höhe von rd. 50.000 TEUR aus Energiegeschäften, das u.a. von der Abnahmemenge abhängig ist. Die Absicherung der Energiegeschäfte erfolgt durch Patronatserklärungen gegenüber Bürgen, bedingte\n        Vertragsübernahmeerklärungen bzw. eine Drittbürgschaft. Die Sicherungshöhe entspricht dem Bestellvolumen. Für eine Inanspruchnahme gibt es keine Anhaltspunkte, da die vertraglichen Verpflichtungen der Marktpartner eingehalten werden. Zum Bilanzstichtag besteht\n        ein Bestellobligo im Wesentlichen aus Wartungsverträgen, Materiallieferungen und sonstigen Leistungen in Höhe von rd. 3.250 TEUR.\n        Geschäfte größeren Umfangs gemäß § 6b Abs. 2 EnWG\n        Geschäfte zwischen der Stadtwerke Kleve GmbH und der Bäderbetriebe Kleve GmbH bestehen aus\n        Strom-, Gas-, Wasser- und Wärmelieferungen in Höhe von 522 TEUR.\n        Für die Personalgestellung und Erbringung von Finanzdienstleistungen haben die Stadtwerke Kleve GmbH der Bäderbetriebe Kleve GmbH und der Klever Versorgungsbetriebe GmbH 387 TEUR berechnet.\n        Für den Verwaltungsaufwand der Klever Versorgungsbetriebe GmbH wurde ein nach betriebswirtschaftlichen Grundsätzen festgesetzter Verwaltungskostenbeitrag in Höhe von 274 TEUR berücksichtigt.\n        Angaben nach § 6b Abs. 3 Energiewirtschaftsgesetz\n        Im Rahmen der internen Rechnungslegung wurden für die Tätigkeiten\n          •Strom Verteilung\n          •Strom Vertrieb\n          •Gas Verteilung\n          •Gas Vertrieb\n          •Messstellenbetrieb\n          •Ladepunkte für Elektromobile\n        jeweils eine Bilanz und eine Gewinn- und Verlustrechnung sowie ein Anlagenspiegel aufgestellt.\n        Sämtliche Posteninhalte der Aktiv- und Passivseite sowie der Gewinn- und Verlustrechnung wurden, soweit dies mit vertretbarem Aufwand möglich war, den Tätigkeiten-Abschlussposten einzeln zugeordnet und nur zu einem geringen Teil geschlüsselt. Korrespondierende\n        Posteninhalte der Bilanz und der Gewinn- und Verlustrechnung wurden den Tätigkeiten entsprechend zugeordnet. Geschlüsselt wurde verursachungsgerecht unter Verwendung der folgenden Grundlagen: Anschaffungs- und Herstellungskosten bzw. Buchwerte des\n        Anlagevermögens, Umsatzerlöse sowie nach Beschäftigten.\n        Honorar des Abschlussprüfers\n        Im Jahresabschluss ist das vom Abschlussprüfer berechnete Gesamthonorar wie folgt enthalten:\n        in TEUR                                                                                    2024\n        Abschlussprüfungsleistungen                                                                 52\n        andere Bestätigungsleistungen                                                               27\n        sonstige Leistungen                                                                         33\n                                                                                                   112\n\n                                     Angaben zum Jahresergebnis/Gewinnverwendungsvorschlag\n\n        Der Gewinn des Geschäftsjahres 2024 in Höhe von 4.532.945,15 EUR wird gemäß dem bestehenden Beherrschungs- und Gewinnabführungsvertrag an die Klever Versorgungsbetriebe GmbH abgeführt.\n\n        Weitere Angaben\n\n                                                      – Seite 18 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 22,
+   "groups": {
+    "balance_sheet": {
+     "score": 7.0,
+     "hits": [
+      "anlagevermoegen",
+      "umlaufvermoegen",
+      "kassenbestand",
+      "guthaben bei kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ],
+     "neighbour_of": 23
+    }
+   },
+   "text": "zum 31. Dezember 2024\n\n        Aktivseite\n        in EUR                                                         31.12.2024               31.12.2023\n        A. Anlagevermögen\n        I. Immaterielle Vermögensgegenstände\n        1. entgeltlich erworbene gewerbliche Schutzrechte und ähnliche Rechte und Werte 302.415,50 268.745,02\n        2. geleistete Anzahlungen                                      0,00                      15.809,92\n                                                                                  302.415,50    284.554,94\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 524.430,03 542.923,83\n        2. technische Anlagen\n        a) Erzeugungs-, Gewinnungs- und Bezugsanlagen               3.485.400,63               3.705.711,66\n        b) Verteilungsanlagen                                      13.100.881,80               13.099.733,14\n        3. andere Anlagen, Betriebs- und Geschäftsausstattung       562.125,02                  422.665,24\n        4. geleistete Anzahlungen und Anlagen im Bau                435.757,39                  310.930,26\n                                                                                 18.108.594,87 18.081.964,13\n                                                                                 18.411.010,37 18.366.519,07\n        B. Umlaufvermögen\n        I. Vorräte\n        Roh-, Hilfs- und Betriebsstoffe                                           822.764,97   1.048.305,45\n        II. Forderungen und sonstige Vermögensgegenstände\n        1. Forderungen aus Lieferungen und Leistungen               917.453,24                  666.065,90\n        2. Forderungen gegen verbundene Unternehmen                  21.691,69                   14.593,28\n        3. Forderungen gegen Gesellschafter                            0,00                      31.992,45\n        4. sonstige Vermögensgegenstände                            4.549.440,25               2.156.528,36\n                                                                                 5.488.585,18  2.869.179,99\n        III. Kassenbestand, Guthaben bei Kreditinstituten                         375.138,37   1.129.788,69\n                                                                                 6.686.488,52  5.047.274,13\n        C. Rechnungsabgrenzungsposten                                              28.309,84     6.534,83\n                                                                                 25.125.808,73 23.420.328,03\n        Passivseite\n        in EUR                                                         31.12.2024               31.12.2023\n\n                                                      – Seite 22 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 23,
+   "groups": {
+    "balance_sheet": {
+     "score": 8.8,
+     "hits": [
+      "eigenkapital",
+      "gezeichnetes kapital",
+      "kapitalruecklage",
+      "gewinnruecklagen",
+      "rueckstellungen",
+      "verbindlichkeiten gegenueber kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ]
+    },
+    "income_statement": {
+     "score": 5.8,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "umsatzerloese",
+      "materialaufwand",
+      "sonstige betriebliche ertraege"
+     ],
+     "neighbour_of": 24
+    }
+   },
+   "text": "in EUR                                                         31.12.2024               31.12.2023\n        A. Eigenkapital\n        I. Gezeichnetes Kapital                                     7.156.934,58               7.156.934,58\n        II. Kapitalrücklage                                         5.125.368,28               5.125.368,28\n        III. Gewinnrücklagen\n        andere Gewinnrücklagen                                       95.439,58                   95.439,58\n                                                                                 12.377.742,44 12.377.742,44\n        B. Empfangene Ertragszuschüsse                                               0,00          0,00\n        C. Rückstellungen\n        1. Rückstellungen für Pensionen und ähnliche Verpflichtungen 2.014.001,24              2.044.974,94\n        2. sonstige Rückstellungen                                  1.257.188,50               1.236.223,43\n                                                                                 3.271.189,74  3.281.198,37\n        D. Verbindlichkeiten\n        1. Verbindlichkeiten gegenüber Kreditinstituten             4.136.032,43               3.194.203,81\n        2. Verbindlichkeiten aus Lieferungen und Leistungen         1.606.865,95               1.776.498,29\n        3. Verbindlichkeiten gegenüber Gesellschafter               640.055,91                     0,00\n        4. sonstige Verbindlichkeiten                               493.172,26                  442.208,12\n        davon aus Steuern: 45.938,86 EUR (Vj. 42.683,67 EUR)                     6.876.126,55  5.412.910,22\n        E. Rechnungsabgrenzungsposten                                            2.600.750,00  2.348.477,00\n                                                                                 25.125.808,73 23.420.328,03\n                                                 Gewinn- und Verlustrechnung\n\n                                        \"Strom Verteilung\" der Stadtwerke Kleve GmbH, Kleve\n\n                                            für das Geschäftsjahr 2024 (01.01. bis 31.12.)\n\n                                                                                2024\n                                                                                  .\n                                           EUR               EUR                EUR               EUR\n        1. Umsatzerlöse                                   28.326.257,64\n        2. andere aktivierte Eigenleistungen               203.483,81\n        3. sonstige betriebliche Erträge                   12.285,55        28.542.027,00\n        4. Materialaufwand\n\n                                                      – Seite 23 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 24,
+   "groups": {
+    "balance_sheet": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 23
+    },
+    "income_statement": {
+     "score": 8.5,
+     "hits": [
+      "umsatzerloese",
+      "materialaufwand",
+      "personalaufwand",
+      "sonstige betriebliche ertraege",
+      "zinsen und aehnliche aufwendungen",
+      "steuern vom einkommen",
+      "jahresueberschuss"
+     ]
+    }
+   },
+   "text": "2024\n                                                                                  .\n                                           EUR               EUR                EUR               EUR\n        a) Aufwendungen für Roh-,Hilfs- und Be-\n        triebs-\n        stoffe und für bezogene Waren  20.020.523,30                                           17.858.979,77\n        b) Aufwendungen für bezogene Leistungen 595.473,79 20.615.997,09                        478.384,88\n        5. Personalaufwand\n        a) Löhne und Gehälter           2.320.799,57                                           2.167.478,93\n        b) soziale Abgaben und Aufwendungen für\n        Altersversorgung und für Unterstützung,\n        davon für Altersversorgung 191.319,64 EUR 740.424,68 3.061.224,25                       679.021,57\n        (Vj. 222.167,52 EUR)\n        6. Abschreibungen auf immaterielle Vermö-         2.033.582,01\n        gensgegenstände des Anlagevermögens und\n        Sachanlagen\n        7. sonstige betriebliche Aufwendungen             2.583.080,10      28.293.883,45\n        8. sonstige Zinsen und ähnliche Erträge                               27.744,63\n        davon Erträge aus der Abzinsung 124,10EUR\n        (Vj. 618,66 EUR)\n        9. Zinsen und ähnliche Aufwendungen                                   106.186,89\n        davon Aufwendungen aus Aufzinsung\n        10.160,67 EUR (Vj. 75.032,17 EUR)\n        10. Steuern vom Einkommen und vom Ertrag                              68.035,00\n        davon Umlage von verbundenen Unterneh-\n        men 68.035,00 (Vj. 91.292,00 EUR)\n        11. Ergebnis nach Steuern                                             101.666,29\n        12. sonstige Steuern                                                  20.629,93\n        13. Aufgrund eines Gewinnabführungsvertra-                            -81.036,36\n        ges abgeführter Gewinn\n        14. Jahresüberschuss                                                    0,00\n                                                                                                   2023\n                                                                                                    .\n                                                                   EUR                            EUR\n        1. Umsatzerlöse                                         26.232.863,81\n        2. andere aktivierte Eigenleistungen                     192.888,60\n        3. sonstige betriebliche Erträge                         286.338,26                    26.712.090,67\n        4. Materialaufwand\n        a) Aufwendungen für Roh-,Hilfs- und Betriebs-\n                                                      – Seite 24 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 25,
+   "groups": {
+    "income_statement": {
+     "score": 6.3,
+     "hits": [
+      "personalaufwand",
+      "abschreibungen auf immaterielle vermoegensgegenstaende",
+      "zinsen und aehnliche aufwendungen",
+      "steuern vom einkommen",
+      "jahresueberschuss"
+     ],
+     "neighbour_of": 24
+    },
+    "fixed_asset_schedule": {
+     "score": 9.3,
+     "hits": [
+      "entwicklung des anlagevermoegens",
+      "anschaffungs- und herstellungskosten",
+      "zugaenge",
+      "abgaenge",
+      "umbuchungen",
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen",
+      "umbuchung"
+     ],
+     "neighbour_of": 26
+    }
+   },
+   "text": "2023\n                                                                                                    .\n                                                                   EUR                            EUR\n        stoffe und für bezogene Waren\n        b) Aufwendungen für bezogene Leistungen                 18.337.364,65\n        5. Personalaufwand\n        a) Löhne und Gehälter\n        b) soziale Abgaben und Aufwendungen für Altersversorgung und für Unter-\n        stützung,\n        davon für Altersversorgung 191.319,64 EUR (Vj. 222.167,52 EUR) 2.846.500,50\n        6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagever- 1.797.817,59\n        mögens und Sachanlagen\n        7. sonstige betriebliche Aufwendungen                   2.456.868,90                   25.438.551,64\n        8. sonstige Zinsen und ähnliche Erträge                                                  30.985,25\n        davon Erträge aus der Abzinsung 124,10EUR (Vj. 618,66 EUR)\n        9. Zinsen und ähnliche Aufwendungen                                                     128.525,62\n        davon Aufwendungen aus Aufzinsung 10.160,67 EUR (Vj. 75.032,17 EUR)\n        10. Steuern vom Einkommen und vom Ertrag                                                 91.292,00\n        davon Umlage von verbundenen Unternehmen 68.035,00 (Vj. 91.292,00\n        EUR)\n        11. Ergebnis nach Steuern                                                              1.084.706,66\n        12. sonstige Steuern                                                                     10.369,99\n        13. Aufgrund eines Gewinnabführungsvertrages abgeführter Gewinn                        -1.074.336,67\n        14. Jahresüberschuss                                                                       0,00\n                                       Entwicklung des Anlagevermögens \"Strom-Verteilung\" 2024\n                                               der Stadtwerke Kleve GmbH, Kleve\n                                                        Anschaffungs- und Herstellungskosten\n                                      Stand 01.01.2024 Zugänge 2024 Abgänge 2024 Umbuchungen 2024 Stand 31.12.2024\n                                             .             .             .             .            .\n                                           EUR           EUR           EUR           EUR          EUR\n        I. Immaterielle Vermögensgegenstände\n        1. entgeltlich erworbene gewerbliche Schutz- 1.321.826,33 57.613,32 0,00   15.809,92   1.395.249,57\n        rechte und ähnliche Rechte und Werte\n        2. geleistete Anzahlungen        15.809,92       0,00          0,00       -15.809,92       0,00\n                                                      – Seite 25 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 26,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 10.0,
+     "hits": [
+      "anschaffungs- und herstellungskosten",
+      "zugaenge",
+      "abgaenge",
+      "umbuchungen",
+      "kumulierte abschreibungen",
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen",
+      "umbuchung"
+     ]
+    }
+   },
+   "text": "Anschaffungs- und Herstellungskosten\n                                      Stand 01.01.2024 Zugänge 2024 Abgänge 2024 Umbuchungen 2024 Stand 31.12.2024\n                                             .             .             .             .            .\n                                           EUR           EUR           EUR           EUR          EUR\n        Summe (Pos. I)                  1.337.636,25   57.613,32       0,00          0,00      1.395.249,57\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rech- 1.996.153,42 0,00   2.254,00        0,00      1.993.899,42\n        te und Bauten einschließlich der Bauten auf\n        fremden Grundstücken\n        2. technische Anlagen\n        a) Erzeugungs-, Gewinnungs- und Bezugsan- 5.116.381,65 3.007,50 295.615,87   0,00      4.823.773,28\n        lagen\n        b) Verteilungsanlagen          49.519.567,88  1.507.948,14  463.200,44    128.136,99   50.692.452,57\n        3. andere Anlagen, Betriebs- und Geschäfts- 2.186.712,85 276.571,94 48.383,85 0,00     2.414.900,94\n        ausstattung\n        4. geleistete Anzahlungen und Anlagen im 310.930,26 252.964,12 0,00       -128.136,99   435.757,39\n        Bau\n        Summe (Pos. II)                59.129.746,06  2.040.491,70  809.454,16       0,00      60.360.783,60\n        Summe                          60.467.382,31  2.098.105,02  809.454,16       0,00      61.756.033,17\n                                                                   Kumulierte Abschreibungen\n                                                    Stand 01.01.2024 Zugänge 2024 Abgänge 2024 Stand 31.12.2024\n                                                           .             .             .            .\n                                                         EUR           EUR           EUR          EUR\n        I. Immaterielle Vermögensgegenstände\n        1. entgeltlich erworbene gewerbliche Schutzrechte und ähnliche Rechte und Werte 1.053.081,31 39.752,76 0,00 1.092.834,07\n        2. geleistete Anzahlungen                        0,00          0,00          0,00          0,00\n        Summe (Pos. I)                                1.053.081,31   39.752,76       0,00      1.092.834,07\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden 1.453.229,59 18.493,80 2.254,00 1.469.469,39\n        Grundstücken\n        2. technische Anlagen\n        a) Erzeugungs-, Gewinnungs- und Bezugsanlagen 1.410.669,99  223.318,53    295.615,87   1.338.372,65\n        b) Verteilungsanlagen                        36.419.834,74  1.615.303,81  443.567,78   37.591.570,77\n        3. andere Anlagen, Betriebs- und Geschäftsausstattung 1.764.047,61 136.713,11 47.984,80 1.852.775,92\n        4. geleistete Anzahlungen und Anlagen im Bau     0,00          0,00          0,00          0,00\n        Summe (Pos. II)                              41.047.781,93  1.993.829,25  789.422,45   42.252.188,73\n        Summe                                        42.100.863,24  2.033.582,01  789.422,45   43.345.022,80\n                                                      – Seite 26 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 27,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 26
+    }
+   },
+   "text": "Buchwerte\n                                                                                Stand 31.12.2024 Stand 31.12.2023\n                                                                                       .            .\n                                                                                     EUR          EUR\n        I. Immaterielle Vermögensgegenstände\n        1. entgeltlich erworbene gewerbliche Schutzrechte und ähnliche Rechte und Werte 302.415,50 268.745,02\n        2. geleistete Anzahlungen                                                    0,00        15.809,92\n        Summe (Pos. I)                                                            302.415,50    284.554,94\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 524.430,03 542.923,83\n        2. technische Anlagen\n        a) Erzeugungs-, Gewinnungs- und Bezugsanlagen                            3.485.400,63  3.705.711,66\n        b) Verteilungsanlagen                                                    13.100.881,80 13.099.733,14\n        3. andere Anlagen, Betriebs- und Geschäftsausstattung                     562.125,02    422.665,24\n        4. geleistete Anzahlungen und Anlagen im Bau                              435.757,39    310.930,26\n        Summe (Pos. II)                                                          18.108.594,87 18.081.964,13\n        Summe                                                                    18.411.010,37 18.366.519,07\n                                      Bilanz \"Gas-Verteilung\" der Stadtwerke Kleve GmbH, Kleve,\n                                                    zum 31. Dezember 2024\n\n        Aktivseite\n        in EUR                                                         31.12.2024               31.12.2023\n        A. Anlagevermögen\n        I. Immaterielle Vermögensgegenstände\n        1. entgeltlich erworbene gewerbliche Schutzrechte und ähnliche Rechte und Werte 63.097,00 38.135,80\n        2. geleistete Anzahlungen                                      0,00                      27.834,26\n                                                                                   63.097,00     65.970,06\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 104.474,37 111.014,57\n        2. technische Anlagen\n        a) Erzeugungs-, Gewinnungs- und Bezugsanlagen                71.510,28                   82.591,31\n        b) Verteilungsanlagen                                       6.295.551,17               6.402.230,28\n\n                                                      – Seite 27 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 28,
+   "groups": {
+    "balance_sheet": {
+     "score": 12.0,
+     "hits": [
+      "umlaufvermoegen",
+      "eigenkapital",
+      "gezeichnetes kapital",
+      "kapitalruecklage",
+      "gewinnruecklagen",
+      "rueckstellungen",
+      "verbindlichkeiten gegenueber kreditinstituten",
+      "kassenbestand",
+      "guthaben bei kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ]
+    }
+   },
+   "text": "in EUR                                                         31.12.2024               31.12.2023\n        3. andere Anlagen, Betriebs- und Geschäftsausstattung        95.630,56                   44.345,46\n        4. geleistete Anzahlungen und Anlagen im Bau                 11.101,58                   7.930,95\n                                                                                 6.578.267,96  6.648.112,57\n                                                                                 6.641.364,96  6.714.082,63\n        B. Umlaufvermögen\n        I. Vorräte\n        Roh-, Hilfs- und Betriebsstoffe                                           243.387,53    237.240,38\n        II. Forderungen und sonstige Vermögensgegenstände\n        1. Forderungen aus Lieferungen und Leistungen               156.980,69                  125.182,21\n        2. Forderungen gegen verbundene Unternehmen                  21.691,69                   14.650,67\n        3. Forderungen gegen Gesellschafter                            0,00                        0,00\n        4. sonstige Vermögensgegenstände                            186.333,76                   84.241,89\n                                                                                  365.006,14    224.074,77\n        III. Kassenbestand, Guthaben bei Kreditinstituten                          91.475,27    262.412,20\n                                                                                  699.868,94    723.727,35\n        C. Rechnungsabgrenzungsposten                                              20.638,81     4.766,90\n                                                                                 7.361.872,71  7.442.576,88\n        Passivseite\n        in EUR                                                         31.12.2024               31.12.2023\n        A. Eigenkapital\n        I. Gezeichnetes Kapital                                     1.283.091,88               1.283.091,88\n        II. Kapitalrücklage                                         823.519,88                  823.519,88\n        III. Gewinnrücklagen\n        andere Gewinnrücklagen                                       14.052,28                   14.052,28\n                                                                                 2.120.664,04  2.120.664,04\n        B. Empfangene Ertragszuschüsse                                               0,00          0,00\n        C. Rückstellungen\n        1. Rückstellungen für Pensionen und ähnliche Verpflichtungen 771.844,33                 790.786,41\n        2. sonstige Rückstellungen                                  919.810,42                  913.642,47\n                                                                                 1.691.654,75  1.704.428,88\n        D. Verbindlichkeiten\n        1. Verbindlichkeiten gegenüber Kreditinstituten             230.553,15                  234.571,25\n\n                                                      – Seite 28 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 29,
+   "groups": {
+    "balance_sheet": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 28
+    }
+   },
+   "text": "in EUR                                                         31.12.2024               31.12.2023\n        2. Verbindlichkeiten aus Lieferungen und Leistungen         132.213,53                  267.691,77\n        3. Verbindlichkeiten gegenüber Gesellschafter               473.767,44                  169.699,27\n        4. sonstige Verbindlichkeiten                               1.168.341,80               1.405.493,67\n        davon aus Steuern: 29.032,88 EUR (Vj. 28.786,95 EUR)                     2.004.875,92  2.077.455,96\n        E. Rechnungsabgrenzungsposten                                            1.544.678,00  1.540.028,00\n                                                                                 7.361.872,71  7.442.576,88\n                                                 Gewinn- und Verlustrechnung\n\n                                         \"Gas Verteilung\" der Stadtwerke Kleve GmbH, Kleve\n\n                                            für das Geschäftsjahr 2024 (01.01. bis 31.12.)\n\n                                                           2024                                    2023\n                                                             .                                      .\n                                EUR          EUR           EUR          EUR          EUR          EUR\n        1. Umsatzerlöse                   8.154.780,69                            11.487.586,51\n        2. andere aktivierte Eigenleis-    52.819,89                               81.014,68\n        tungen\n        3. sonstige betriebliche Erträge    4.840,72    8.212.441,30               152.703,30  11.721.304,49\n        4. Materialaufwand\n        a) Aufwendungen für\n        Roh-,Hilfs- und Betriebs-\n        stoffe und für bezogene Waren 4.210.079,46                   8.019.665,41\n        b) Aufwendungen für bezogene 422.331,24 4.632.410,70          351.156,50  8.370.821,91\n        Leistungen\n        5. Personalaufwand\n        a) Löhne und Gehälter 1.342.713,84                           1.300.594,51\n        b) soziale Abgaben und Auf-\n        wendungen für Altersversor-\n        gung und für Unterstützung,\n        davon für Altersversor- 483.522,04 1.826.235,88               473.651,47  1.774.245,98\n        gung 127.336,37 EUR (Vj.\n        157.960,68 EUR)\n        6. Abschreibungen auf imma-        415.663,20                              402.352,67\n        terielle Vermögensgegenstän-\n                                                      – Seite 29 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 30,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 9.45,
+     "hits": [
+      "entwicklung des anlagevermoegens",
+      "anschaffungs- und herstellungskosten",
+      "zugaenge",
+      "abgaenge",
+      "umbuchungen",
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen",
+      "umbuchung"
+     ],
+     "neighbour_of": 31
+    }
+   },
+   "text": "2024                                    2023\n                                                             .                                      .\n                                EUR          EUR           EUR          EUR          EUR          EUR\n        de des Anlagevermögens und\n        Sachanlagen\n        7. sonstige betriebliche Auf-      778.482,76   7.652.792,54               892.060,98  11.439.481,54\n        wendungen\n        8. sonstige Zinsen und ähnliche                  27.744,63                               30.985,25\n        Erträge\n        davon Erträge aus der Abzin-\n        sung 124,10 EUR (Vj. 618,16\n        EUR)\n        9. Zinsen und ähnliche Aufwen-                   23.702,66                               24.591,96\n        dungen\n        davon Aufwendungen aus Auf-\n        zinsung 11.444,03 EUR (Vj.\n        19.248,61 EUR)\n        10. Steuern vom Einkommen                       168.332,00                               9.085,00\n        und vom Ertrag\n        davon Umlage von verbunde-\n        nen Unternehmen 168.332,00\n        (Vj. 9.085,00 EUR)\n        11. Ergebnis nach Steuern                       395.358,73                              279.131,24\n        12. sonstige Steuern                             19.025,38                               12.331,20\n        13. Aufgrund eines Gewinnab-                    -376.333,35                             -266.800,04\n        führungsvertrages abgeführter\n        Gewinn\n        14. Jahresüberschuss                               0,00                                    0,00\n                                       Entwicklung des Anlagevermögens \"Gas-Verteilung\" 2024\n                                               der Stadtwerke Kleve GmbH, Kleve\n                                                        Anschaffungs- und Herstellungskosten\n                                      Stand 01.01.2024 Zugänge 2024 Abgänge 2024 Umbuchungen 2024 Stand 31.12.2024\n                                             .             .             .             .            .\n                                           EUR           EUR           EUR           EUR          EUR\n        I. Immaterielle Vermögensgegenstände\n        1. entgeltlich erworbene gewerbliche Schutz- 557.538,30 17.055,93 0,00     27.834,26    602.428,49\n        rechte und ähnliche Rechte und Werte\n        2. geleistete Anzahlungen        27.834,26       0,00          0,00       -27.834,26       0,00\n                                                      – Seite 30 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 31,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 10.0,
+     "hits": [
+      "anschaffungs- und herstellungskosten",
+      "zugaenge",
+      "abgaenge",
+      "umbuchungen",
+      "kumulierte abschreibungen",
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen",
+      "umbuchung"
+     ]
+    }
+   },
+   "text": "Anschaffungs- und Herstellungskosten\n                                      Stand 01.01.2024 Zugänge 2024 Abgänge 2024 Umbuchungen 2024 Stand 31.12.2024\n                                             .             .             .             .            .\n                                           EUR           EUR           EUR           EUR          EUR\n        Summe (Pos. I)                  585.372,56     17.055,93       0,00          0,00       602.428,49\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rech- 785.321,44 0,00       0,00          0,00       785.321,44\n        te und Bauten einschließlich der Bauten auf\n        fremden Grundstücken\n        2. technische Anlagen\n        a) Erzeugungs-, Gewinnungs- und Bezugsan- 501.317,70 0,00      0,00          0,00       501.317,70\n        lagen\n        b) Verteilungsanlagen          23.993.410,40  196.601,54      924,53       3.373,80    24.192.461,21\n        3. andere Anlagen, Betriebs- und Geschäfts- 830.890,54 123.344,34 15.245,88  0,00       938.989,00\n        ausstattung\n        4. geleistete Anzahlungen und Anlagen im 7.930,95 6.544,43     0,00        -3.373,80     11.101,58\n        Bau\n        Summe (Pos. II)                26.118.871,03  326.490,31     16.170,41       0,00      26.429.190,93\n        Summe                          26.704.243,59  343.546,24     16.170,41       0,00      27.031.619,42\n                                                                   Kumulierte Abschreibungen\n                                                    Stand 01.01.2024 Zugänge 2024 Abgänge 2024 Stand 31.12.2024\n                                                           .             .             .            .\n                                                         EUR           EUR           EUR          EUR\n        I. Immaterielle Vermögensgegenstände\n        1. entgeltlich erworbene gewerbliche Schutzrechte und ähnliche Rechte und Werte 519.402,50 19.928,99 0,00 539.331,49\n        2. geleistete Anzahlungen                        0,00          0,00          0,00          0,00\n        Summe (Pos. I)                                519.402,50     19.928,99       0,00       539.331,49\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden 674.306,87 6.540,20 0,00 680.847,07\n        Grundstücken\n        2. technische Anlagen\n        a) Erzeugungs-, Gewinnungs- und Bezugsanlagen 418.726,39     11.081,03       0,00       429.807,42\n        b) Verteilungsanlagen                        17.591.180,12  306.115,17      385,25     17.896.910,04\n        3. andere Anlagen, Betriebs- und Geschäftsausstattung 786.545,08 71.997,81 15.184,45    843.358,44\n        4. geleistete Anzahlungen und Anlagen im Bau     0,00          0,00          0,00          0,00\n        Summe (Pos. II)                              19.470.758,46  395.734,21     15.569,70   19.850.922,97\n        Summe                                        19.990.160,96  415.663,20     15.569,70   20.390.254,46\n                                                      – Seite 31 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 32,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 31
+    }
+   },
+   "text": "Buchwerte\n                                                                                Stand 31.12.2024 Stand 31.12.2023\n                                                                                       .            .\n                                                                                     EUR          EUR\n        I. Immaterielle Vermögensgegenstände\n        1. entgeltlich erworbene gewerbliche Schutzrechte und ähnliche Rechte und Werte 63.097,00 38.135,80\n        2. geleistete Anzahlungen                                                    0,00        27.834,26\n        Summe (Pos. I)                                                             63.097,00     65.970,06\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 104.474,37 111.014,57\n        2. technische Anlagen\n        a) Erzeugungs-, Gewinnungs- und Bezugsanlagen                              71.510,28     82.591,31\n        b) Verteilungsanlagen                                                    6.295.551,17  6.402.230,28\n        3. andere Anlagen, Betriebs- und Geschäftsausstattung                      95.630,56     44.345,46\n        4. geleistete Anzahlungen und Anlagen im Bau                               11.101,58     7.930,95\n        Summe (Pos. II)                                                          6.578.267,96  6.648.112,57\n        Summe                                                                    6.641.364,96  6.714.082,63\n                                     Bilanz \"Messstellenbetrieb\" der Stadtwerke Kleve GmbH, Kleve,\n                                                    zum 31. Dezember 2024\n\n        Aktivseite\n        in EUR                                                         31.12.2024               31.12.2023\n        A. Anlagevermögen\n        I. Immaterielle Vermögensgegenstände\n        1. entgeltlich erworbene gewerbliche Schutzrechte und ähnliche Rechte und Werte 52.709,77 10.138,34\n                                                                                   52.709,77     10.138,34\n        II. Sachanlagen\n        1. technische Anlagen                                       1.394.892,54                909.272,30\n        2. andere Anlagen, Betriebs- und Geschäftsausstattung        5.631,11                    3.463,10\n                                                                                 1.400.523,65   912.735,40\n                                                                                 1.453.233,42   922.873,74\n        B. Umlaufvermögen\n\n                                                      – Seite 32 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 35,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 10.5,
+     "hits": [
+      "entwicklung des anlagevermoegens",
+      "anschaffungs- und herstellungskosten",
+      "zugaenge",
+      "abgaenge",
+      "umbuchungen",
+      "kumulierte abschreibungen",
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen",
+      "umbuchung"
+     ]
+    }
+   },
+   "text": "Entwicklung des Anlagevermögens \"Strom-intelligenter Messstellenbetrieb\" 2024\n\n                                               der Stadtwerke Kleve GmbH, Kleve\n\n                                                        Anschaffungs- und Herstellungskosten\n                                      Stand 01.01.2024 Zugänge 2024 Abgänge 2024 Umbuchungen 2024 Stand 31.12.2024\n                                             .             .             .             .            .\n                                           EUR           EUR           EUR           EUR          EUR\n        I. Immaterielle Vermögensgegenstände\n        1. entgeltlich erworbene gewerbliche Schutz- 10.862,51 49.365,72 0,00        0,00        60.228,23\n        rechte und ähnliche Rechte und Werte\n        2. geleistete Anzahlungen          0,00          0,00          0,00          0,00          0,00\n        Summe (Pos. I)                   10.862,51     49.365,72       0,00          0,00        60.228,23\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rech- 0,00    0,00          0,00          0,00          0,00\n        te und Bauten einschließlich der Bauten auf\n        fremden Grundstücken\n        2. technische Anlagen\n        a) Erzeugungs-, Gewinnungs- und Bezugsan- 0,00   0,00          0,00          0,00          0,00\n        lagen\n        b) Verteilungsanlagen           1.136.655,10  761.525,84    184.995,72       0,00      1.713.185,22\n        3. andere Anlagen, Betriebs- und Geschäfts- 6.555,55 4.003,00  0,00          0,00        10.558,55\n        ausstattung\n        4. geleistete Anzahlungen und Anlagen im 0,00    0,00          0,00          0,00          0,00\n        Bau\n        Summe (Pos. II)                 1.143.210,65  765.528,84    184.995,72       0,00      1.723.743,77\n        Summe                           1.154.073,16  814.894,56    184.995,72       0,00      1.783.972,00\n                                                                   Kumulierte Abschreibungen\n                                                    Stand 01.01.2024 Zugänge 2024 Abgänge 2024 Stand 31.12.2024\n                                                           .             .             .            .\n                                                         EUR           EUR           EUR          EUR\n        I. Immaterielle Vermögensgegenstände\n        1. entgeltlich erworbene gewerbliche Schutzrechte und ähnliche Rechte und Werte 724,17 6.794,29 0,00 7.518,46\n        2. geleistete Anzahlungen                        0,00          0,00          0,00          0,00\n        Summe (Pos. I)                                  724,17       6.794,29        0,00        7.518,46\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden 0,00 0,00 0,00 0,00\n        Grundstücken\n                                                      – Seite 35 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 36,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 6.7,
+     "hits": [
+      "zugaenge",
+      "abgaenge",
+      "kumulierte abschreibungen",
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen"
+     ],
+     "neighbour_of": 35
+    }
+   },
+   "text": "Kumulierte Abschreibungen\n                                                    Stand 01.01.2024 Zugänge 2024 Abgänge 2024 Stand 31.12.2024\n                                                           .             .             .            .\n                                                         EUR           EUR           EUR          EUR\n        2. technische Anlagen\n        a) Erzeugungs-, Gewinnungs- und Bezugsanlagen    0,00          0,00          0,00          0,00\n        b) Verteilungsanlagen                         227.382,80    110.614,20     19.704,32    318.292,68\n        3. andere Anlagen, Betriebs- und Geschäftsausstattung 3.092,45 1.834,99      0,00        4.927,44\n        4. geleistete Anzahlungen und Anlagen im Bau     0,00          0,00          0,00          0,00\n        Summe (Pos. II)                               230.475,25    112.449,19     19.704,32    323.220,12\n        Summe                                         231.199,42    119.243,48     19.704,32    330.738,58\n                                                                                     Buchwerte\n                                                                                Stand 31.12.2024 Stand 31.12.2023\n                                                                                       .            .\n                                                                                     EUR          EUR\n        I. Immaterielle Vermögensgegenstände\n        1. entgeltlich erworbene gewerbliche Schutzrechte und ähnliche Rechte und Werte 52.709,77 10.138,34\n        2. geleistete Anzahlungen                                                    0,00          0,00\n        Summe (Pos. I)                                                             52.709,77     10.138,34\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 0,00 0,00\n        2. technische Anlagen\n        a) Erzeugungs-, Gewinnungs- und Bezugsanlagen                                0,00          0,00\n        b) Verteilungsanlagen                                                    1.394.892,54   909.272,30\n        3. andere Anlagen, Betriebs- und Geschäftsausstattung                      5.631,11      3.463,10\n        4. geleistete Anzahlungen und Anlagen im Bau                                 0,00          0,00\n        Summe (Pos. II)                                                          1.400.523,65   912.735,40\n        Summe                                                                    1.453.233,42   922.873,74\n                                 Bilanz \"Ladepunkte für Elektromobile\" der Stadtwerke Kleve GmbH, Kleve,\n                                                    zum 31. Dezember 2024\n        Aktivseite\n        in EUR                                                         31.12.2024               31.12.2023\n        A. Anlagevermögen\n\n                                                      – Seite 36 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 41,
+   "groups": {
+    "liabilities_schedule": {
+     "score": 3.65,
+     "hits": [
+      "verbindlichkeitenspiegel",
+      "restlaufzeit",
+      "verbindlichkeiten gegenueber kreditinstituten"
+     ],
+     "neighbour_of": 42
+    }
+   },
+   "text": "Allgemeine Angaben\n\n        Es wurden die Pflichten nach § 6b Abs. 3 Sätze 1 bis 5 EnWG und § 3 Abs. 4 Satz 2 MsbG zur Führung getrennter Konten beachtet und die Tätigkeitsabschlüsse nach den deutschen Vorschriften des § 6b Abs. 3 Sätze 5 bis 7 EnWG und des § 3 Abs. 4 Satz 2 MsbG erstellt.\n        Für die Stadtwerke Kleve GmbH ergeben sich die folgenden Tätigkeitsbereiche:\n          •Strom Verteilung\n          •Gas Verteilung\n          •Messstellenbetrieb\n          •Ladepunkte für Elektromobile\n\n                                             Bilanzierungs- und Bewertungsmethoden\n\n        Im Hinblick auf die Bilanzierungs- und Bewertungsmethoden, die den Tätigkeitsabschlüssen zugrunde gelegt wurden, verweisen wir auf die Angaben im Anhang des Jahresabschlusses zum 31.12.2024 der Stadtwerke Kleve GmbH.\n                                                   Erläuterungen zur Bilanz\n\n        Anlagevermögen\n        Die Entwicklung der einzelnen Posten des Anlagevermögens ist unter Angabe der Abschreibungen des Geschäftsjahres für das Strom- und Gasverteilnetz, dem Messstellenbetrieb sowie für Ladepunkte für Elektromobile jeweils in einem Anlagenspiegel dargestellt.\n        Forderungen und sonstige Vermögensgegenstände\n        Die Forderungen und sonstigen Vermögensgegenstände haben, wie im Vorjahr, eine Restlaufzeit von unter einem Jahr.\n        Verbindlichkeiten\n        Die Aufgliederung der Verbindlichkeiten nach Restlaufzeiten für den Tätigkeitsbereich Strom-Verteilung ergibt sich aus dem nachfolgenden Verbindlichkeitenspiegel:\n\n                                                                                                31.12.2024\n        in TEUR                                                 Restlaufzeit\n        Art der Verbindlichkeit\n                  .\n        (in TEUR)                                      ≤ 1 Jahr      > 1 Jahr   davon > 5 Jahre  Gesamt\n        1. Verbindlichkeiten gegenüber Kreditinstituten   97          4.039         3.625         4.136\n        Vorjahr                                           77          3.117         2.791         3.194\n        2. Verbindlichkeiten aus Lieferungen und Leistungen 1.605       2             0           1.607\n        Vorjahr                                         1.753           24            0           1.777\n        3. Verbindlichkeiten gegenüber Gesellschafter    640            0             0            640\n        Vorjahr                                           0             0             0             0\n        4. Sonstige Verbindlichkeiten                    493            0             0            493\n        Vorjahr                                          442            0             0            442\n                                                      – Seite 41 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 42,
+   "groups": {
+    "liabilities_schedule": {
+     "score": 4.0,
+     "hits": [
+      "verbindlichkeitenspiegel",
+      "restlaufzeit",
+      "verbindlichkeiten gegenueber kreditinstituten"
+     ]
+    }
+   },
+   "text": "31.12.2024\n        in TEUR                                                 Restlaufzeit\n        Art der Verbindlichkeit\n                  .\n        (in TEUR)                                      ≤ 1 Jahr      > 1 Jahr   davon > 5 Jahre  Gesamt\n                                                        2.835         4.041         3.625         6.876\n        Vorjahr                                         2.272         3.141         2.791         5.413\n        Die Aufgliederung der Verbindlichkeiten nach Restlaufzeiten für den Tätigkeitsbereich Gas-Verteilung ergibt sich aus dem nachfolgenden Verbindlichkeitenspiegel:\n                                                                                                31.12.2024\n        in TEUR                                                 Restlaufzeit\n        Art der Verbindlichkeit\n                  .\n        (in TEUR)                                      ≤ 1 Jahr      > 1 Jahr   davon > 5 Jahre  Gesamt\n        1. Verbindlichkeiten gegenüber Kreditinstituten   5            226           202           231\n        Vorjahr                                           6            229           205           235\n        2. Verbindlichkeiten aus Lieferungen und Leistungen 132         0             0            132\n        Vorjahr                                          260            8             0            268\n        3. Verbindlichkeiten gegenüber Gesellschafter    474            0             0            474\n        Vorjahr                                          170            0             0            170\n        3. Sonstige Verbindlichkeiten                   1.168           0             0           1.168\n        Vorjahr                                         1.404           0             0           1.404\n                                                        1.779          226           202          2.005\n        Vorjahr                                         1.840          237           205          2.077\n        Die Aufgliederung der Verbindlichkeiten nach Restlaufzeiten für den Tätigkeitsbereich Messstellenbetrieb ergibt sich aus dem nachfolgenden Verbindlichkeitenspiegel:\n        in TEUR                                       Restlaufzeit                              31.12.2024\n        Art der Verbindlichkeit\n                  .\n        (in TEUR)                                      ≤ 1 Jahr      > 1 Jahr       davon        Gesamt\n                                                                                   > 5 Jahre\n        1. Verbindlichkeiten aus Lieferungen und Leistungen 12          0             0             12\n        Vorjahr                                           8             0             0             8\n        2. Sonstige Verbindlichkeiten                    0,1            0             0            0,1\n        Vorjahr                                           0             0             0             0\n                                                          12            0             0             12\n        Vorjahr                                           8             0             0             8\n        Die Aufgliederung der Verbindlichkeiten nach Restlaufzeiten für den\n                                                      – Seite 42 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 43,
+   "groups": {
+    "liabilities_schedule": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 42
+    }
+   },
+   "text": "Tätigkeitsbereich Ladepunkte für Elektromobile ergibt sich aus dem nachfolgenden Verbindlichkeitenspiegel:\n                                                                                                31.12.2024\n        in TEUR                                                 Restlaufzeit\n        Art der Verbindlichkeit\n                  .\n        (in TEUR)                                      ≤ 1 Jahr      > 1 Jahr   davon > 5 Jahre  Gesamt\n        1. Verbindlichkeiten aus Lieferungen und Leistungen 6           0             0             6\n        Vorjahr                                           23            0             0             23\n        2. Verbindlichkeiten gegenüber Gesellschafter     0             0             0             0\n        Vorjahr                                           15            0             0             15\n        3. Sonstige Verbindlichkeiten                    0,1            0             0            0,1\n        Vorjahr                                           0             0             0             0\n                                                          6             0             0             6\n        Vorjahr                                           38            0             0             38\n                                           Erläuterungen zur Gewinn- und Verlustrechnung\n        Tätigkeitsbereich Strom-Verteilung:\n        Im Personalaufwand sind Aufwendungen für Altersversorgung in Höhe von 191.319,64 EUR (Vorjahr: 222.167,52 EUR) enthalten.\n        Die Zinsen und ähnlichen Aufwendungen enthalten Aufwendungen aus der Aufzinsung von Rückstellungen in Höhe von 10.160,67 EUR (Vorjahr: 75.032,17 EUR).\n        Die Aufwendungen aus Ertragsteuern beinhalten die von der Klever Versorgungsbetriebe GmbH auf die Stadtwerke Kleve GmbH umgelegte Steuerbelastung in Höhe von 68.035,00 EUR (Vorjahr: 91.292,00 EUR).\n        Tätigkeitsbereich Gas-Verteilung:\n        Im Personalaufwand sind Aufwendungen für Altersversorgung in Höhe von 127.336,37 EUR (Vorjahr: 157.960,68 EUR) enthalten.\n        Die Zinsen und ähnlichen Aufwendungen enthalten Aufwendungen aus der Aufzinsung von Rückstellungen in Höhe von 11.444,03 EUR (Vorjahr: 19.248,61 EUR).\n        Die Aufwendungen aus Ertragsteuern beinhalten die von der Klever Versorgungsbetriebe GmbH auf die Stadtwerke Kleve GmbH umgelegte Steuerbelastung in Höhe von 168.332,00 EUR (Vorjahr: 9.085,00 EUR).\n\n        Tätigkeitsbereich Messstellenbetrieb:\n        Die Erträge aus Ertragsteuern beinhalten die von der Klever Versorgungsbetriebe GmbH auf die Stadtwerke Kleve GmbH umgelegte Steuergutschrift in Höhe von 45.962,00 EUR (Vorjahr 10.276,00 EUR)\n        Tätigkeitsbereich Ladepunkte für Elektromobile\n        Die Aufwendungen aus Ertragsteuern beinhalten die von der Klever Versorgungsbetriebe GmbH auf die Stadtwerke Kleve GmbH umgelegte Steuergutschrift in Höhe von 2.999,00 EUR (Vorjahr Steuerbelastung 4.473,00 EUR)\n                                                      Sonstige Angaben\n\n        Sämtliche Posteninhalte der Aktiv- und Passivseite sowie der Gewinn- und Verlustrechnung wurden, soweit dies mit vertretbarem Aufwand möglich war, den Tätigkeitenabschlussposten einzeln zugeordnet und nur zu einem geringen Teil geschlüsselt. Korrespondierende\n        Posteninhalte der Bilanz und der Gewinn- und Verlustrechnung wurden den Tätigkeiten entsprechend zugeordnet. Unter Anwendung stetiger Verteilungsschlüssel wurden die geschlüsselten Posteninhalte verursachungsgerecht unter Verwendung der folgenden Grundlagen\n        aufgeteilt: Anschaffungs- und Herstellungskosten bzw. Buchwerte des Anlagevermögens, Umsatzerlöse sowie nach Beschäftigten.\n\n                                                      – Seite 43 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 47,
+   "groups": {
+    "profit_appropriation": {
+     "score": 2.0,
+     "hits": [
+      "gewinnabfuehrungsvertrag",
+      "bilanzgewinn"
+     ]
+    }
+   },
+   "text": "Die Jahresabschlüsse und die Lageberichte der Gesellschaften für das Geschäftsjahr 2024 sind von der als Abschlussprüfer bestellten WIBERA Wirtschaftsberatung AG Wirtschaftsprüfungsgesellschaft, Düsseldorf, geprüft und jeweils mit dem uneingeschränkten\n        Bestätigungsvermerk versehen worden.\n        Der Aufsichtsrat nimmt die Prüfungsergebnisse zustimmend zur Kenntnis. Er billigt die Jahresabschlüsse 2024 und die Lageberichte. Der Aufsichtsrat empfiehlt den Gesellschafterversammlungen, die Jahresabschlüsse der Gesellschaft und der Tochtergesellschaften zum\n        31. Dezember 2024 festzustellen.\n        Der Gewinn der Stadtwerke Kleve GmbH wird in voller Höhe von 4.532.945,15 EUR gemäß dem bestehenden Beherrschungs- und Gewinnabführungsvertrag an die Klever Versorgungsbetriebe GmbH abgeführt.\n        Der Verlust der Bäderbetriebe Kleve GmbH in Höhe von 1.781.732,42 EUR wird auf Grund des bestehenden Beherrschungs- und Gewinnabführungsvertrages von der Klever Versorgungsbetriebe GmbH ausgeglichen.\n        Für die geleistete Arbeit spricht der Aufsichtsrat der Geschäftsführung sowie allen Mitarbeiterinnen und Mitarbeitern der Gesellschaften seinen Dank aus.\n        Kleve, den 10. Juli 2025\n                                                    Heyrichs, Vorsitzender des Aufsichtsrates\n\n                                      Auszug aus der Niederschrift zur Gesellschafterversammlung\n\n                                                  der Stadtwerke Kleve GmbH\n\n                                              am Donnerstag, dem 09. Oktober 2025\n\n        Unter Verzicht auf alle Form- und Fristvorschriften werden die nachstehenden Beschlüsse einstimmig ohne Gegenstimme und ohne Stimmenthaltung gefasst:\n        Der Jahresabschluss der Stadtwerke Kleve GmbH zum 31. Dezember 2024\n          –mit einer Bilanzsumme von 79.621.638,82 €\n          –einem Bilanzgewinn von 0,00 €\n          –einem Jahresüberschuss von 0,00 €\n        wird gemäß § 46 Ziffer 1 GmbH-Gesetz festgestellt. Der Auszug stimmt mit dem Original überein.\n\n        Kleve, den 09. Oktober 2025\n\n                                                      – Seite 47 von 47 –\n                                                   Tag der Erstellung: 30.01.2026\n                                                 Auszug aus dem Unternehmensregister"
+  }
+ ]
+}

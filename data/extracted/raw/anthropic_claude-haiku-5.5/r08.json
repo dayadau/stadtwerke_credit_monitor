@@ -1,0 +1,454 @@
+{
+  "utility_id": "r08",
+  "report_file": "data/sampling/checklist/r08_JA_2025.pdf",
+  "prompt_version": "v2.1",
+  "metadata": {
+    "fiscal_year": "2025",
+    "entity_type": "single",
+    "accounting_standard": "HGB",
+    "pl_layout": "GKV",
+    "has_cash_flow_statement": "n",
+    "has_profit_transfer_agreement": {
+      "answer": "n",
+      "quote": null,
+      "page_pdf": null,
+      "page_printed": null
+    }
+  },
+  "core": {
+    "total_assets": {
+      "status": "found",
+      "value_current": "18.273.856,44",
+      "value_prior": "17.971.066,29",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "Bilanzsumme Aktiva",
+      "note": ""
+    },
+    "equity": {
+      "status": "found",
+      "value_current": "9.253.406,28",
+      "value_prior": "8.309.955,37",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "Summe Eigenkapital",
+      "note": ""
+    },
+    "special_item_grants": {
+      "status": "found",
+      "value_current": "667.452,00",
+      "value_prior": "711.941,00",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "B. Empfangene Ertragszuschüsse",
+      "note": "No line 'Sonderposten fuer Investitionszuschuesse' exists. The Passiva line B 'Empfangene Ertragszuschüsse' (Anhang 2.1: Baukostenzuschüsse since 2011 included there) is used. No Sonderposten for free emission allowances printed."
+    },
+    "bank_debt": {
+      "status": "found",
+      "value_current": "5.312.168,39",
+      "value_prior": "4.397.235,36",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "1. Verbindlichkeiten gegenüber Kreditinstituten",
+      "note": "Verbindlichkeiten gegenüber Gesellschaftern 103.315,82 € (label: 3. Verbindlichkeiten gegenüber Gesellschaftern) not included."
+    },
+    "cash": {
+      "status": "found",
+      "value_current": "3.495.562,24",
+      "value_prior": "4.264.616,12",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "III. Kassenbestand, Bundesbankguthaben, Guthaben bei Kreditinstituten und Schecks",
+      "note": ""
+    },
+    "depreciation": {
+      "status": "found",
+      "value_current": "-949.254,73",
+      "value_prior": "-928.370,50",
+      "unit": "€",
+      "page_pdf": 9,
+      "page_printed": "9",
+      "label": "a. auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen",
+      "note": "Same amount as 'Summe Abschreibungen'. No netting of grant releases stated."
+    },
+    "interest_expense": {
+      "status": "found",
+      "value_current": "-67.552,70",
+      "value_prior": "-79.725,36",
+      "unit": "€",
+      "page_pdf": 9,
+      "page_printed": "9",
+      "label": "12. Zinsen und ähnliche Aufwendungen",
+      "note": ""
+    },
+    "net_profit": {
+      "status": "found",
+      "value_current": "1.403.450,91",
+      "value_prior": "1.505.513,62",
+      "unit": "€",
+      "page_pdf": 10,
+      "page_printed": "10",
+      "label": "18. Jahresüberschuss / Jahresfehlbetrag",
+      "note": "Single entity, no minority split. P&L line 17 'Sonstige Steuern' is printed as 153.470,28 (positive) in the base year and -26.854,45 in the prior year; not recalculated."
+    },
+    "capex_ppe": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung among the pages."
+    },
+    "capex_intangible": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung among the pages."
+    },
+    "grants_received": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung among the pages."
+    },
+    "owner_equity_injection": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung or Eigenkapitalspiegel among the pages."
+    },
+    "city_loss_compensation": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No loss compensation amount found.",
+      "qv_direction": null,
+      "quote": null
+    },
+    "stated_equity_ratio_pct": {
+      "status": "found",
+      "value_current": "50,64",
+      "value_prior": "46,2",
+      "unit": "%",
+      "page_pdf": 4,
+      "page_printed": "4",
+      "label": "Der Eigenkapitalanteil beträgt zum Stichtag (Lagebericht D.)",
+      "note": "Printed term is 'Eigenkapitalanteil' (not 'Eigenkapitalquote'); no wirtschaftliche Eigenkapitalquote defined.",
+      "quote": "Der Eigenkapitalanteil beträgt zum Stichtag 50,64% (Vj. 46,2%) der Bilanzsumme."
+    },
+    "planned_capex_next_year": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "Prognosebericht (PDF page 6) describes higher investment need but prints no amount.",
+      "period_text": null
+    },
+    "grant_release": {
+      "status": "found",
+      "value_current": "49",
+      "value_prior": "48",
+      "unit": "TEUR",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "[no label: Anhang 2.2 Text: planmäßig TEUR 49 ertragswirksam zugunsten der Umsatzerlöse aufgelöst]",
+      "note": "Prior-year value TEUR 48 is printed on PDF page 12 (Anhang 2.3: 'aus der Auflösung empfangener Ertragszuschüsse TEUR 49 (TEUR 48)')."
+    }
+  },
+  "helpers": {
+    "h_total_passiva": {
+      "status": "found",
+      "value_current": "18.273.856,44",
+      "value_prior": "17.971.066,29",
+      "unit": "€",
+      "page_pdf": 9,
+      "page_printed": "9",
+      "label": "Bilanzsumme Passiva",
+      "note": ""
+    },
+    "h_asset_groups": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "11.833.503,61",
+          "value_prior": "10.323.322,86",
+          "unit": "€",
+          "page_pdf": 7,
+          "page_printed": "7",
+          "label": "Summe Anlagevermögen",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "6.424.021,57",
+          "value_prior": "7.640.073,66",
+          "unit": "€",
+          "page_pdf": 8,
+          "page_printed": "8",
+          "label": "Summe Umlaufvermögen",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "16.331,26",
+          "value_prior": "7.669,77",
+          "unit": "€",
+          "page_pdf": 8,
+          "page_printed": "8",
+          "label": "C. Rechnungsabgrenzungsposten",
+          "note": ""
+        }
+      ]
+    },
+    "h_equity_parts": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "1.533.875,64",
+          "value_prior": "1.533.875,64",
+          "unit": "€",
+          "page_pdf": 8,
+          "page_printed": "8",
+          "label": "I. Gezeichnetes Kapital",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "2.074.461,90",
+          "value_prior": "2.074.461,90",
+          "unit": "€",
+          "page_pdf": 8,
+          "page_printed": "8",
+          "label": "II. Kapitalrücklage",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "4.241.617,83",
+          "value_prior": "3.196.104,21",
+          "unit": "€",
+          "page_pdf": 8,
+          "page_printed": "8",
+          "label": "III. Gewinnvortrag / Verlustvortrag",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "1.403.450,91",
+          "value_prior": "1.505.513,62",
+          "unit": "€",
+          "page_pdf": 8,
+          "page_printed": "8",
+          "label": "IV. Jahresüberschuss / Jahresfehlbetrag",
+          "note": ""
+        }
+      ]
+    },
+    "h_capital_reserve": {
+      "status": "found",
+      "value_current": "2.074.461,90",
+      "value_prior": "2.074.461,90",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "II. Kapitalrücklage",
+      "note": "Balance, not a capital injection."
+    },
+    "h_provisions": {
+      "status": "found",
+      "value_current": "1.391.266,50",
+      "value_prior": "1.156.545,94",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "Summe Rückstellungen",
+      "note": ""
+    },
+    "h_liabilities_total": {
+      "status": "found",
+      "value_current": "6.961.326,62",
+      "value_prior": "7.792.623,98",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "Summe Verbindlichkeiten",
+      "note": ""
+    },
+    "h_bank_debt_maturity": {
+      "status": "found",
+      "value_current": "5.312",
+      "value_prior": "4.397",
+      "unit": "TEUR",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "gegenüber Kreditinstituten",
+      "note": "Verbindlichkeitenspiegel, column 'Gesamt' (Vorjahr in brackets)."
+    },
+    "h_cash_fund_end": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung among the pages."
+    },
+    "h_dep_schedule": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "11.691,70",
+          "value_prior": null,
+          "unit": "€",
+          "page_pdf": 14,
+          "page_printed": "14",
+          "label": "Summe Immaterielle Vermögensgegenstände (Abschreibungen Berichtsjahr)",
+          "note": "Anlagenspiegel shows only the Berichtsjahr column for depreciation."
+        },
+        {
+          "status": "found",
+          "value_current": "937.563,03",
+          "value_prior": null,
+          "unit": "€",
+          "page_pdf": 15,
+          "page_printed": "15",
+          "label": "Summe Sachanlagen (Abschreibungen Berichtsjahr)",
+          "note": "Anlagenspiegel shows only the Berichtsjahr column for depreciation."
+        }
+      ]
+    },
+    "h_dep_cf": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung among the pages."
+    },
+    "h_interest_paid": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung among the pages."
+    },
+    "h_interest_unwinding": {
+      "status": "found",
+      "value_current": "0,00",
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "Aufzinsung (Sonstige Rückstellungen, Gesamt)",
+      "note": "No unit printed in the Rückstellungsspiegel table. Prior year not shown. Abzinsung of 61.342,33 is a different item and not used."
+    },
+    "h_profit_transferred": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Gewinnabführung line in the P&L."
+    },
+    "h_loss_absorption_income": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Verlustübernahme income line in the P&L."
+    },
+    "h_dividend_paid": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung among the pages. See h_appropriation."
+    },
+    "h_appropriation": {
+      "status": "found",
+      "value_current": "460",
+      "value_prior": null,
+      "unit": "TEUR",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "Ausschüttung des Jahresergebnisses 2024",
+      "note": "Paid out during the base year. Gewinnverwendung proposal in Anhang 3.5 (PDF page 13): 'Teilausschüttung des Jahresergebnisses in Höhe von TEUR 460'.",
+      "quote": "Das Jahresergebnis 2024 wurde anteilig in Höhe von TEUR 460 ausgeschüttet und der Gewinnvortrag um TEUR 1.045 erhöht."
+    },
+    "h_retention_quote": {
+      "answer": "y",
+      "quote": "Das Jahresergebnis 2024 wurde anteilig in Höhe von TEUR 460 ausgeschüttet und der Gewinnvortrag um TEUR 1.045 erhöht.",
+      "page_pdf": 11,
+      "page_printed": "11"
+    },
+    "h_equity_other_movements": {
+      "answer": null,
+      "quote": null,
+      "page_pdf": null,
+      "page_printed": null
+    },
+    "h_additions_ppe": {
+      "status": "found",
+      "value_current": "2.425.565,87",
+      "value_prior": null,
+      "unit": "€",
+      "page_pdf": 14,
+      "page_printed": "14",
+      "label": "Summe Sachanlagen (Zugänge)",
+      "note": "Anlagenspiegel shows only the current year."
+    },
+    "h_additions_intangible": {
+      "status": "found",
+      "value_current": "39.534,70",
+      "value_prior": null,
+      "unit": "€",
+      "page_pdf": 14,
+      "page_printed": "14",
+      "label": "Summe Immaterielle Vermögensgegenstände (Zugänge)",
+      "note": "Anlagenspiegel shows only the current year."
+    }
+  }
+}

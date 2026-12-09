@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stadtwerke Credit Monitor</title>
+<style>
+/* One colour rule for the whole tool: green / amber / red = where the equity ratio stands. Blue = data and controls. Nothing else is coloured. */
+:root{color-scheme:light;--ink:#12292b;--soft:#4d6264;--line:#d3dcdb;--deep:#0c3436;--deep2:#164648;--blue:#1560ad;--blue2:#7db4e6;--grey:#a3b1b1;
+--g:#15805a;--a:#f5ae2e;--r:#c4302b;--gt:#dcefe5;--at:#fdebc5;--rt:#f8d6d2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+button,select{font:inherit;color:inherit;border-radius:3px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+aside.nav{background:var(--deep);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.nav h1{font-size:19px;line-height:1.2;margin:0 8px 2px;font-weight:650}
+.nav .s{color:#b9d0cf;margin:0 8px 6px;font-size:13px}
+.nav h2{font-size:13px;font-weight:400;color:#b9d0cf;margin:12px 8px 2px}
+.nav button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;width:100%;text-align:left;background:none;border:0;color:#fff;padding:5px 8px 7px;font-size:14px;line-height:1.35}
+.nav button:hover{background:var(--deep2)}
+.nav button[aria-current=true]{background:#fff;color:var(--ink);font-weight:650}
+.nav button em{font-style:normal;font-variant-numeric:tabular-nums}
+.strip{grid-column:1/-1;display:flex;gap:2px}
+.strip i{flex:1;height:6px;background:#4c9c83}.strip i.a{background:var(--a)}.strip i.r{background:#ee5a50}
+[aria-current=true] .strip i{background:#8fc9b3}[aria-current=true] .strip i.a{background:var(--a)}[aria-current=true] .strip i.r{background:var(--r)}
+.mob{display:none}
+.top{padding:0 28px;border-bottom:1px solid var(--line);display:flex;gap:4px 26px;flex-wrap:wrap}
+.top button{background:none;border:0;border-bottom:4px solid transparent;padding:14px 0 10px;font-size:15.5px;color:var(--soft);border-radius:0}
+.top button:hover{color:var(--ink)}
+.top button[aria-selected=true]{color:var(--ink);font-weight:650;border-color:var(--blue)}
+.hint{margin-left:auto}
+.i{display:inline-grid;place-items:center;width:18px;height:18px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:var(--blue);font:italic 700 12px/1 Georgia,serif;vertical-align:1px;position:relative}
+.i::after{content:"";position:absolute;inset:-8px}
+.i:hover{background:var(--blue);color:#fff}.ver .i{color:inherit}.ver .i:hover{background:#fff;color:var(--ink)}
+.lk{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;font-size:14px}
+.tools{margin-left:auto;display:flex;gap:16px;align-items:center;position:relative}
+.top .tools .lk{padding:0;border:0;color:var(--blue);font-size:14px}
+.top #dlb{background:var(--blue);color:#fff;padding:7px 16px;border:0;border-radius:3px;font-size:14px;font-weight:650}.top #dlb:hover{background:#0f4a8a;color:#fff}
+#menu{position:absolute;right:0;top:calc(100% + 2px);z-index:12;background:#fff;border:1px solid #94a6a6;box-shadow:0 8px 24px #0003;width:350px;max-width:calc(100vw - 32px);display:block}
+.top #menu button{display:block;width:100%;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid var(--line);color:var(--ink);font-size:14px}.top #menu button:hover{background:#e6f0fa}
+#menu b,#menu span{display:block}#menu span{font-size:13px;color:var(--soft);line-height:1.35}
+#pop p{margin:10px 0 0}
+.ctl{padding:12px 28px 4px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:end}
+.ctl>div>span{display:block;font-size:13px;color:var(--soft);margin-bottom:3px}
+.seg{display:inline-flex;flex-wrap:wrap}
+.seg button{border:1px solid #94a6a6;background:#fff;padding:6px 12px;margin-left:-1px;border-radius:0;font-size:14px}
+.seg button:first-child{border-radius:3px 0 0 3px;margin:0}.seg button:last-child{border-radius:0 3px 3px 0}
+.seg button:hover{background:#eaf2fa}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.seg button:disabled{color:#8b9a9a;background:#f2f5f5;cursor:not-allowed}
+.key{font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:2px 16px;padding:10px 28px 12px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.pan{padding:0 28px 48px}
+.ver{padding:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:center;color:#fff;border-radius:3px}
+.ver.g{background:var(--g)}.ver.a{background:var(--a);color:var(--ink)}.ver.r{background:var(--r)}
+.ver h2{font-size:clamp(25px,2.7vw,36px);line-height:1.12;letter-spacing:-.015em;margin:0;font-weight:700;max-width:26ch;text-wrap:balance}
+.ver p{margin:8px 0 0;font-size:16px;max-width:62ch}
+.big{display:flex;gap:30px;align-items:end}
+.big div{white-space:nowrap}
+.big small{display:block;font-size:13.5px;font-weight:400}
+.big b{font-size:clamp(28px,3vw,42px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.ver [data-x]{border-bottom:1px dotted currentColor}.ver [data-x]:hover{background:#0002}
+.cau{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0 0;font-size:14px;padding:0 2px}
+.cau b{font-weight:650}.cau p{margin:0;max-width:110ch}
+h2.t{font-size:26px;line-height:1.2;letter-spacing:-.01em;margin:6px 0 4px;font-weight:700;max-width:40ch}
+h3{font-size:18px;line-height:1.3;margin:0 0 2px;font-weight:650}
+.s{color:var(--soft);font-size:14px;margin:0 0 10px;max-width:95ch}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:34px;margin-top:20px}
+.gr2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:34px}
+.hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:start}
+.hd label{font-size:13px;color:var(--soft)}
+select{border:1px solid #94a6a6;background:#fff;padding:5px 8px;font-size:14px;max-width:100%}
+.fig svg{display:block;width:100%;overflow:visible}
+svg text{font:13px "Segoe UI",system-ui,Arial,sans-serif;fill:var(--soft)}svg text.k{fill:var(--ink);font-weight:650}svg text.v{fill:var(--ink)}svg text.h{paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m{margin:0 0 11px}.m div{display:flex;justify-content:space-between;gap:10px;font-size:14px}.m b{font-weight:650;white-space:nowrap;flex:none}
+.m u{display:block;height:12px;background:var(--blue2);margin-top:2px;min-width:2px;text-decoration:none}.m.hi u{background:var(--ink)}.m.debt u{background:var(--blue)}
+.m.city{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}.m.city u{background:repeating-linear-gradient(135deg,var(--blue) 0 3px,#fff 3px 6px);border:1px solid var(--blue)}
+[data-x]{cursor:context-menu}
+span[data-x],b[data-x]{border-bottom:1px dotted #7f9797}
+[data-x]:hover{background:#e3eef9}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:600;text-align:left;color:var(--soft);font-size:13px;border-bottom:1px solid #94a6a6;padding:6px 8px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:middle}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.me td{font-weight:650}table:not(.map) tr.me td{background:#e6f0fa}
+.z{padding:2px 8px;border-radius:2px;display:inline-block}
+.z.g,.map td.g{background:var(--gt)}.z.a,.map td.a{background:var(--a)}.z.r,.map td.r{background:var(--r);color:#fff}
+.z [data-x]{border-color:currentColor}
+.map{min-width:720px;table-layout:fixed}
+.map th{border:0;text-align:center}.map th:first-child{width:158px;text-align:left}
+.map tbody th{font-size:14px;color:var(--ink);font-weight:400;padding:0 8px;cursor:pointer;vertical-align:middle;white-space:nowrap}
+.map tbody th:hover{text-decoration:underline}
+.map tr.me th{font-weight:700;box-shadow:inset 4px 0 var(--blue)}
+.map td{border:2px solid #fff;text-align:center;padding:6px 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.map td.x{background:#f0f4f4;color:var(--soft)}
+.map td[data-x]:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.act{min-width:900px;table-layout:fixed}.act td{padding:12px 8px}.act th:nth-child(1){width:25%}.act th:nth-child(2){width:35%}.act th{white-space:normal!important}.act td:first-child{font-weight:600}.act td:first-child small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.trk{position:relative;height:26px;display:flex;background:repeating-linear-gradient(135deg,#fbd98f 0 5px,#fdebc5 5px 10px)}
+.trk i{display:block;height:100%;background:#9cb0b3}.trk i.up{background:var(--g)}
+.trk em{position:absolute;top:2px;font-style:normal;font-size:13.5px;font-weight:650;white-space:nowrap;padding:0 8px}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+.ans>div{background:#e6f0fa;padding:16px 20px;border-radius:3px}.ans b{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.01em}.ans p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}.chips button{font-size:13px;padding:3px 9px;border:1px solid #94a6a6;background:#fff}.chips button[aria-pressed=true]{background:#dbe9f7;border-color:var(--blue)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;margin:0 0 6px}.lg i{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px;vertical-align:-1px}
+.blk{margin-top:36px}
+.note{color:#7a4b00;font-size:13px;display:block;max-width:60ch}
+a{color:var(--blue)}.go{background:#fff;color:var(--ink);border:0;padding:8px 14px;margin-top:14px;font-weight:650}.go:hover{background:#e6f0fa}
+#pop{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:#fff;border-left:4px solid var(--blue);box-shadow:-6px 0 24px #0003;padding:18px 20px;overflow:auto;z-index:20}
+#pop h2{font-size:18px;margin:0;padding-right:70px}#pop .x{position:absolute;right:14px;top:14px;border:1px solid #94a6a6;background:#fff;padding:5px 10px}
+#pop dt{font-size:13px;color:var(--soft);margin-top:12px}#pop dd{margin:2px 0 0;overflow-wrap:anywhere}
+#pop .f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#eff4f4;padding:8px 10px;white-space:pre-wrap}
+#tip{position:fixed;z-index:15;background:var(--ink);color:#fff;font-size:13px;padding:6px 9px;pointer-events:none;max-width:280px;white-space:pre-line}
+ul{margin:6px 0 0;padding-left:20px}li{margin:5px 0;max-width:100ch}
+[hidden]{display:none!important}
+@media(max-width:1180px){.hint{display:none}.gr{grid-template-columns:minmax(0,1fr)}.gr2{grid-template-columns:minmax(0,1fr)}.ver{grid-template-columns:minmax(0,1fr)}.ver h2{max-width:none}}
+@media(max-width:900px){.app{display:block}aside.nav{display:none}.mob{display:block;background:var(--deep);color:#fff;padding:12px 16px}.mob select{width:100%;color:var(--ink);font-size:16px;margin-top:6px}.top,.ctl,.key,.pan{padding-left:16px;padding-right:16px}.top{gap:0 18px}.top button{padding:9px 0 6px}.tools{margin:6px 0 10px;width:100%}#menu{right:auto;left:0}}
+@media(max-width:600px){.ver{padding:18px 16px}.big{flex-wrap:wrap;gap:10px 24px}.ans{grid-template-columns:minmax(0,1fr)}.seg button{padding:6px 9px}}
+#peer th{white-space:normal;vertical-align:bottom}table.map td.rp{box-shadow:inset 0 0 0 2px #12292b}
+@media print{aside.nav,.top,.ctl,.go,.chips,.i,#dls{display:none!important}.app{display:block}.pan[hidden]{display:block!important}.pan{break-after:page}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><div class="app">
+<aside class="nav"><h1>Stadtwerke Credit Monitor</h1><p class="s">First year below 25% equity</p><nav id="nav"></nav><p class="s" style="margin-top:18px">? = the answer changes with another profit figure (last year's or the company's plan).</p><p class="s" style="margin-top:10px">Click any number to see its source. Click <i>i</i> for an explanation.</p></aside>
+<main>
+<div class="mob"><b>Stadtwerke Credit Monitor</b><select id="u" aria-label="Stadtwerk"></select></div>
+<div class="top" role="tablist" id="tabs"></div>
+<div class="ctl" id="ctl"></div>
+<div class="key"><span>Equity ratio = own money / total assets <button class="i" data-i="ratio" aria-label="What is the equity ratio?">i</button></span><span><i style="background:var(--g)"></i>25% or more</span><span><i style="background:var(--a)"></i>20 to 25%, warning</span><span><i style="background:var(--r)"></i>under 20%, a typical minimum in loan contracts <button class="i" data-i="lines" aria-label="Why 25% and 20%?">i</button></span></div>
+<div class="pan" id="p-risk"><div id="ver"></div>
+ <div class="gr"><div><div class="hd"><h3 id="pathH"></h3><label><button class="i" data-i="peer" aria-label="What is a peer group?">i</button> Grey lines: <select id="pm"><option value="group">its peer group</option><option value="pick">Stadtwerke I choose</option><option value="random">3 at random</option><option value="all">all 13</option><option value="none">nobody</option></select> <button id="again" class="go" style="margin:0;border:1px solid #94a6a6;padding:4px 10px" hidden>Draw again</button></label></div><div id="pickA"><div class="chips" id="pick" hidden></div></div><div class="fig" id="path"></div></div><div id="why"></div></div></div>
+<div class="pan" id="p-act" hidden></div>
+<div class="pan" id="p-cmp" hidden><div class="hd"><div><h2 class="t"><span id="mapH"></span> <span id="mapI"></span></h2><p class="s" id="mapS"></p></div><div class="seg" id="mv" style="margin-top:10px"></div></div><p id="mapQ" style="margin:0 0 12px;max-width:95ch"></p><div class="sc" id="map"></div><p class="s" style="margin-top:8px">Dark frame: from the annual report. All other cells: model. With a 2024 report, the model already changes investment from 2025 on.<br>* Unusual base year: profit or investment was very different from the year before. Click a name to open that Stadtwerk.</p>
+ <div id="sb" class="blk" hidden><h3>What the results mean</h3><ul id="bul"></ul></div>
+ <div class="blk"><h3><span id="dumbH"></span> <button class="i" data-i="gap" aria-label="How to read this chart">i</button></h3><p class="s" id="dumbS"></p><div class="lg"><span><i style="background:var(--blue)"></i>City as today</span><span><i style="background:#fff;border:3px solid var(--blue)"></i>All profit stays in the company</span></div><div class="fig" id="dumb"></div></div>
+ <div class="blk"><div class="hd"><h3 id="peerH"></h3><label><button class="i" data-i="peer" aria-label="What is a peer group?">i</button> Compare with: <select id="pm2"></select></label></div><div id="pickB"></div><p class="s" id="peerS"></p><div class="chips" id="pcol"></div><div class="sc" id="peer"></div></div></div>
+<div class="pan" id="p-sure" hidden><h2 class="t"><span id="torH"></span> <button class="i" data-i="tor" aria-label="What is a tornado chart?">i</button></h2><p class="s">Tornado chart: one assumption is changed at a time, always for 2 times investment and the city as today. The longer the bar, the more the assumption matters. The bar ends show the equity ratio in 2035.</p><div class="lg"><span><i style="background:var(--blue);border-radius:0"></i>Low setting</span><span><i style="background:var(--blue2);border-radius:0"></i>High setting</span></div><div class="fig sc" id="tor"></div><div class="blk"><h3>How far to trust this</h3><ul id="lim"></ul></div></div>
+<div class="pan" id="p-num" hidden><h2 class="t">Year by year</h2><p class="s" id="yrS"></p><div class="chips" id="ycol"></div><div class="sc" id="yr"></div><div class="blk"><h3><span id="inH"></span> <button class="i" data-i="src" aria-label="Where the figures come from">i</button></h3><p class="s">AI copied these figures from the annual report, code checked them, and flagged values were reviewed by hand. Page links open the PDF when this file sits in the project folder.</p><div class="chips" id="icol"></div><div class="sc" id="inp"></div></div><div class="blk"><h3>Download the data behind this page</h3><p class="s">All 13 Stadtwerke. The CSV files use commas and decimal points. A German Excel can misread the decimal points, so use the Excel workbook from the Download menu there.</p><div class="sc" id="dls"></div></div></div>
+</main></div>
+<aside id="pop" hidden role="dialog" aria-label="Where this number comes from"></aside><div id="tip" hidden></div>
+<script>
+const DATA=__DATA__;
+const $=s=>document.querySelector(s),U=DATA.u,by=Object.fromEntries(U.map(u=>[u.id,u]));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CL={medium_sized_stadtwerk:'Medium-sized Stadtwerk',small_classic:'Small classic Stadtwerk',small_wealthy:'Small wealthy Stadtwerk',medium_regional_operator:'Medium regional operator'};
+const ST={u:'r05',m:'2x',p:'status quo',pm:'group',pick:['r02','r11'],rnd:[],ycol:['Capex','NP','Tr','Gap','E','A','ratio','need_25'],pcol:['r0','b25','b20','r35','need','nde'],icol:['lab','pg','st']};
+const pc=(x,d=1)=>x==null?'n/a':(100*x).toFixed(d)+'%';
+const f=(x,d=2)=>x==null?'n/a':(Math.abs(x)<5*10**(-d-1)?0:x).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+const eur=(x,d=1)=>x==null?'n/a':'EUR '+f(x,d)+'m';
+const MN={plan:'own investment plan','1.5x':'1.5 times investment','2x':'2 times investment','3x':'3 times investment'};
+const PN={'status quo':'city as today','full retention':'all profit stays in the company','no injections':'no new equity from the city'};
+const sc=(u,m=ST.m,p=ST.p,plan)=>((plan?u.plan&&u.plan.sc:u.sc)||[]).find(s=>s.name===m+', '+p);
+const last=s=>s.path[s.path.length-1];
+const bt=b=>b.start==='below'?(b.year?'below today, back in '+b.year:'below today'):b.year?String(b.year):'not by 2035';
+const hit=b=>b.start==='below'||!!b.year;
+/* every number carries data-x="kind|utility|scenario|policy|plan case|year|key" */
+const X=(k,u,o={})=>[k,u.id,o.m??ST.m,o.p??ST.p,o.plan?1:0,o.y??'',o.key??''].join('|');
+const num=(t,x,tag='span')=>`<${tag} data-x="${esc(x)}" tabindex="0">${esc(t)}</${tag}>`;
+const peers=()=>{const u=by[ST.u];return (ST.pm==='all'?U:ST.pm==='group'?U.filter(v=>v.cluster===u.cluster):ST.pm==='pick'?U.filter(v=>ST.pick.includes(v.id)):ST.pm==='random'?U.filter(v=>ST.rnd.includes(v.id)):[]).filter(v=>v!==u)};
+function draw(){const u=by[ST.u];ST.rnd=U.filter(v=>v.id!==u.id).map(v=>[Math.random(),v.id]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])}
+
+
+Object.assign(ST,{u:'r11',tab:'risk',mv:'year'});
+const NOW=+DATA.run_at.slice(0,4),TABS={risk:'Are we at risk?',act:'What can we do?',cmp:'How do the others look?',sure:'How sure is this?',num:'All numbers'};
+const zn=v=>v>=.25?'g':v>=.2?'a':'r',worst=(u,s)=>zn(Math.min(u.base.ratio0,...s.path.map(p=>p.ratio)));
+const frag=(u,m,p)=>{const s=sc(u,m,p),q=u.plan&&sc(u,m,p,1);return s&&q&&!hit(s.b25)&&hit(q.b25)?q:null};
+const order=m=>[...U].sort((a,b)=>{const k=u=>{const s=sc(u,m)||sc(u,'2x'),q=frag(u,m);return s.b25.start==='below'?0:s.b25.year||(q?9000:9999)};return k(a)-k(b)||a.base.ratio0-b.base.ratio0});
+/* result changes with last year's profit (results/dashboard_extras.json) */
+const flip=(u,m=ST.m,p=ST.p)=>{const s=sc(u,m,p),L=u.x.last_year;return !!(s&&L&&s.b25.start!=='below'&&s.b25.year&&L.b25[m+', '+p]===null)};
+const contract=u=>(u.inputs.find(i=>i.f==='transfer_to_city')||{rule:''}).rule.includes('under the agreement');
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const sum=(s,k)=>k==='Inj'?s.set.inj*s.path.length:s.path.reduce((a,p)=>a+p[k],0);
+
+/* ---------- frame ---------- */
+function frame(){const u=by[ST.u],o=order(ST.m);
+ $('#nav').innerHTML=Object.keys(CL).map(c=>`<h2>${CL[c]}</h2>`+o.filter(v=>v.cluster===c).map(v=>{const s=sc(v)||sc(v,'2x'),q=frag(v,ST.m);return `<button data-go="${v.id}" aria-current="${v===u}"><span>${esc(v.short)}</span><em>${!sc(v)?'no plan':s.b25.start==='below'?'now':s.b25.year?s.b25.year+(flip(v)?' ?':''):(q?q.b25.year+' ?':'no')}</em><span class="strip"${sc(v)?'':' style="opacity:.25"'}>${s.path.map(p=>`<i class="${zn(p.ratio)}"></i>`).join('')}</span></button>`}).join('')).join('');
+ $('#u').innerHTML=Object.keys(CL).map(c=>`<optgroup label="${CL[c]}">${U.filter(v=>v.cluster===c).map(v=>`<option value="${v.id}">${esc(v.short)}</option>`).join('')}</optgroup>`).join('');$('#u').value=ST.u;
+ $('#tabs').innerHTML=Object.entries(TABS).map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${ST.tab===k}">${t}</button>`).join('')+'<span class="tools"><button class="lk" data-i="all">Terms explained</button><button id="dlb" aria-haspopup="true" aria-expanded="false">Download</button><span id="menu" hidden></span></span>';menu();
+ for(const k in TABS)$('#p-'+k).hidden=ST.tab!==k;
+ $('#ctl').hidden=ST.tab==='act'||ST.tab==='sure';
+ const sg=(k,o)=>`<span class="seg">${o.map(([v,t,d])=>`<button data-set="${k}" data-v="${v}" aria-pressed="${ST[k]===v}" ${d?'disabled title="This Stadtwerk reports no investment plan"':''}>${t}</button>`).join('')}</span>`;
+ $('#ctl').innerHTML=`<div><span>If investment is ... times today's level ${iB('inv')}</span>${sg('m',[['plan','Own plan',!sc(u,'plan','status quo')],['1.5x','1.5'],['2x','2'],['3x','3']])}</div><div><span>and the city ... ${iB('city')}</span>${sg('p',[['status quo','acts as today'],['full retention','leaves all profit in the company'],['no injections','pays in no new equity']])}</div>`}
+
+/* ---------- 1 risk ---------- */
+function verdict(u){const s=sc(u),b=u.base,q=frag(u,ST.m),B=s.b25,d=B.year-NOW,n=esc(u.short);let c=worst(u,s),h,p;
+ const t20=s.b20.start==='below'?'It is also below 20% today.':s.b20.year?`Below 20%: ${num(s.b20.year,X('b20',u))}.`:'It stays above 20% until 2035.';
+ if(B.start==='below'){h=`${n} is already below 25%`;p=(B.year?`In this scenario it is back above the line in ${num(B.year,X('b25',u))}. `:'In this scenario it does not get back above the line by 2035. ')+t20}
+ else if(B.year){h=`${n} falls below 25&nbsp;% around&nbsp;${num(B.year,X('b25',u))}`;p=(d<0?`The accounts used here end in ${b.fiscal_year}, so this may already have happened. Check the newest accounts. `:d===0?'That is this year. ':d===1?'That is next year. ':`That is in ${d} years. `)+t20}
+ else if(q){c='a';h=`${n} stays above 25%, but only if ${b.fiscal_year}'s high profit continues`;p=`The company itself plans ${eur(u.plan.profit)} profit for ${u.plan.year}, not ${eur(b.NP0)} (annual report, p. ${esc(u.plan.pg)}). With that profit it falls below 25% in ${num(q.b25.year,X('b25',u,{plan:1}))}, and the ratio in 2035 is ${num(pc(last(q).ratio),X('y',u,{y:2035,key:'ratio',plan:1}))}.`}
+ else{h=`${n} stays above 25% until 2035`;p=`Lowest point: ${num(pc(Math.min(b.ratio0,...s.path.map(z=>z.ratio))),X('b25',u))}.`;const z=sc(u,'3x');if(ST.m!=='3x')p+=hit(z.b25)?` With 3 times investment it falls below 25% in ${num(z.b25.year,X('b25',u,{m:'3x'}))}.`:' It also does so with 3 times investment.'}
+ if(flip(u))p+=` With last year's profit (${eur(u.x.last_year.profit)} instead of ${eur(b.NP0)}) it would stay above 25%.`;
+ if(ST.m!=='plan'&&sc(u,'plan','status quo'))p+=` For comparison: the company's own plan is ${num(f(sc(u,'plan','status quo').set.m,1)+' times',X('in',u,{key:'planned_capex_per_year'}))} today's investment.`;
+ if(b.fiscal_year<NOW-1)p+=` The newest report used here is from ${b.fiscal_year}, so the model already changes investment from ${b.fiscal_year+1} on.`;
+ const w=[...u.flags.map(x=>cap(x.replace('unusual base year: ','').replace('. Not adjusted; ask the utility for more years',''))+'. The model does not adjust this, so ask the company for more years.'),...u.notes.map(x=>x.startsWith('transfer')?'The report does not give the share of profit paid to the city. The model assumes 90%.':x.startsWith('grant')?'Grants were not found in the report. The model assumes 5% of investment.':x)];
+ return {h,p,c,w}}
+function ver(){const u=by[ST.u],s=sc(u),b=u.base,L=last(s),q=frag(u,ST.m),B=s.b25,{h,p,c,w}=verdict(u);
+ $('#ver').innerHTML=`<div class="ver ${c}"><div><h2>${h}</h2><p>${p}</p><button class="go" data-tab="act">${hit(B)||q?'See what the city can do':'See how much room there is'}</button></div><div class="big"><div><small>Equity ratio ${b.fiscal_year} ${iB('base')}</small>${num(pc(b.ratio0),X('ratio0',u),'b')}</div><div><small>in 2035</small>${num(pc(L.ratio),X('y',u,{y:2035,key:'ratio'}),'b')}</div>${L.need_25>.05?`<div><small>Missing in 2035 to reach 25% ${iB('need')}</small>${num(eur(L.need_25),X('y',u,{y:2035,key:'need_25'}),'b')}</div>`:''}</div></div>${w.length?`<div class="cau"><b>Unusual or missing data ${iB('base')}</b><div>${w.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>`:''}`;
+ $('#pathH').textContent='Equity ratio until 2035';why(u,s);path(u,s,u.plan&&sc(u,ST.m,ST.p,1))}
+function why(u,s){const R=[['Capex','Investment','hi'],['IF','Own funds, after the payment to the city',''],['G','Grants',''],['Inj','Equity paid in by the city',''],['Gap','New debt','debt']],t=sum(s,'Capex'),g=sum(s,'Gap'),mx=Math.max(...R.map(r=>Math.abs(sum(s,r[0]))),sum(s,'Tr'));
+ const row=([k,n,c])=>{const v=sum(s,k);return `<div class="m ${c}"><div><span>${k==='Gap'&&v<0?'Left over, repays debt or stays as cash':n}</span><b>${num(eur(k==='Gap'?Math.abs(v):v),X('sum',u,{key:k}))}</b></div><u style="width:${v<0&&k!=='Gap'?0:100*Math.abs(v)/mx}%"></u></div>`};
+ $('#why').innerHTML=`<h3>${g>0?`${Math.round(100*g/t)}% of the investment needs new debt`:'The investment needs no new debt'} ${iB('fund')}</h3><p class="s">${g>0?'New debt adds assets but no equity, so it pulls the ratio down. Profit kept in the company pulls it up.':'Own funds, grants and city equity cover it.'} Totals ${s.path[0].year} to 2035.${u.base.B0!=null?` Bank debt in the ${u.base.fiscal_year} report: ${num(eur(u.base.B0),X('in',u,{key:'bank_debt'}))}.`:''}</p>${R.map(row).join('')}${row(['Tr','In the same years, paid to the city','city'])}`}
+function path(u,s,ps){const el=$('#path'),W=Math.max(320,el.clientWidth),nar=W<560,ser=[];
+ for(const v of peers()){const q=sc(v);if(q)ser.push({u:v,s:q,c:'#a3b1b1',w:1.5,t:v.short})}
+ if(ps)ser.push({u,s:ps,c:'#1560ad',w:2.5,d:'7 5',t:'with plan profit',plan:1});
+ ser.push({u,s,c:'#1560ad',w:4.5,t:u.short,me:1});
+ for(const r of ser)r.pts=[[r.u.base.fiscal_year,r.u.base.ratio0],...r.s.path.map(p=>[p.year,p.ratio])];
+ const H=400,l=44,rr=nar?16:142,t=30,bo=28,all=ser.flatMap(r=>r.pts.map(p=>p[1])),y0=Math.min(...ser.map(r=>r.pts[0][0]));
+ const lo=Math.min(0,Math.floor(Math.min(...all)*10)/10),hi=Math.max(.4,Math.ceil(Math.max(...all)*10)/10),x=y=>l+10+(y-y0)/(2035-y0)*(W-l-rr-10),y=v=>t+(hi-v)/(hi-lo)*(H-t-bo);let g='';
+ for(const [a,b,c] of [[hi,.25,'--gt'],[.25,.2,'--at'],[.2,lo,'--rt']])g+=`<rect x="${l}" width="${W-rr-l+(nar?8:0)}" y="${y(a)}" height="${y(b)-y(a)}" fill="var(${c})"/>`;
+ const st=hi-lo>.7?.2:.1;for(let v=Math.ceil(lo/st-1e-9)*st;v<=hi+1e-9;v+=st)if(Math.abs(v-.2)>.01)g+=`<text x="${l-8}" y="${y(v)+4}" text-anchor="end">${Math.round(v*100)}%</text>`;
+ for(const v of [.25,.2])g+=`<line x1="${l}" x2="${W-rr}" y1="${y(v)}" y2="${y(v)}" stroke="${v>.2?'#b57600':'#c4302b'}" stroke-width="1.5"/><text class="k" x="${l-8}" y="${y(v)+4}" text-anchor="end">${v*100}%</text>`;
+ for(let k=y0;k<=2035;k++)if(!nar||(2035-k)%3===0)g+=`<text x="${x(k)}" y="${H-6}" text-anchor="middle">${k}</text>`;
+ for(const r of ser)g+=`<path d="M${r.pts.map(p=>x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="${r.c}" stroke-width="${r.w}" stroke-linejoin="round" stroke-linecap="round" ${r.d?`stroke-dasharray="${r.d}"`:''}/>`;
+ const fl=hit(s.b25)?s:ps&&hit(ps.b25)?ps:null;
+ if(fl&&fl.b25.year&&fl.b25.start!=='below'){const Y0=fl.b25.year,v=fl.path.find(p=>p.year===Y0).ratio,T=fl===s?`${Y0}: below 25%`:`${Y0}: below 25% with plan profit`,w=T.length*7.1+18,X0=Math.max(l,Math.min(x(Y0)-w/2,W-rr-w));
+  g+=`<line x1="${x(Y0)}" x2="${x(Y0)}" y1="${t-4}" y2="${y(v)}" stroke="#12292b" stroke-width="1.5"/><rect x="${X0}" y="0" width="${w}" height="26" rx="2" fill="#12292b"/><text x="${X0+w/2}" y="18" text-anchor="middle" style="fill:#fff;font-weight:650">${T}</text><circle cx="${x(Y0)}" cy="${y(v)}" r="8" fill="#12292b" stroke="#fff" stroke-width="2"/>`}
+ for(const r of ser)for(const p of r.pts)g+=`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="10" fill="transparent" data-x="${esc(p[0]===r.u.base.fiscal_year?X('ratio0',r.u):X('y',r.u,{y:p[0],key:'ratio',plan:r.plan}))}" data-t="${esc(r.u.short+(r.plan?' (plan profit)':'')+', '+p[0]+': '+pc(p[1]))}"/>`;
+ if(!nar){const lb=ser.map(r=>({r,y:y(r.pts[r.pts.length-1][1])})).sort((a,b)=>a.y-b.y);for(let i=1;i<lb.length;i++)if(lb[i].y-lb[i-1].y<15)lb[i].y=lb[i-1].y+15;
+  for(let i=lb.length-1;i>=0;i--){const m=i===lb.length-1?H-bo:lb[i+1].y-15;if(lb[i].y>m)lb[i].y=m}
+  for(const q of lb)g+=`<line x1="${W-rr+4}" x2="${W-rr+12}" y1="${y(q.r.pts[q.r.pts.length-1][1])}" y2="${q.y}" stroke="${q.r.c}"/><text class="${q.r.me?'k':q.r.plan?'v':''}" x="${W-rr+16}" y="${q.y+4}">${esc(q.r.t)}</text>`}
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Equity ratio per year; the same numbers are in the tab All numbers">${g}</svg>`}
+
+/* ---------- 2 actions ---------- */
+const on=o=>o==='none'?'No action':o.startsWith('keep')?'Keep all profit in the company':o.startsWith('injection')?'City pays in '+o.replace(/^injection \+ /,'').replace(' (1% of assets)',' more (1% of assets)'):o.startsWith('capex')?'Invest less: '+o.replace(/capex m (\S+) -> (\S+)/,'$2 instead of $1 times today'):o.startsWith('grants')?'More grants: '+o.replace(/grants g (\S+) -> (\S+)/,'$2 instead of $1 of investment'):o;
+
+/* One advice sentence per Stadtwerk, written by fixed rules from the "just enough" search (no AI). N wraps a number. */
+function advice(u,N=x=>x){const b=u.base,S=u.solve,q=S['25'],k=q.max_transfer_share,n=u.short,y0=b.fiscal_year,x=u.x,P=v=>N(Math.round(100*v)+'%'),keep=k==null?null:(100-Math.round(100*k))/100,tr=sum(sc(u,S.m+'x','status quo'),'Tr');
+ const odd=u.flags.some(z=>/loss|profit/.test(z))?` ${y0} was an unusual profit year, so this can change.`:'',inj=b.Inj0>.005?` This assumes that the city still pays in ${N(eur(b.Inj0,2))} per year.`:'';
+ if(k==null){if(x.two_step)return `Even if ${n} kept all its profit, it would stay below 25%. To get back to 25% in the first year and stay there, it needs new equity: about ${N(eur(x.two_step.first))} once, then about ${N(eur(x.two_step.then))} per year.`+odd;
+  const why=b.tau0===0?`${n} already keeps all its profit, and that is not enough to stay above 25%.`:tr<.05?`${n} has no profit to keep, so a lower payment to the city does not help.`:`Even if ${n} kept all its profit, it would not stay above 25%.`;
+  return (S.m>2?`With 2 times investment, ${n} stays above 25%${u.plan?`, but only if the ${y0} profit continues`:''}. With ${S.m} times: `:'')+why+` With new equity alone, it needs about ${N(eur(q.min_injection_per_year))} per year. Other levers are lower investment and higher earnings.`+(u.plan?'':odd)}
+ if(k>=.995)return `${n} stays above 25% even if the city takes all the profit.`+inj;
+ const flat=x.flat_keep==null?'':` The model lets profit grow from ${N(eur(b.NP0))} to ${N(eur(x.profit_2035))} by 2035. If profit stays at today's level, `+(x.flat_keep>1?`even keeping all of it is not enough.`:`${n} must keep about ${P(x.flat_keep)}.`);
+ if(b.tau0<=k)return `${n} has room: it must keep about ${P(keep)} of its profit to stay above 25%, and today it keeps ${P(1-b.tau0)}.`+flat+inj+odd;
+ return `${n} must keep about ${P(keep)} of its profit to stay above 25%. Today it keeps ${P(1-b.tau0)}.`+flat+inj+odd}
+const law=u=>contract(u)?'Profit leaves through a profit transfer contract (Gewinnabfuehrungsvertrag). It normally covers the whole profit, and reserves need a good business reason (KStG, section 14). So paying money back in may be easier than keeping profit. Extra tax on kept profit is not in the model.':'';
+function act(){const u=by[ST.u],O=u.options,S=u.solve,b=u.base,n=esc(u.short),y0=b.fiscal_year,N=2036-y0;let h='';
+ const val=r=>r.breach_25.startsWith('no breach')?N:r.breach_25.startsWith('already')?-1:+r.breach_25-y0;
+ if(!O.rows.length)h=`<h2 class="t">${n} needs no action: it stays above 25% even with 3 times the investment</h2><p class="s">City as today. So no action is tested here.</p>`;
+ else{const m=O.case.split(',')[0],s=sc(u,m,'status quo'),k=m.replace('x',''),A=O.rows.slice(1),v0=val(O.rows[0]),ok=A.filter(r=>val(r)===N),best=Math.max(...A.map(val))-v0;
+  h=`<h2 class="t">${v0<0?`${n} is already below 25%, and none of the 4 tested actions changes that by 2035`:ok.length===1?`One action is enough to keep ${n} above 25%: ${on(ok[0].option).split(':')[0].toLowerCase().replace('city pays','the city pays')}`:ok.length?`${ok.length} of 4 actions are enough to keep ${n} above 25%`:best>0?`No single action is enough for ${n}. The best one gains ${best} year${best>1?'s':''}`:`No single action helps ${n} before 2035`}</h2><p class="s">Always for ${k} times investment and the city as today${k==='3'?' (with 2 times the model shows no fall below 25%)':''}. One action at a time.${u.plan?` These results use the ${y0} profit of ${eur(b.NP0)}, not the lower plan profit of ${eur(u.plan.profit)}, so they are too optimistic if the plan is right.`:''}</p>
+  <div class="lg"><span><i style="background:#9cb0b3;border-radius:0"></i>Years above 25% without action</span><span><i style="background:var(--g);border-radius:0"></i>Years gained</span><span><i style="background:#fbd98f;border-radius:0"></i>Below 25%</span>${iB('act')}</div>
+  <div class="sc"><table class="act"><thead><tr><th>Action</th><th><span style="display:flex;justify-content:space-between"><span>${y0}</span><span>2035</span></span></th><th class="n">Equity ratio 2035</th><th class="n">Still missing 2035</th><th class="n">City pays in or gives up, to 2035</th></tr></thead><tbody>${O.rows.map((r,i)=>{const K=X('opt',u,{key:i}),v=val(r),g0=Math.max(0,v0),gain=Math.max(0,v-g0),keep=r.option.startsWith('keep'),none=keep&&b.tau0===0,tr=sum(s,'Tr');
+   const cost=keep?(none?'0: already keeps it':num(eur(tr),X('sum',u,{m,p:'status quo',key:'Tr'}))):r.option.startsWith('injection')?num(eur(.01*b.A0*s.path.length),X('injsum',u,{m,p:'status quo'})):i?'none directly':'';
+   const why=keep?(none?'No change: the city takes no profit today':tr<.05?'No effect: there is no profit to keep':(z=>z!=null&&b.tau0>z?`More than needed: about ${100-Math.round(100*z)}% is enough`:'')(S['25'].max_transfer_share)):r.option.startsWith('grants')?'Grants reduce debt but do not count as equity here. Assets paid by grants earn nothing extra':'';
+   const tx=v<0?'below today':v===N?(gain?r.time_gained.replace('>=','at least')+' gained':'above until 2035'):gain?`+${gain} year${gain>1?'s':''}: from ${y0+v}`:`from ${y0+v}`,inside=gain>=3,two=inside&&v<N;
+   return `<tr><td>${esc(on(r.option))}${why?`<small>${why}</small>`:''}</td><td><div class="trk" data-x="${esc(K)}" tabindex="0"><i style="width:${100*g0/N}%"></i><i class="up" style="width:${100*gain/N}%"></i><em style="left:${inside?100*g0/N:100*Math.max(0,v)/N}%;${inside?'color:#fff':''}">${two?`+${gain} years`:tx}</em>${two?`<em style="left:${100*v/N}%">from ${y0+v}</em>`:''}</div></td><td class="n"><span class="z ${zn(r.ratio_end)}">${num(pc(r.ratio_end),K)}</span></td><td class="n">${num(eur(r.need_25_end),K)}</td><td class="n">${cost}</td></tr>`}).join('')}</tbody></table></div>`}
+
+ const T=h;h='';const q=S['25'],w=S['20'],big=(a,b,c)=>`<div><p>${a}</p>${b}<p class="s" style="margin:4px 0 0">${c}</p></div>`,ts=z=>z.max_transfer_share==null?'not enough, even at 0%':pc(z.max_transfer_share,0);
+ const k=q.max_transfer_share,x=u.x,E=(s,key,g)=>num(s,X('ex',u,{key}),g||'span'),none=O.rows.length>1&&!O.rows.slice(1).some(r=>r.breach_25.startsWith('no breach')),kp=z=>z.max_transfer_share==null?'not enough, even at 100%':(100-Math.round(100*z.max_transfer_share))+'%';
+ const head=x.two_step?`${n} is already below 25% and needs new equity`:k!=null&&b.tau0>k?`${n} stays above 25% if it keeps about ${kp(q)} of its profit, or if the city pays in ${eur(q.min_injection_per_year,2)} a year`:k==null&&none?`${n} cannot stay above 25% by keeping profit. New equity of about ${eur(q.min_injection_per_year)} a year would be enough`:null;
+ const box=`<p id="adv" style="margin:8px 0 14px;font-size:17px;max-width:75ch">${advice(u,v=>num(v,X('solve',u,{key:'25'}),'b'))}</p><div class="ans">${big('Either the Stadtwerk keeps at least about this share of its profit',num(k==null?'Not enough, even at 100%':kp(q),X('solve',u,{key:'25'}),'b'),`Today: ${pc(1-b.tau0,0)}${u.status.tau0==='assumed'?' (assumed)':''}. For the 20% line: ${num(kp(w),X('solve',u,{key:'20'}))}.${x.cost_keep?` <br>The city receives ${E(eur(x.cost_keep),'cost_keep')} less until 2035.`:''}`)}${x.two_step?big('New equity: first year, then every year',E(`${eur(x.two_step.first)}, then ${eur(x.two_step.then)}`,'two_step','b'),`Total until 2035: ${E(eur(x.two_step.total),'two_step')}. Today: ${eur(b.Inj0,2)} per year.`):big('Or the city pays in, per year in total',num(eur(q.min_injection_per_year,2),X('solve',u,{key:'25'}),'b'),`Today: ${eur(b.Inj0,2)}. For the 20% line: ${num(eur(w.min_injection_per_year,2),X('solve',u,{key:'20'}))}.${x.cost_inj?` <br>That is ${E(eur(x.cost_inj),'cost_inj')} more than today until 2035.`:''}`)}</div>${law(u)?`<p class="s" style="margin-top:10px">${law(u)}</p>`:''}`;
+ const sub=`<p class="s">Just enough to stay above 25% in every year, with ${S.m} times investment ${iB('enough')}</p>`;
+ h=head?`<h2 class="t" style="max-width:48ch">${head}</h2>${sub}${box}<div class="blk">${T.replace(/<h2 class="t">.*?<\/h2>/,`<h3>${x.two_step?`None of the 4 tested actions brings ${n} back to 25%`:'What 4 tested actions do, one at a time'}</h3>`)}</div>`:T+`<div class="blk"><h3>Just enough</h3>${sub}${box}</div>`;
+ $('#p-act').innerHTML=h}
+
+/* ---------- 3 compare ---------- */
+function cmp(){const S=U.map(u=>[u,sc(u)]).filter(r=>r[1]),n=S.filter(r=>hit(r[1].b25)).length,o=order(ST.m);
+ $('#mapH').textContent=`${n} of ${S.length} fall below 25% by 2035, or are already there`;
+ {const H=S.filter(r=>hit(r[1].b25)).map(r=>r[0]),a=H.filter(u=>u.flags.length),q=H.filter(u=>flip(u));$('#mapQ').innerHTML=a.length?`${a.length} of these ${n} start from an unusual year (*). `+(q.length?`For ${q.length===1?'one':q.length} of them the answer depends on it: with last year's profit, <b>${q.map(u=>esc(u.short)).join('</b> and <b>')}</b> would stay above 25%.`:'With last year\'s profit they would still fall below 25%.'):''}
+ $('#mapI').innerHTML=iB('map');$('#mapS').textContent=`${cap(MN[ST.m])}, ${PN[ST.p]}.${S.length<13?` Only ${S.length} of 13 report an investment plan.`:''} `+(ST.mv==='year'?'Each cell is the equity ratio in%.':'Each cell is the first year below 25%. Its colour is the lowest point until 2035.');
+ $('#mv').innerHTML=[['year','Year by year'],['inv','By investment level']].map(([k,t])=>`<button data-set="mv" data-v="${k}" aria-pressed="${ST.mv===k}">${t}</button>`).join('');
+ const name=u=>`<th data-go="${u.id}" tabindex="0">${esc(u.short)}${u.flags.length?' *':''}</th>`;
+ if(ST.mv==='year'){const Y=[...Array(12)].map((_,i)=>2024+i);$('#map').innerHTML=`<table class="map"><thead><tr><th></th>${Y.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>${o.map(u=>{const s=sc(u);return `<tr class="${u.id===ST.u?'me':''}">${name(u)}${s?Y.map(y=>{const b=u.base,v=y===b.fiscal_year?b.ratio0:(s.path.find(p=>p.year===y)||{}).ratio;return v==null?'<td></td>':`<td class="${zn(v)}${y===b.fiscal_year?' rp':''}" tabindex="0" data-x="${esc(y===b.fiscal_year?X('ratio0',u):X('y',u,{y,key:'ratio'}))}">${f(100*v,1)}</td>`}).join(''):'<td class="x" colspan="12">no investment plan reported</td>'}</tr>`}).join('')}</tbody></table>`}
+ else $('#map').innerHTML=`<table class="map"><thead><tr><th></th>${['Own plan','1.5 times','2 times','3 times'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${o.map(u=>`<tr class="${u.id===ST.u?'me':''}">${name(u)}${['plan','1.5x','2x','3x'].map(m=>{const s=sc(u,m);return s?`<td class="${worst(u,s)}" tabindex="0" data-x="${esc(X('b25',u,{m}))}">${s.b25.start==='below'?(s.b25.year?'below today, back '+s.b25.year:'below today'):s.b25.year||'not by 2035'}</td>`:'<td class="x">no plan</td>'}).join('')}</tr>`).join('')}</tbody></table>`;
+ dumb();peerT()}
+function dumb(){const R=U.map(u=>({u,a:sc(u,ST.m,'status quo'),b:sc(u,ST.m,'full retention')})).filter(r=>r.a).map(r=>({...r,va:last(r.a).ratio,vb:last(r.b).ratio})).sort((a,b)=>(b.vb-b.va)-(a.vb-a.va)||a.va-b.va),bl=R.filter(r=>hit(r.a.b25)),sv=bl.filter(r=>!hit(r.b.b25));
+ $('#dumbH').textContent=`If all profit stayed in the company, ${sv.length} of these ${bl.length} would stay above 25%`;
+ $('#dumbS').textContent=`Equity ratio in 2035, ${MN[ST.m]}, with the city as today and without any profit payment. Probably too optimistic: extra tax on kept profit is not in the model.`;
+ const el=$('#dumb'),w=Math.max(320,el.clientWidth),H=R.length*30+30,l=136,e=70,lo=Math.min(0,...R.map(r=>Math.floor(r.va*10)/10)),x=v=>l+(v-lo)/(1-lo)*(w-l-e);let g='';
+ for(const [a,b,c] of [[lo,.2,'--rt'],[.2,.25,'--at'],[.25,1,'--gt']])g+=`<rect x="${x(a)}" width="${x(b)-x(a)}" y="0" height="${H-24}" fill="var(${c})"/>`;
+ for(const v of [0,.25,.5,.75,1])g+=`<text class="${v===.25?'k':''}" x="${x(v)}" y="${H-6}" text-anchor="middle">${v*100}%</text>`;
+ R.forEach((r,i)=>{const y=17+i*30,same=Math.abs(r.vb-r.va)<.0005;g+=`<text class="${r.u.id===ST.u?'k':'v'}" x="${l-10}" y="${y+4}" text-anchor="end">${esc(r.u.short)}</text><line x1="${x(r.va)}" x2="${x(r.vb)}" y1="${y}" y2="${y}" stroke="#1560ad" stroke-width="4"/>`;
+  if(!same)g+=`<circle cx="${x(r.vb)}" cy="${y}" r="6.5" fill="#fff" stroke="#1560ad" stroke-width="3"/>`;g+=`<circle cx="${x(r.va)}" cy="${y}" r="7" fill="#1560ad" stroke="#fff" stroke-width="1.5"/>`;
+  for(const [v,p] of [[r.vb,'full retention'],[r.va,'status quo']])g+=`<circle cx="${x(v)}" cy="${y}" r="13" fill="transparent" data-x="${esc(X('y',r.u,{p,y:2035,key:'ratio'}))}" data-t="${esc(r.u.short+', '+PN[p]+': '+pc(v)+(same?' (no difference)':''))}"/>`;
+  g+=`<text class="v" x="${x(Math.max(r.va,r.vb))+14}" y="${y+4}">${same?'same':'+'+Math.round((r.vb-r.va)*100)+' points'}</text>`});
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${H}" height="${H}" role="img" aria-label="Equity ratio 2035 with and without profit payments">${g}</svg><p class="s" style="margin-top:6px">"Same": the company already keeps its profit, or makes a loss from the start.</p>`}
+const PC={cluster:['Classification',u=>CL[u.cluster]],assets:['Total assets',u=>num(eur(u.base.A0),X('in',u,{key:'total_assets'})),1],r0:['Latest reported equity ratio',u=>num(pc(u.base.ratio0)+' ('+u.base.fiscal_year+')',X('ratio0',u)),1],b25:['Below 25%',(u,s)=>s?num(bt(s.b25),X('b25',u)):'no plan',1],b20:['Below 20%',(u,s)=>s?num(bt(s.b20),X('b20',u)):'no plan',1],r35:['Equity ratio 2035',(u,s)=>s?`<span class="z ${zn(last(s).ratio)}">${num(pc(last(s).ratio),X('y',u,{y:2035,key:'ratio'}))}</span>`:'no plan',1],need:['Missing equity 2035,% of assets today',(u,s)=>s?num(pc(last(s).need_25/u.base.A0),X('needpct',u,{y:2035})):'no plan',1],tau:['Share of profit paid to the city',u=>num(pc(u.base.tau0,0),X('in',u,{key:'tau0'})),1],nde:['Net debt / EBITDA 2035',(u,s)=>s?num(f(last(s).net_debt_ebitda,1),X('y',u,{y:2035,key:'net_debt_ebitda'})):'no plan',1]};
+const chips=(el,defs,key)=>{$(el).innerHTML='<span class="s" style="margin:5px 6px 0 0">Show or hide:</span>'+Object.entries(defs).map(([k,d])=>`<button data-c="${key}" data-k="${k}" aria-pressed="${ST[key].includes(k)}">${esc(Array.isArray(d)?d[0]:d)}</button>`).join('')};
+function peerT(){const u=by[ST.u],L=[u,...peers()],n=U.filter(v=>v.cluster===u.cluster).length;
+ $('#peerS').textContent=`Groups follow the Agora clusters (size, owner, municipalities served, equity). ${u.short} is in the group "${CL[u.cluster]}" with ${n} of the 13 utilities${n===1?', so it has no peer in this sample':''}. Scenario: ${MN[ST.m]}, ${PN[ST.p]}.`;$('#peerH').textContent=u.short+' next to its comparison group';
+ $('#pick').hidden=ST.pm!=='pick';$('#pick').innerHTML=U.filter(v=>v!==u).map(v=>`<button data-pk="${v.id}" aria-pressed="${ST.pick.includes(v.id)}">${esc(v.short)} · ${CL[v.cluster].replace(' Stadtwerk','')}</button>`).join('');
+ chips('#pcol',PC,'pcol');const c=Object.keys(PC).filter(k=>ST.pcol.includes(k));
+ $('#peer').innerHTML=`<table><thead><tr><th>Stadtwerk</th>${c.map(k=>`<th class="${PC[k][2]?'n':''}">${PC[k][0]}</th>`).join('')}</tr></thead><tbody>${L.map(v=>`<tr class="${v===u?'me':''}"><td>${esc(v.short)}</td>${c.map(k=>`<td class="${PC[k][2]?'n':''}">${PC[k][1](v,sc(v))}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+
+
+
+/* ---------- 4 tornado ---------- */
+const TN={'grant rate g (assumed)':'Share of grants (assumed)','EBITDA per euro of new assets e_new':'Earnings on new assets','Sonderposten in equity':'Count grants as equity','transfer share tau':'Share of profit paid to the city','capex multiplier m':'Investment, times today','useful life L':'Life of new assets','interest rate i':'Interest on new debt','injection Inj':'Equity paid in by the city, per year'};
+const tl=(a,v)=>String(v).replace('0.5 e','half of today').replace('1.5 e','1.5 times today').replace(/^([\d.]+) \(2 x Inj0\)$/,'EUR $1m');
+
+function tor(){const u=by[ST.u],T=u.tornado,R=[...T.rows].sort((a,b)=>b.swing_pp-a.swing_pp),el=$('#tor'),W=Math.max(820,el.clientWidth);$('#torH').textContent=`For ${u.short}, this matters most: ${(TN[R[0].assumption]||R[0].assumption).toLowerCase()}`;
+ const vs=R.flatMap(r=>[r.ratio_low,r.ratio_high]).concat(.2,.25,T.central),lo=Math.floor(Math.min(...vs)*20-1)/20,hi=Math.ceil(Math.max(...vs)*20+1)/20,l=244,H=R.length*40+56,pad=125,x=v=>l+pad+(v-lo)/(hi-lo)*(W-l-2*pad),c=x(T.central);let g='';
+ for(const [a,b,k] of [[l,x(.2),'--rt'],[x(.2),x(.25),'--at'],[x(.25),W,'--gt']])g+=`<rect x="${a}" width="${Math.max(0,b-a)}" y="22" height="${H-50}" fill="var(${k})"/>`;
+ for(const [v,k] of [[.2,'#c4302b'],[.25,'#b57600']])g+=`<line x1="${x(v)}" x2="${x(v)}" y1="4" y2="22" stroke="${k}" stroke-width="3"/><text class="k" style="fill:${k}" x="${x(v)+(v<.25?-5:5)}" y="14" text-anchor="${v<.25?'end':'start'}">${v*100}%</text>`;g+=`<line x1="${c}" x2="${c}" y1="22" y2="${H-24}" stroke="#12292b" stroke-width="2"/><text class="k" x="${c}" y="${H-6}" text-anchor="middle">central case ${pc(T.central)}</text>`;
+ R.forEach((r,i)=>{const y=31+i*40,nm=TN[r.assumption]||r.assumption;g+=`<text class="v" x="${l-10}" y="${y+16}" text-anchor="end">${esc(nm)}</text>`;if(r.swing_pp<.05){g+=`<text class="v" x="${c+8}" y="${y+16}">no effect${/e_new|interest/.test(r.assumption)&&u.base.tau0>=.995?' as long as all profit goes to the city':''}</text>`;return}
+  const S=[[r.ratio_low,'#1560ad',r.low],[r.ratio_high,'#7db4e6',r.high]].sort((a,b)=>Math.abs(b[0]-T.central)-Math.abs(a[0]-T.central));for(const [v,k] of S)g+=`<rect x="${Math.min(c,x(v))}" y="${y}" width="${Math.abs(x(v)-c)}" height="24" fill="${k}"/>`;
+  const a=[...S].sort((p,q)=>p[0]-q[0]);g+=`<text class="v" x="${Math.min(c,x(a[0][0]))-7}" y="${y+16}" text-anchor="end">${esc(tl(0,a[0][2]))}: ${pc(a[0][0])}</text><text class="v" x="${Math.max(c,x(a[1][0]))+7}" y="${y+16}">${esc(tl(0,a[1][2]))}: ${pc(a[1][0])}</text><rect x="${l}" y="${y-5}" width="${W-l}" height="34" fill="transparent" data-x="${esc(X('tor',u,{key:r.assumption}))}" data-t="${esc(nm+': '+f(r.swing_pp,1)+' percentage points between low and high')}"/>`});
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" style="min-width:${W>el.clientWidth?W+'px':0}" role="img" aria-label="Tornado chart">${g}</svg>`}
+
+/* ---------- 7 year by year ---------- */
+const Y={Capex:['Investment',1],G:['Grants',2],Dep:['Depreciation',3],Rel:['Release of new grants',4],Base:['Self-financed asset growth',5],EBITDA:['EBITDA',6],PBI:['Profit before interest',7],Int:['Interest',8],NP:['Profit',9],Tr:['Paid to the city',10],IF:['Internal funds',11],Gap:['Funding gap',12],D:['New debt, total',13],E:['Equity',14],S:['Sonderposten (grants)',15],A:['Total assets',16],ratio:['Equity ratio','Table 9'],ratio_S:['Equity ratio incl. grants','Table 9'],need_25:['Missing equity to 25%','Table 9'],need_20:['Missing equity to 20%','Table 9'],net_debt_ebitda:['Net debt / EBITDA','Table 9']};
+const yf=(k,v)=>k.startsWith('ratio')?pc(v):k==='net_debt_ebitda'?f(v,1):f(v,2);
+function yr(){const u=by[ST.u],s=sc(u);chips('#ycol',Y,'ycol');$('#yrS').textContent=`${u.short}: ${MN[ST.m]}, ${PN[ST.p]}. EUR m. Click a number to see the calculation.`;
+ if(!s)return $('#yr').innerHTML='<p class="s">No investment plan reported.</p>';const c=Object.keys(Y).filter(k=>ST.ycol.includes(k)),b=u.base,B={E:[b.E0,'equity'],A:[b.A0,'total_assets'],S:[b.S0,'special_item_grants'],Dep:[b.Dep0,'depreciation'],Int:[b.Int0,'interest_expense'],NP:[b.NP0,'net_profit'],ratio:[b.ratio0]};
+ $('#yr').innerHTML=`<table><thead><tr><th></th><th class="n">${b.fiscal_year} report</th>${s.path.map(p=>`<th class="n">${p.year}</th>`).join('')}</tr></thead><tbody>${c.map(k=>`<tr><td style="white-space:nowrap">${Y[k][0]}</td><td class="n">${B[k]?num(yf(k,B[k][0]),k==='ratio'?X('ratio0',u):X('in',u,{key:B[k][1]})):''}</td>${s.path.map(p=>`<td class="n">${num(yf(k,p[k]),X('y',u,{y:p.year,key:k}))}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+
+/* ---------- 8 inputs ---------- */
+const IN={total_assets:'Total assets',equity:'Equity',special_item_grants:'Sonderposten for grants',bank_debt:'Bank debt',cash:'Cash',depreciation:'Depreciation',interest_expense:'Interest expense',net_profit:'Profit, before transfer to the city',capex_ppe:'Investment in fixed assets',capex_intangible:'Investment in intangible assets',grants_received:'Grants received',owner_equity_injection:'Equity paid in by the owner',transfer_to_city:'Profit paid to the city',tau0:'Share of profit paid to the city',grant_release:'Release of grants',planned_capex_per_year:'Planned investment per year',stated_equity_ratio_pct:'Equity ratio stated in the report'};
+const IC={lab:'Label in the report',pg:'Page',st:'Status',note:'Notes from the extraction'};
+const SN={found:'read from the report',calculated:'calculated from the report',reported:'read from the report',not_found:'not found'};
+const link=(u,i)=>i.pg||i.pdf?`<a style="white-space:nowrap" href="${esc(u.pdf)}#page=${esc(i.pdf||i.pg)}" target="_blank" rel="noopener">p. ${esc(i.pg||i.pdf)}</a>`:'';
+const used=(u,i)=>{const b=u.base;if(i.v!=='')return null;return {tau0:[b.tau0,'assumed'],grants_received:[b.G0,'assumed: 5% of investment'],capex_intangible:[0,'assumed: 0'],owner_equity_injection:[b.Inj0,'assumed: 0'],grant_release:[b.R0,'assumed: Sonderposten / 35 years'],special_item_grants:[b.S0,'assumed: 0']}[i.f]||null};
+const iv=(u,i)=>{const a=used(u,i),v=a?a[0]:i.v===''?null:+i.v;return v==null?'not found':i.f==='tau0'?pc(v,0):i.u==='%'?f(v,1)+'%':f(v,3)};
+const ist=(u,i)=>{const a=used(u,i);return (a?a[1]:SN[i.st]||i.st)+(i.flag.startsWith('corrected by hand')?', corrected by hand':'')};
+function inp(){const u=by[ST.u];$('#inH').textContent='Figures from the annual report '+u.base.fiscal_year+': '+u.short;chips('#icol',IC,'icol');const c=Object.keys(IC).filter(k=>ST.icol.includes(k));
+ $('#inp').innerHTML=`<table><thead><tr><th>Figure</th><th class="n">EUR m</th>${c.map(k=>`<th>${IC[k]}</th>`).join('')}</tr></thead><tbody>${u.inputs.filter(i=>IN[i.f]).map(i=>`<tr><td>${IN[i.f]}${i.show?`<span class="note">! ${esc(i.show)}</span>`:''}</td><td class="n">${num(iv(u,i)+(i.show?' !':''),X('in',u,{key:i.f}))}</td>${c.map(k=>`<td>${k==='pg'?link(u,i):k==='st'?esc(ist(u,i)):esc(i[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function lim(){const u=by[ST.u],b=u.backtest;$('#lim').innerHTML=[
+ 'This is an early warning based on published accounts and scenarios. It is not a forecast and not a credit rating. Falling below 25% means the city should act, not that the company fails.',
+ 'The model starts from one year and runs it to 2035. A very good or very bad year drives the result.',
+ 'The model is less strict than the KfW/PwC study: with the same inputs it gives an equity need of EUR 28 bn until 2035, PwC gives 40 bn. So "not by 2035" is weaker evidence than a breach year.',
+ b.error_pp!=null?`Backtest for ${esc(u.short)}: starting one year earlier, the model misses the ${u.base.fiscal_year} equity ratio by ${num(f(b.error_pp,1)+' percentage points',X('bt',u))}.`:`No backtest for ${esc(u.short)}, because last year's figures are incomplete.`,
+ `Average miss of the backtest: ${f(DATA.sure.bt3,1)} points for the 3 utilities with complete figures. In a wider test with ${DATA.sure.n11} utilities: ${f(DATA.sure.medium,1)} points for medium-sized and ${f(DATA.sure.small,1)} for small classic ones. It covers one year only, so it does not test the path to 2035.`,
+ `AI reading of the annual reports: ${DATA.sure.ok} of ${DATA.sure.n} checked figures were correct, compared with figures read by hand in 3 reports. The AI instructions were improved with the same 3 reports, so this is probably optimistic.`,
+ 'Profit grows with the assets in the model. This is the assumption to question first: with flat profit, a company must keep more of it (see "What can we do?").',
+ 'A 14th sampled company (EEV Energie-Ems-Vechte) is left out: it owns one pipeline and hardly invests, so a multiple of its investment says nothing.',
+ `Model version ${esc(DATA.version)}, run ${esc(DATA.run_at.replace('T',' '))}. Full method: docs/model_spec.md.`].map(x=>`<li>${x}</li>`).join('')}
+
+
+/* ---------- where does this number come from ---------- */
+const A=DATA.assumptions;
+function explain(key){const [k,id,m,p,plan,ys,q]=key.split('|'),u=by[id],b={...u.base};if(+plan){b.NP0=u.plan.profit;b.EBITDA0=b.NP0+b.Int0+b.Dep0;b.e=b.EBITDA0/b.A0}
+ const s=sc(u,m,p,+plan),sn=MN[m]+', '+PN[p]+(+plan?', plan profit':''),I=x=>u.inputs.find(i=>i.f===x),src=x=>{const i=I(x);return i?`${IN[x]}: ${iv(u,i)} (${link(u,i)||ist(u,i)})`:''};
+ const rep=xs=>xs.map(src).filter(Boolean).join('<br>');
+ if(k==='in'){const i=I(q);return {t:IN[q],v:iv(u,i)+(i.f==='tau0'||i.u==='%'?'':' EUR m'),r:[['Source',`${esc(u.name)}, annual report ${b.fiscal_year}, ${link(u,i)||'no page'}`],['Label in the report',esc(i.lab)],['How it was obtained',esc(ist(u,i)+(i.rule?' · rule: '+i.rule:''))],i.show&&['Note',esc(i.show)],i.note&&['Extraction note',esc(i.note)],i.flag&&['Correction or check',esc(i.flag)]]}}
+ if(k==='ratio0')return {t:'Equity ratio '+b.fiscal_year,v:pc(b.ratio0),f:`equity / total assets\n= ${f(b.E0)} / ${f(b.A0)}\n= ${pc(b.ratio0)}`,r:[['From the annual report',rep(['equity','total_assets'])],['Meaning','Grants (Sonderposten) are not counted as equity. This is the cautious choice.']]};
+ if(k==='b25'||k==='b20'){const B=s[k],X0=k==='b25'?25:20,i=s.path.findIndex(z=>z.year===B.year),pr=i>0?[s.path[i-1].year,s.path[i-1].ratio]:[b.fiscal_year,b.ratio0];
+  return {t:`First year below ${X0}%`,v:bt(B),f:B.year?`${pr[0]}: ${pc(pr[1])}\n${B.year}: ${pc(s.path[i].ratio)}  ${B.event==='recovery'?'(first year back above)':'(first year below '+X0+'%)'}`:B.start==='below'?`${b.fiscal_year}: ${pc(b.ratio0)}, already below ${X0}%\nmissing today: ${eur(B.need_today)}\n2035: ${pc(last(s).ratio)}`:`lowest ratio until 2035: ${pc(Math.min(...s.path.map(z=>z.ratio)))}\nnever below ${X0}%`,r:[['Scenario',esc(u.short+': '+sn)],['Rule','The first year in which equity / total assets is below the line (model_spec.md, section 5.5)'],['Why this line',esc(A[k==='b25'?'X_warning':'X_covenant'].source)]]}}
+ if(k==='needpct'){const z=last(s);return {t:'Missing equity 2035,% of assets today',v:pc(z.need_25/b.A0),f:`missing equity 2035 / total assets ${b.fiscal_year}\n= ${f(z.need_25)} / ${f(b.A0)}\n= ${pc(z.need_25/b.A0)}`,r:[['Scenario',esc(u.short+': '+sn)],['Why','Makes small and large Stadtwerke comparable']]}}
+ if(k==='tor'){const r=u.tornado.rows.find(z=>z.assumption===q);return {t:TN[q]||q,v:f(r.swing_pp,1)+' percentage points',f:`low setting  (${tl(0,r.low)}): ${pc(r.ratio_low)}\ncentral case: ${pc(u.tornado.central)}\nhigh setting (${tl(0,r.high)}): ${pc(r.ratio_high)}`,r:[['How','The whole model is run again with only this assumption changed. Equity ratio 2035, 2 times investment, city as today.'],['Source of the range','model_spec.md, Table 3']]}}
+ if(k==='opt'){const r=u.options.rows[+q];return {t:on(r.option),v:pc(r.ratio_end)+' in 2035',f:`below 25%: ${r.breach_25}\ntime gained: ${r.time_gained}\nmissing equity 2035: ${eur(r.need_25_end)}`,r:[['How','The whole model is run again with only this action changed. Case: '+esc(u.options.case)],['Time gained','First year below 25% with the action, minus first year without it'],['File','results/model/options.csv']]}}
+ if(k==='ex'){const e=u.x,D={cost_keep:['The city receives less until 2035',eur(e.cost_keep),'profit paid to the city as today\n- profit paid if the company keeps just enough','Less than the profit kept, because lower debt saves interest and raises later payments.'],cost_inj:['Extra equity paid in until 2035',eur(e.cost_inj),`(${f(u.solve['25'].min_injection_per_year)} - ${f(b.Inj0)}) x ${2035-b.fiscal_year} years`,'On top of what the city pays in today.'],two_step:['New equity to get back to 25%',e.two_step&&eur(e.two_step.total)+' in total',e.two_step&&`first year ${b.fiscal_year+1}: ${f(e.two_step.first)}\nthen ${2034-b.fiscal_year} years x ${f(e.two_step.then)}`,'The first payment closes the gap. The same amount every year would be about twice as much money as needed.']}[q];return {t:D[0],v:D[1],f:D[2],r:[['Meaning',D[3]],['Case',u.solve.m+' times investment, city as today'],['File','results/dashboard_extras.json (code/dashboard_extras.py)']]}}
+ if(k==='solve'){const r=u.solve[q],two=q==='25'&&u.x.two_step;return {t:`Just enough for ${q}%`,v:two?`${eur(two.first)} once, then ${eur(two.then)} per year`:eur(r.min_injection_per_year,2)+' per year',f:`or smallest share of profit to keep: ${r.max_transfer_share==null?'none is enough':pc(1-r.max_transfer_share,1)}`,r:[['How','A search tries amounts until the ratio just stays on or above the line in every year to 2035. One lever at a time.'],['Case',u.solve.m+' times investment, city as today']]}}
+ if(k==='bt'){const r=u.backtest;return {t:'Backtest',v:f(r.error_pp,1)+' percentage points',f:`predicted ${b.fiscal_year}: ${pc(r.predicted.ratio)}\nactual    ${b.fiscal_year}: ${pc(r.actual.ratio)}`,r:[['How','The model starts from the year before and predicts the base year. One year only: it tests the bookkeeping, not the path to 2035.']]}}
+ /* yearly value */
+ const y=+ys,i=s.path.findIndex(z=>z.year===y),z=s.path[i],o=i?s.path[i-1]:{A:b.A0,E:b.E0,S:b.S0,D:0,spare_cash:0},S=s.set,L=A.useful_life.value,r=A.i_new.value,n=i,x=z.Capex-b.Capex0,dg=z.G-b.g*b.Capex0,B0=b.B0||0,op=o.A-o.spare_cash;
+ const F={Capex:`multiplier x investment ${b.fiscal_year}\n= ${f(S.m,3)} x ${f(b.Capex0)}`,G:`grant rate x investment\n= ${pc(b.g)} x ${f(z.Capex)}`,Dep:`depreciation ${b.fiscal_year} + extra investment of earlier years / ${L}\n= ${f(b.Dep0)} + ${n} years x ${f(x)} / ${L}`,Rel:`extra grants of earlier years / ${L}\n= ${n} years x ${f(dg,3)} / ${L}`,Base:`growth of assets - growth of Sonderposten, up to last year\n= (${f(op)} - ${f(b.A0)}) - (${f(o.S)} - ${f(b.S0)})`,EBITDA:`EBITDA ${b.fiscal_year} + earnings rate x self-financed growth\n= ${f(b.EBITDA0)} + ${pc(b.e,2)} x ${f(z.Base)}`,PBI:`EBITDA - depreciation + release of new grants\n= ${f(z.EBITDA)} - ${f(z.Dep)} + ${f(z.Rel)}`,Int:`interest ${b.fiscal_year} + rate x new debt at the end of last year (never below 0)\n= ${f(b.Int0)} + ${pc(r,2)} x ${f(o.D)}`,NP:`profit before interest - interest\n= ${f(z.PBI)} - ${f(z.Int)}`,Tr:`share paid to the city x profit (0 if there is a loss)\n= ${pc(S.tau,1)} x ${f(Math.max(0,z.NP))}`,IF:`profit + depreciation - releases of grants - paid to the city\n= ${f(z.NP)} + ${f(z.Dep)} - ${f(b.R0)} - ${f(z.Rel)} - ${f(z.Tr)}`,Gap:`investment - grants - internal funds - equity paid in\n= ${f(z.Capex)} - ${f(z.G)} - ${f(z.IF)} - ${f(S.inj)}`,D:`new debt last year - spare cash last year + funding gap\n= ${f(o.D)} - ${f(o.spare_cash)} + ${f(z.Gap)}${z.spare_cash>1e-6?`\nnot below -${f(B0)} (all bank debt repaid); the rest, ${f(z.spare_cash)}, is cash`:''}`,E:`equity last year + profit - paid to the city + equity paid in\n= ${f(o.E)} + ${f(z.NP)} - ${f(z.Tr)} + ${f(S.inj)}`,S:`Sonderposten last year + grants - releases\n= ${f(o.S)} + ${f(z.G)} - ${f(b.R0)} - ${f(z.Rel)}`,A:`assets last year + investment - depreciation${z.spare_cash>1e-6?' + spare cash':''}\n= ${f(op)} + ${f(z.Capex)} - ${f(z.Dep)}${z.spare_cash>1e-6?' + '+f(z.spare_cash):''}`,ratio:`equity / total assets\n= ${f(z.E)} / ${f(z.A)}`,ratio_S:`(equity + Sonderposten) / total assets\n= (${f(z.E)} + ${f(z.S)}) / ${f(z.A)}`,need_25:`25% x total assets - equity (0 if negative)\n= 0.25 x ${f(z.A)} - ${f(z.E)}`,need_20:`20% x total assets - equity (0 if negative)\n= 0.20 x ${f(z.A)} - ${f(z.E)}`,net_debt_ebitda:z.net_debt_ebitda==null?'not available: bank debt or cash not found':`(bank debt ${b.fiscal_year} + new debt - cash${z.spare_cash>1e-6?' - spare cash':''}) / EBITDA\n= (${f(B0)} + ${f(z.D)} - ${f(b.C0)}${z.spare_cash>1e-6?' - '+f(z.spare_cash):''}) / ${f(z.EBITDA)}`};
+ const RS={Capex:['capex_ppe','capex_intangible'],G:['grants_received'],Dep:['depreciation'],EBITDA:['net_profit','interest_expense','depreciation'],Int:['interest_expense'],Tr:['tau0'],E:['equity'],A:['total_assets'],ratio:['equity','total_assets'],ratio_S:['equity','special_item_grants','total_assets'],S:['special_item_grants','grant_release'],need_25:['equity','total_assets'],need_20:['equity','total_assets'],Gap:['owner_equity_injection'],net_debt_ebitda:['bank_debt','cash']}[q];
+ const as={Dep:'useful_life',Rel:'useful_life',Int:'i_new',need_25:'X_warning',need_20:'X_covenant'}[q]||(q==='Capex'&&m!=='plan'?'m_central':q==='Tr'&&u.status.tau0==='assumed'&&p!=='full retention'?'tau_default':null);
+ return {t:Y[q][0]+' '+y,v:yf(q,z[q])+(/ratio|ebitda/.test(q)?'':' EUR m'),f:F[q]+`\n= ${yf(q,z[q])}`,r:[['Scenario',esc(u.short+': '+sn)],['Equation in docs/model_spec.md',typeof Y[q][1]==='number'?'Eq. ('+Y[q][1]+')':Y[q][1]],as&&['Assumption',esc(A[as].source)],q==='Capex'&&m==='plan'&&['Plan',src('planned_capex_per_year')],RS&&['Starting figures from the annual report '+b.fiscal_year,rep(RS)],['Rounding','Shown rounded; the model calculates with full precision.']]}}
+
+const SN2={Capex:'Investment',IF:'Own funds, after the payment to the city',G:'Grants',Inj:'Equity paid in by the city',Gap:'New debt',Tr:'Paid to the city'};
+function explain2(key){const [k,id,m,p,,,q]=key.split('|'),u=by[id];if(k!=='sum'&&k!=='injsum')return explain(key);const s=sc(u,m,p),n=s.path.length,a=s.path[0].year,c=['Scenario',esc(u.short+': '+MN[m]+', '+PN[p])];
+ if(k==='injsum')return {t:'Extra equity paid in by the city',v:eur(.01*u.base.A0*n),f:`1% of total assets ${u.base.fiscal_year} x ${n} years\n= 0.01 x ${f(u.base.A0)} x ${n}`,r:[c,['Meaning','On top of what the city pays in today. Interest saved and higher later payouts are not counted.']]};
+ return {t:`${SN2[q]}, total ${a} to 2035`,v:eur(sum(s,q)),f:q==='Inj'?`${f(s.set.inj)} per year x ${n} years`:s.path.map(z=>`${z.year}: ${f(z[q])}`).join('\n')+`\nsum: ${f(sum(s,q))}`,r:[c,q==='Gap'&&['Check',`investment - own funds - grants - equity paid in = ${f(sum(s,'Capex'))} - ${f(sum(s,'IF'))} - ${f(sum(s,'G'))} - ${f(sum(s,'Inj'))}`],q!=='Inj'&&['Equation in docs/model_spec.md','Eq. ('+Y[q][1]+'), added up over the years']]}}
+/* ---------- i: what does this mean? ---------- */
+const iB=k=>`<button class="i" data-i="${k}" aria-label="What does this mean? ${esc(INFO[k][0])}">i</button>`;
+const sN=()=>{const u=by[ST.u];return [u,u.base,sc(u)||sc(u,'2x')]};
+const INFO={
+ inv:['Investment, times today\'s level',()=>{const [u,b]=sN(),n=2035-b.fiscal_year,pl=sc(u,'plan','status quo');return [`Investment is the money the company spends in one year on grids, pipes, plants and other long-lived things.`,`<b>"2 times" means:</b> in every year until 2035 the company invests twice as much as in ${b.fiscal_year}. The amount stays the same each year. It does not double again and again.`,`<b>Example ${esc(u.short)}:</b> it invested ${eur(b.Capex0)} in ${b.fiscal_year}. 2 times is ${eur(2*b.Capex0)} every year, so ${eur(2*b.Capex0*n)} in ${n} years.`,`<b>Own plan</b> uses the yearly investment the company announces in its report. ${pl?`For ${esc(u.short)}: ${eur(pl.path[0].Capex)} a year, or ${f(pl.set.m,2)} times today.`:`${esc(u.short)} announces none.`}`,`<b>Why 2?</b> It is our middle case. In the KfW/PwC study, investment rises to about 3 times until 2033-34 (PwC, 2025, pp. 2, 15).`]}],
+ city:['What the city does',()=>{const [u,b]=sN();return [`The city owns the Stadtwerk. It can take profit out, leave it in, or pay money in. Two things matter: the share of profit it takes, and the equity it pays in.`,`<b>Acts as today:</b> both stay as in ${b.fiscal_year}. For ${esc(u.short)}: the city takes ${pc(b.tau0,0)} of the profit${u.status.tau0==='assumed'?' (assumed, not in the report)':''} and pays in ${eur(b.Inj0,2)} a year.${(z=>z&&b.tau0>0&&last(z).Tr>0?` The share stays the same, not the amount: the payment goes from ${eur(z.path[0].Tr)} in ${z.path[0].year} to ${eur(last(z).Tr)} in 2035.`:'')(sc(u,ST.m,'status quo'))}`,`<b>Leaves all profit in the company:</b> the city takes nothing. It still pays in the same equity. Probably too optimistic, because extra tax on kept profit is not in the model.`,`<b>Pays in no new equity:</b> the city takes its share as today but pays in nothing.`]}],
+ ratio:['Equity ratio',()=>{const [u,b]=sN();return [`It shows how much of everything the company owns is paid for with its own money. The rest is debt, provisions and grants.`,`<b>Equity ratio = equity / total assets.</b>`,`<b>Example ${esc(u.short)} ${b.fiscal_year}:</b> ${eur(b.E0)} / ${eur(b.A0)} = ${pc(b.ratio0)}. So out of every EUR 100 of assets, about EUR ${Math.round(100*b.ratio0)} is the company's own money.`,`Grants for investment (Sonderposten) are not counted as equity. This is the cautious choice.`]}],
+ lines:['Why 25% and 20%?',()=>[`<b>20%</b> is a typical minimum in loan contracts. Below it, a bank may ask for more security, a higher interest rate or its money back.`,`<b>25%</b> is that minimum plus a safety margin of 5 points. It is the moment to act.`,`Neither is a legal limit, and falling below does not mean the company fails. Each loan contract can differ, so check your own. Source: PwC (2025, p. 22).`,`<b>Colour of the box on the first page:</b> the lowest point until 2035, not the first year below 25%.`]],
+ need:['Missing equity',()=>{const [u,,s]=sN(),z=last(s);return [`The money needed in that year to lift the ratio back to 25%.`,`<b>Missing equity = 25% x total assets - equity.</b> It is 0 if the ratio is already 25% or more.`,`<b>Example ${esc(u.short)} 2035:</b> 0.25 x ${f(z.A,1)} - ${f(z.E,1)} = ${eur(z.need_25)}${z.need_25?'':' (nothing missing)'}.`]}],
+ base:['Base year',()=>{const [u,b]=sN();return [`The base year is the newest annual report we have. For ${esc(u.short)} it is ${b.fiscal_year}. All later years are calculated by the model from this one year.`,`<b>Unusual base year</b> means that profit or investment was very different from the year before. Then one good or bad year drives the result until 2035. The model shows a warning but does not change the figure.`]}],
+ fund:['How the investment is paid for',()=>[`There are four sources: the company's own funds, grants, equity from the city, and new debt. What the first three do not cover must be borrowed.`,`<b>Own funds</b> are profit plus depreciation, minus the profit paid to the city. Depreciation is a cost without a payment, so this cash is still there.`,`The last bar shows how much profit the city takes in the same years. It is already deducted from own funds.`]],
+ peer:['Peer group',()=>{const [u]=sN();return [`Stadtwerke of a similar size and type. The groups follow the clusters of Agora Energiewende (2025): size, owner, municipalities served and equity.`,`${esc(u.short)} is in the group "${CL[u.cluster]}", with ${U.filter(v=>v.cluster===u.cluster).length} of the 13. The sample is small, so read it as a comparison and not as a statistic.`]}],
+ act:['How to read the actions',()=>[`Each row changes one thing and runs the whole model again. The bar shows the years above 25%: grey without any action, green the years gained.`,`<b>City pays in more:</b> 1% of total assets per year, on top of today.<br><b>Invest less:</b> one step lower, for example 1.5 instead of 2 times.<br><b>More grants:</b> 10 points more of the investment is paid by grants.`,`<b>City pays in or gives up:</b> the sum until 2035. Kept profit still belongs to the city's company, so it is not lost, but it is missing in the city budget.`]],
+ enough:['Just enough',()=>[`A search tries amounts until the ratio just stays at or above the line in every year until 2035.`,`The two boxes are alternatives: either the company keeps this share of its profit, or the city pays in this amount each year.`,`The model lets profit grow with the assets. If profit grows less, the company must keep more.`]],
+ tor:['Tornado chart',()=>[`It shows which assumption the result depends on most. One assumption is set low, then high, and everything else stays the same.`,`A long bar means: check this assumption first. If a bar crosses the 25% line, this assumption alone can change the answer.`]],
+ map:['How to read this table',()=>[`One row is one Stadtwerk, one column is one year. The first filled cell comes from the annual report, all others from the model.`,`The order is by urgency: who falls below 25% first is at the top.`]],
+ gap:['Profit paid or kept',()=>[`The full dot is the equity ratio in 2035 if the city goes on as today. The ring is the ratio if all profit stays in the company. The longer the line, the more the profit payment matters.`]],
+ src:['Where the figures come from',()=>[`An AI model read the annual reports and copied each figure with its page and label. Code then checked the figures, for example if the balance sheet adds up. Flagged values were reviewed by hand.`,`<b>Read from the report:</b> printed there. <b>Calculated:</b> worked out from printed figures. <b>Assumed:</b> not in the report, so the model uses a standard value.`]]};
+function info(k){const L=k==='all'?Object.keys(INFO):[k];$('#pop').innerHTML=`<button class="x">Close</button><h2>${k==='all'?'All terms explained':esc(INFO[k][0])}</h2>${L.map(q=>(k==='all'?`<h3 style="margin-top:20px">${esc(INFO[q][0])}</h3>`:'')+INFO[q][1]().map(p=>`<p>${p}</p>`).join('')).join('')}${k==='all'?'':'<p><button class="lk" data-i="all">See all terms</button></p>'}`;$('#pop').hidden=false;$('#pop').scrollTop=0;$('#pop .x').focus()}
+
+/* ---------- downloads ---------- */
+const FILES=__FILES__;
+const bin=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)),slug=s=>s.replace(/[^A-Za-z0-9.]+/g,'_').replace(/^_|_$/g,'');
+function save(name,parts,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+const csvT=R=>'\ufeff'+R.map(r=>r.map(c=>{c=String(c??'');return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\n');
+const fn=u=>slug(u.short+'_'+MN[ST.m]+'_'+PN[ST.p]);
+async function dl(k){const u=by[ST.u],s=sc(u);
+ if(k==='pdf')return save(slug('Credit_report_'+fn(u))+'.pdf',[report(u)],'application/pdf');
+ if(k==='xlsx')return save('stadtwerke_credit_monitor.xlsx',[bin(FILES.xlsx)],'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+ if(k==='zip')return save('stadtwerke_data_csv.zip',[bin(FILES.zip)],'application/zip');
+ if(k==='in')return save(slug(u.short+'_inputs_'+u.base.fiscal_year)+'.csv',[csvT([['figure','value','unit','status','page','label','note','correction_or_check'],...u.inputs.map(i=>[IN[i.f]||i.f,i.v,i.u,ist(u,i),i.pg||i.pdf,i.lab,i.note,i.flag])])],'text/csv');
+ if(k==='yr'){const K=Object.keys(Y);return save(fn(u)+'_year_by_year.csv',[csvT([['year',...K.map(q=>Y[q][0])],...s.path.map(p=>[p.year,...K.map(q=>p[q])])])],'text/csv')}
+ const F=FILES.csv[+k];save(F[0].split('/')[1],[await new Response(new Blob([bin(F[2])]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()],'text/csv')}
+function menu(){const u=by[ST.u],n=esc(u.short),b=(k,t,d)=>`<button data-dl="${k}"><b>${t}</b><span>${d}</span></button>`;
+ $('#menu').innerHTML=b('pdf','PDF report',`${n}, ${MN[ST.m]}, ${PN[ST.p]}. To print or send`)+(FILES.xlsx?b('xlsx','Excel workbook','All 13. Small dashboard with drop-down lists, plus all input data'):'')+b('in','Input data as CSV',`${n}: figures from the annual report, with pages`)+b('yr','Year by year as CSV',`${n}: the scenario you see now`)+(FILES.zip?b('zip','Everything as CSV (zip)','Inputs, results and test files of all 13'):'')}
+function dlT(){const G={'1_inputs':'Inputs','2_results':'Results','3_tests':'Tests'};$('#dls').innerHTML=FILES.csv.length?`<table><thead><tr><th>Group</th><th>File</th><th>What is in it</th><th></th></tr></thead><tbody>${FILES.csv.map((x,i)=>{const [g,n]=x[0].split('/');return `<tr><td>${i&&FILES.csv[i-1][0].startsWith(g)?'':'<b>'+G[g]+'</b>'}</td><td>${esc(n)}</td><td>${esc(x[1])}</td><td class="n"><button class="lk" data-dl="${i}">Download</button></td></tr>`}).join('')}</tbody></table>`:'<p class="s">Run code/build_downloads.py to add the files.</p>'}
+
+/* ---------- PDF report: drawn by hand as A4 pages, no library. y counts from the top, unit = point ---------- */
+const HW=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]];
+function PDF(title){const P=[];let c;const rgb=h=>[1,3,5].map(i=>(parseInt(h.slice(i,i+2),16)/255).toFixed(3)).join(' '),n=v=>(+v).toFixed(2),Yy=y=>n(842-y),asc=s=>String(s).replace(/\u20ac/g,'EUR').replace(/[^\x20-\x7e]/g,'?');
+ const tw=(s,z,b)=>[...asc(s)].reduce((a,ch)=>a+HW[b?1:0][ch.charCodeAt(0)-32],0)*z/1000;
+ const wrap=(s,w,z,b)=>{const L=[];let l='';for(const q of asc(s).split(/ (?!%)/)){if(l&&tw(l+' '+q,z,b)>w){L.push(l);l=q}else l=l?l+' '+q:q}L.push(l);return L};
+ const d={W:595,tw,wrap,page(){c=[];P.push(c)},rect(x,y,w,h,f){if(w>0&&h>0)c.push(`${rgb(f)} rg ${n(x)} ${Yy(y+h)} ${n(w)} ${n(h)} re f`)},
+  line(p,col,w=1,dash){c.push(`q ${rgb(col)} RG ${w} w 1 j 1 J ${dash?`[${dash}] 0 d`:''} ${p.map((q,i)=>`${n(q[0])} ${Yy(q[1])} ${i?'l':'m'}`).join(' ')} S Q`)},
+  text(x,y,s,o={}){const z=o.z||9.5,b=o.b,w=tw(s,z,b),X=o.a==='r'?x-w:o.a==='c'?x-w/2:x;c.push(`BT ${rgb(o.c||'#12292b')} rg /F${b?2:1} ${z} Tf ${n(X)} ${Yy(y)} Td (${asc(s).replace(/[\\()]/g,'\\$&')}) Tj ET`);return w},
+  para(x,y,s,w,o={}){const z=o.z||9.5,lh=o.lh||z*1.38;for(const l of wrap(s,w,z,o.b)){d.text(x,y,l,o);y+=lh}return y},
+  each(fn){P.forEach((q,i)=>{c=q;fn(i+1,P.length)})},
+  out(){const O=[],N=P.length;O[1]='<</Type/Catalog/Pages 2 0 R/Lang(en)>>';O[2]=`<</Type/Pages/Count ${N}/Kids[${P.map((_,i)=>`${6+2*i} 0 R`).join(' ')}]>>`;[['',3],['-Bold',4]].forEach(([b,i])=>O[i]=`<</Type/Font/Subtype/Type1/BaseFont/Helvetica${b}/Encoding/WinAnsiEncoding>>`);O[5]=`<</Title(${asc(title).replace(/[\\()]/g,'\\$&')})/Creator(Stadtwerke Credit Monitor)>>`;
+   P.forEach((q,i)=>{const s=q.join('\n');O[6+2*i]=`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${7+2*i} 0 R>>`;O[7+2*i]=`<</Length ${s.length}>>\nstream\n${s}\nendstream`});
+   let t='%PDF-1.4\n',X=[];for(let i=1;i<O.length;i++){X[i]=t.length;t+=`${i} 0 obj\n${O[i]}\nendobj\n`}const x=t.length;t+=`xref\n0 ${O.length}\n0000000000 65535 f \n${X.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${O.length}/Root 1 0 R/Info 5 0 R>>\nstartxref\n${x}\n%%EOF`;return t}};return d}
+function report(u){const s=sc(u),b=u.base,q=frag(u,ST.m),V=verdict(u),d=PDF('Credit report '+u.short),l=48,w=499,R=l+w,S='#4d6264',Z={g:'#15805a',a:'#f5ae2e',r:'#c4302b'},ZT={g:'#dcefe5',a:'#f5ae2e',r:'#c4302b'},zc=z=>z==='r'?'#ffffff':'#12292b',scn=cap(MN[ST.m])+', '+PN[ST.p];let y;
+ const strip=h=>{const e=document.createElement('div');e.innerHTML=h;return e.textContent.replace(/\u00a0/g,' ')};
+ const H2=(t,yy)=>{d.text(l,yy,t,{z:14,b:1});return yy+16};
+ /* table: cols = [title, x of the edge, align]; rows = cells, a cell may be {t,z} with a zone colour */
+ const tab=(C,T,yy,o={})=>{const z=o.z||9;d.rect(l,yy-11,w,17,'#0c3436');C.forEach(c=>d.text(c[1],yy+1,c[0],{z:8.5,b:1,c:'#ffffff',a:c[2]}));yy+=19;
+  for(const r of T){const W=r.map((c,i)=>C[i][3]?d.wrap(c&&c.t!=null?c.t:c,C[i][3],z,i===0&&o.b):[c&&c.t!=null?c.t:c]),h=Math.max(...W.map(a=>a.length))*z*1.3+5.5;if(o.page&&yy+h>782)yy=o.page();if(r.me)d.rect(l,yy-z-2,w,h,'#e6f0fa');
+   r.forEach((c,i)=>{const X=C[i][1];if(c&&c.z){const tw=d.tw(c.t,z,1);d.rect((C[i][2]==='r'?X-tw:X)-4,yy-z-.5,tw+8,z+4.5,ZT[c.z])}W[i].forEach((t,k)=>d.text(X,yy+k*z*1.3,t,{z,b:(c&&c.z)||r.me||(i===0&&o.b),c:c&&c.z?zc(c.z):undefined,a:C[i][2]}))});yy+=h;d.line([[l,yy-z-2],[R,yy-z-2]],'#d3dcdb',.5)}return yy};
+ /* page 1: answer */
+ d.page();d.text(l,52,'Credit report',{z:10,c:S});d.text(l,74,u.name,{z:19,b:1});d.text(l,90,`${u.state}. ${CL[u.cluster]}. Base year ${b.fiscal_year}, ${u.accounts}.`,{c:S});d.text(l,103,`Scenario: ${scn}.`,{c:S});
+ const vh=d.wrap(strip(V.h),w-36,20,1),vp=d.wrap(strip(V.p),w-36,10.5),hh=vh.length*24+vp.length*14.5+24,fg=V.c==='a'?'#12292b':'#ffffff';d.rect(l,116,w,hh,Z[V.c]);y=142;for(const t of vh){d.text(l+18,y,t,{z:20,b:1,c:fg});y+=24}y-=5;for(const t of vp){d.text(l+18,y,t,{z:10.5,c:fg});y+=14.5}
+ y=116+hh+22;const L=last(s),K=[['Equity ratio '+b.fiscal_year,pc(b.ratio0)],['Below 25%',bt(s.b25)],['Below 20%',bt(s.b20)],['Equity ratio 2035',pc(L.ratio)],['Missing 2035 to 25%',eur(L.need_25)]];K.forEach((k,i)=>{const x=l+i*w/5;d.text(x,y,k[0],{z:8.5,c:S});d.text(x,y+17,k[1],{z:k[1].length>12?9.5:14,b:1})});
+ y+=46;d.text(l,y,'Equity ratio until 2035',{z:12,b:1});
+ {const ps=u.plan&&sc(u,ST.m,ST.p,1),pr=U.filter(v=>v.cluster===u.cluster&&v!==u).map(v=>({v,s:sc(v)})).filter(r=>r.s),pt=(v,z)=>[[v.base.fiscal_year,v.base.ratio0],...z.path.map(p=>[p.year,p.ratio])],A=[...pr.map(r=>({p:pt(r.v,r.s),c:'#a3b1b1',w:.8})),...(ps?[{p:pt(u,ps),c:'#1560ad',w:1.4,d:'5 4',n:'with plan profit'}]:[]),{p:pt(u,s),c:'#1560ad',w:3,n:u.short}];
+  const v=A.flatMap(a=>a.p.map(p=>p[1])),lo=Math.min(0,Math.floor(Math.min(...v)*10)/10),hi=Math.max(.4,Math.ceil(Math.max(...v)*10)/10),t=y+12,h=205,x0=l+30,x1=R-88,y0=Math.min(...A.map(a=>a.p[0][0])),px=k=>x0+8+(k-y0)/(2035-y0)*(x1-x0-8),py=k=>t+(hi-k)/(hi-lo)*h;
+  for(const [a,e,c] of [[hi,.25,'#dcefe5'],[.25,.2,'#fdebc5'],[.2,lo,'#f8d6d2']])d.rect(x0,py(a),x1-x0,py(e)-py(a),c);const st=hi-lo>.7?.2:.1;for(let k=Math.ceil(lo/st-1e-9)*st;k<=hi+1e-9;k+=st)if(Math.abs(k-.2)>.01)d.text(x0-5,py(k)+3,Math.round(100*k)+'%',{z:8,c:S,a:'r'});
+  for(const k of [.25,.2]){d.line([[x0,py(k)],[x1,py(k)]],k>.2?'#b57600':'#c4302b',.9);d.text(x0-5,py(k)+3,k*100+'%',{z:8,b:1,a:'r'})}for(let k=y0;k<=2035;k++)d.text(px(k),t+h+12,k,{z:8,c:S,a:'c'});
+  for(const a of A)d.line(a.p.map(p=>[px(p[0]),py(p[1])]),a.c,a.w,a.d);const E=A.filter(a=>a.n).map(a=>({a,y:py(a.p[a.p.length-1][1])})).sort((p,q)=>p.y-q.y);if(E[1]&&E[1].y-E[0].y<11)E[1].y=E[0].y+11;E.forEach(e=>d.text(x1+6,e.y+3,e.a.n,{z:8.5,b:!e.a.d}));
+  y=t+h+30;d.text(l,y,pr.length?`Grey lines: the ${pr.length} other Stadtwerke in the group "${CL[u.cluster]}".`:'No other Stadtwerk in this sample is in the same group.',{z:8.5,c:S});y+=8}
+ if(V.w.length){y+=20;d.text(l,y,'Unusual or missing data',{z:10,b:1});y+=14;for(const x of V.w)y=d.para(l,y,x,w,{z:9.5})}
+ y+=14;d.text(l,y,'How to read this',{z:10,b:1});d.para(l,y+14,'The equity ratio is equity / total assets: how much of everything the company owns is paid for with its own money. 20% is a typical minimum in loan contracts, and 25% adds a safety margin (PwC, 2025, p. 22). Falling below means the city should act, not that the company fails. This is an early warning, not a forecast and not a credit rating.',w,{z:9.5});
+ /* page 2: why and year by year */
+ d.page();y=H2('How the investment is paid for',62);const g=sum(s,'Gap'),cx=sum(s,'Capex');y=d.para(l,y,`${g>0?`${Math.round(100*g/cx)}% of the investment needs new debt. New debt adds assets but no equity, so it pulls the ratio down. Profit kept in the company pulls it up.`:'The investment needs no new debt.'} Totals ${s.path[0].year} to 2035.`,w,{c:S})+8;
+ const F=[['Capex','Investment','#12292b'],['IF','Own funds, after the payment to the city','#7db4e6'],['G','Grants','#7db4e6'],['Inj','Equity paid in by the city','#7db4e6'],['Gap',g<0?'Left over: repays debt or stays as cash':'New debt','#1560ad'],['Tr','In the same years, paid to the city','#a3b1b1']],mx=Math.max(...F.map(a=>Math.abs(sum(s,a[0]))));for(const [k,n,c] of F){const v=sum(s,k);d.text(l,y+9,n,{z:9.5});d.rect(l+205,y,(v<0&&k!=='Gap'?0:Math.abs(v)/mx)*210,11,c);d.text(R,y+9,eur(k==='Gap'?Math.abs(v):v),{a:'r',b:1});y+=19}
+ y=H2('Year by year, EUR m',y+30)+4;const YK=['Capex','G','Dep','EBITDA','Int','NP','Tr','IF','Gap','D','E','S','A','ratio','need_25','need_20'],ys=s.path,cw=(w-118)/(ys.length+1),B={Capex:b.Capex0,G:b.G0,Dep:b.Dep0,EBITDA:b.EBITDA0,Int:b.Int0,NP:b.NP0,E:b.E0,S:b.S0,A:b.A0,ratio:b.ratio0};
+ y=tab([['',l+4],[b.fiscal_year,l+118+cw-3,'r'],...ys.map((p,i)=>[p.year,l+118+(i+2)*cw-3,'r'])],YK.map(k=>{const v=x=>x==null?'':k==='ratio'?{t:(100*x).toFixed(1),z:zn(x)}:f(x,Math.abs(x)>=1000?0:1);return [Y[k][0]+(k==='ratio'?',%':''),v(B[k]),...ys.map(p=>v(p[k]))]}),y,{z:ys.length>10||b.A0>400?7.2:7.8});
+ d.para(l,y+6,`${b.fiscal_year}: annual report, where a figure was found, else the assumption used. Other years: stress model. "New debt, total" adds up the funding gaps since ${b.fiscal_year}.`,w,{z:8.5,c:S});
+ /* page 3: actions */
+ d.page();const O=u.options,S5=u.solve['25'],S2=u.solve['20'];y=H2('What the city can do',62);
+ if(!O.rows.length)y=d.para(l,y,`${u.short} stays above 25% even with 3 times the investment and the city as today. So no action is tested.`,w);
+ else{const m=O.case.split(',')[0],o=sc(u,m,'status quo'),tr=sum(o,'Tr');y=d.para(l,y,`Always for ${m.replace('x','')} times investment and the city as today. This is the lowest of the cases 2 and 3 times in which the ratio falls below 25%. One action at a time.${u.plan?` These results use the ${b.fiscal_year} profit of ${eur(b.NP0)}, not the plan profit of ${eur(u.plan.profit)}, so they are too optimistic if the plan is right.`:''}`,w,{c:S})+12;
+  y=tab([['Action',l+4,'l',150],['Below 25%',l+164,'l',62],['Time gained',l+230,'l',70],['Ratio 2035',l+350,'r'],['Missing 2035',l+420,'r'],['City, to 2035 *',R-4,'r']],O.rows.map((r,i)=>[on(r.option),r.breach_25.startsWith('already')?'below today':r.breach_25.replace('no breach','not'),r.breach_25.startsWith('already')?'none':r.time_gained==='-'?'':r.time_gained.replace('>=','at least'),{t:pc(r.ratio_end),z:zn(r.ratio_end)},eur(r.need_25_end),r.option.startsWith('keep')?(b.tau0===0?'none':eur(tr)):r.option.startsWith('injection')?eur(.01*b.A0*o.path.length):i?'none directly':'']),y,{b:1});
+  y=d.para(l,y+6,'* What the city pays in extra or gives up until 2035. Keeping all profit is probably too optimistic, because extra tax on kept profit is not in the model.',w,{z:8.5,c:S})}
+ y=H2(`Just enough to stay above the line in every year`,y+28);y=d.para(l,y,advice(u)+(law(u)?' '+law(u):''),w,{z:10})+6;y=d.para(l,y,`With ${u.solve.m} times investment. Either one or the other, not both.`,w,{c:S})+12;const ts=z=>z.max_transfer_share==null?'not enough, even at 0%':pc(z.max_transfer_share,0);
+ y=tab([['Line',l+4],['City pays in, per year in total',l+280,'r'],['Or: largest share of profit the city can take',R-4,'r']],[['25%',u.x.two_step?`${eur(u.x.two_step.first)} first year, then ${eur(u.x.two_step.then)}`:eur(S5.min_injection_per_year,2),ts(S5)],['20%',eur(S2.min_injection_per_year,2),ts(S2)],['Today',eur(b.Inj0,2),pc(b.tau0,0)+(u.status.tau0==='assumed'?' (assumed)':'')]],y,{b:1});
+ y=H2('What the result depends on most',y+30);y=d.para(l,y,`Equity ratio in 2035 when one assumption changes (2 times investment, city as today). Without a change: ${pc(u.tornado.central)}.`,w,{c:S})+12;
+ const ta=(v,z)=>({t:`${z}`,v});y=tab([['Assumption',l+4],['Low setting',l+200],['Ratio 2035',l+322,'r'],['High setting',l+340],['Ratio 2035',R-4,'r']],[...u.tornado.rows].sort((a,z)=>z.swing_pp-a.swing_pp).map(r=>[TN[r.assumption]||r.assumption,tl(0,r.low),{t:pc(r.ratio_low),z:zn(r.ratio_low)},tl(0,r.high),{t:pc(r.ratio_high),z:zn(r.ratio_high)}]),y);
+ /* page 4: comparison, method, limits */
+ d.page();const AL=U.map(v=>sc(v)).filter(Boolean),nb=AL.filter(z=>hit(z.b25)).length;y=H2('Comparison with the other Stadtwerke',62);y=d.para(l,y,`${scn}. ${nb} of ${AL.length} fall below 25% by 2035, or are already there. Equity ratio in%.`,w,{c:S})+10;
+ {const x0=l+112,cw=(w-112)/12;for(let k=0;k<12;k++)d.text(x0+(k+.5)*cw,y,2024+k,{z:8,c:S,a:'c'});y+=6;for(const v of order(ST.m)){const z=sc(v),me=v===u;if(me)d.rect(l-6,y,3,18,'#1560ad');d.text(l,y+12.5,v.short+(v.flags.length?' *':''),{z:9,b:me});if(!z)d.text(x0+6,y+12.5,'no investment plan reported',{z:8.5,c:S});else for(let k=0;k<12;k++){const yy=2024+k,r=yy===v.base.fiscal_year?v.base.ratio0:(z.path.find(p=>p.year===yy)||{}).ratio;if(r==null)continue;d.rect(x0+k*cw+.7,y+.7,cw-1.4,16.6,ZT[zn(r)]);d.text(x0+(k+.5)*cw,y+12.3,(100*r).toFixed(1),{z:8,b:me,c:zc(zn(r)),a:'c'})}y+=18}
+  y+=14;[['g','25% or more'],['a','20 to 25%, warning'],['r','under 20%, typical minimum in loan contracts']].reduce((x,[k,t])=>{d.rect(x,y-7,8,8,ZT[k]);return x+13+d.text(x+13,y,t,{z:8.5,c:S})+16},l);y+=14;y=d.para(l,y,'* Unusual base year: one very good or bad year drives the result.',w,{z:8.5,c:S})}
+ if(DATA.bullets.length){y=H2('What the results mean',y+24);for(const t of DATA.bullets){if(y>760){d.page();y=62}d.text(l,y,'-');y=d.para(l+10,y,t,w-10)+3}}
+ const room=(h,t)=>{if(y+h>782){d.page();y=44}y=H2(t,y+22)};room(150,'Method and assumptions');y=d.para(l,y,'The model starts from the base year and calculates each year until 2035: investment, depreciation, profit, payment to the city, new debt, equity and total assets. Method: docs/model_spec.md.',w,{z:9})+5;
+ for(const [k,n,v] of [['X_warning','Warning line','25%'],['X_covenant','Loan contract minimum','20%'],['i_new','Interest on new debt',pc(A.i_new.value,2)],['useful_life','Life of new assets',A.useful_life.value+' years']]){d.text(l,y,n+': '+v,{z:9,b:1});y=d.para(l+190,y,A[k].source,w-190,{z:9})+1}
+ room(120,'Limits');for(const t of ['The model starts from one year. A very good or very bad year drives the result.','With the inputs of the KfW/PwC study, the model needs less equity than PwC (EUR 28 bn instead of 40 bn until 2035). So "not by 2035" is weaker evidence than a breach year.',u.backtest.error_pp!=null?`Backtest: starting one year earlier, the model misses the ${b.fiscal_year} equity ratio by ${f(u.backtest.error_pp,1)} percentage points.`:'No official backtest for this Stadtwerk, because last year\'s figures are incomplete.','PwC. (2025). Wie laesst sich die Energie- und Waermewende finanzieren? KfW.']){d.text(l,y,'-',{z:9});y=d.para(l+10,y,t,w-10,{z:9})+2}
+ /* page 5: inputs */
+ const hdI=c=>{d.page();return H2('Data from the annual report '+b.fiscal_year+(c?', continued':''),62)};y=hdI();y=d.para(l,y,`${u.name}. EUR m. AI copied these figures, code checked them, and flagged values were reviewed by hand.`,w,{c:S})+12;
+ y=tab([['Figure',l+4,'l',165],['Value',l+222,'r'],['Page',l+252,'r'],['Status',l+264,'l',95],['Label in the report',l+366,'l',130]],u.inputs.filter(i=>IN[i.f]).map(i=>{const a=i.lab||'';return [IN[i.f]+(i.show?'. Note: '+i.show:''),iv(u,i),i.pg||i.pdf||'',ist(u,i),a.length>75?a.slice(0,72)+'...':a]}),y,{z:8,page:()=>hdI(1)+6});
+ d.each((i,n)=>{d.line([[l,806],[R,806]],'#d3dcdb',.6);d.text(l,819,`Stadtwerke Credit Monitor. ${u.short}. ${scn}. Model run ${DATA.run_at.slice(0,10)}.`,{z:8,c:S});d.text(R,819,`Page ${i} of ${n}`,{z:8,c:S,a:'r'})});return d.out()}
+
+let back=null;
+function open(el){const e=explain2(el.dataset.x);back=el;$('#pop').innerHTML=`<button class="x">Close</button><h2>${esc(e.t)}</h2><b style="font-size:26px">${esc(e.v)}</b><dl>${e.f?`<dt>Calculation</dt><dd class="f">${esc(e.f)}</dd>`:''}${e.r.filter(z=>z&&z[1]).map(z=>`<dt>${z[0]}</dt><dd>${z[1]}</dd>`).join('')}</dl>`;$('#pop').hidden=false;$('#tip').hidden=true;$('#pop .x').focus()}
+const close=()=>{if($('#pop').hidden)return;$('#pop').hidden=true;back&&back.focus&&back.focus()};
+document.addEventListener('contextmenu',e=>{const t=e.target.closest('[data-x]');if(t){e.preventDefault();open(t)}});
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let t;
+ if(!q('#menu')){const M=$('#menu'),o=!!q('#dlb')&&M.hidden;M.hidden=!o;$('#dlb').setAttribute('aria-expanded',o);if(q('#dlb')){close();return}}
+ if(q('#pop .x'))return close();if(t=q('[data-i]')){if(!q('#pop'))back=t;return info(t.dataset.i)}if(q('#pop'))return;if(t=q('[data-dl]')){$('#menu').hidden=true;return dl(t.dataset.dl)}if(t=q('[data-x]'))return open(t);close();
+ if(t=q('[data-tab]')){ST.tab=t.dataset.tab;all();scrollTo({top:0})}
+ else if(t=q('[data-go]')){ST.u=t.dataset.go;if(t.tagName==='TH')ST.tab='risk';draw();const y=$('.nav').scrollTop;all();$('.nav').scrollTop=y;scrollTo({top:0})}
+ else if(t=q('[data-set]')){const {set,v}=t.dataset;ST[set]=v;all();const n=document.querySelector(`[data-set="${set}"][data-v="${v}"]`);n&&n.focus()}
+ else if(t=q('[data-pk]')){const i=t.dataset.pk;ST.pick=ST.pick.includes(i)?ST.pick.filter(z=>z!==i):[...ST.pick,i];all()}
+ else if(t=q('[data-c]')){const {c,k}=t.dataset;ST[c]=ST[c].includes(k)?ST[c].filter(z=>z!==k):[...ST[c],k];({ycol:yr,pcol:peerT,icol:inp})[c]();const n=document.querySelector(`[data-c="${c}"][data-k="${k}"]`);n&&n.focus()}
+ else if(q('#again')){draw();all()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();$('#menu').hidden=true}if(e.key==='Enter'&&e.target.matches('[data-x],th[data-go]')){e.preventDefault();e.target.dataset.x?open(e.target):e.target.click()}});
+document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-t]'),p=$('#tip');if(!t){p.hidden=true;return}p.textContent=t.dataset.t+'\nClick for the calculation';p.hidden=false;p.style.left=Math.min(e.clientX+14,innerWidth-290)+'px';p.style.top=e.clientY+16+'px'});
+function all(){if(!sc(by[ST.u]))ST.m='2x';$('#pm').value=$('#pm2').value=ST.pm;$(ST.tab==='cmp'?'#pickB':'#pickA').append($('#pick'));$('#again').hidden=ST.pm!=='random';frame();({risk(){ver();peerT()},act,cmp,sure(){tor();lim()},num(){yr();inp();dlT()}})[ST.tab]()}
+$('#u').addEventListener('change',e=>{ST.u=e.target.value;draw();all()});$('#pm2').innerHTML=$('#pm').innerHTML;for(const k of ['#pm','#pm2'])$(k).addEventListener('change',e=>{ST.pm=e.target.value;draw();all()});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(all,120)});
+addEventListener('beforeprint',()=>{for(const k in TABS)$('#p-'+k).hidden=false;ver();act();cmp();tor();lim();yr();inp()});addEventListener('afterprint',all);
+if(DATA.bullets.length){$('#sb').hidden=false;$('#bul').innerHTML=DATA.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}
+draw();all();
+</script></body></html>

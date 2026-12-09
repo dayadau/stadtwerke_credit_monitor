@@ -1,0 +1,22 @@
+PROMPT: extract_v1
+Used: 2026-11-30, feasibility check (Osnabrück, Osterholz, MVV, Köln)
+Tool: Claude + web page reader
+
+This is a German annual report (Jahresabschluss / Konzernabschluss + Lagebericht).
+Quote VERBATIM (exact label text and exact number as printed, with the unit
+header like € or T€) the following, each with the printed page number where it
+appears. Do not round or compute anything.
+
+1. Eigenkapital total (both years shown)
+2. Bilanzsumme on Aktiva side and on Passiva side (both years)
+3. Cashflow aus laufender Geschäftstätigkeit (Kapitalflussrechnung, both years)
+   - state if there is no Kapitalflussrechnung
+4. Auszahlungen für Investitionen in das Sachanlagevermögen / immaterielle (both years)
+5. Jahresüberschuss / Konzernjahresüberschuss (both years)
+6. Any mention of Verlustübernahme / Verlustausgleich for ÖPNV, Verkehr or Bäder
+   (amounts and who bears it)
+7. Planned investments for future years from Prognosebericht (amount, years)
+8. Any equity ratio (Eigenkapitalquote) stated in the Lagebericht
+
+Also say whether this is Konzern or Einzelabschluss and the fiscal year.
+If something isn't found, say NOT FOUND.

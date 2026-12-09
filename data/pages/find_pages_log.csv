@@ -1,0 +1,169 @@
+utility_id,group,pages,best_score,candidates,flag,fields
+r02,balance_sheet,1 2 3 5 6 7 34 35 36 37 38,16.0,17,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r02,income_statement,3 4 5 7 8,10.0,9,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r02,cash_flow,20 26,8.95,2,,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r02,fixed_asset_schedule,15 16 17 18 19,8.0,5,,h_dep_schedule h_additions_ppe h_additions_intangible
+r02,liabilities_schedule,11 12 13,7.0,2,,h_bank_debt_maturity
+r02,equity_statement,18 19 39,3.0,3,,h_equity_other_movements owner_equity_injection
+r02,profit_appropriation,20 26 42,4.0,8,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r02,querverbund,41,2.0,1,,city_loss_compensation
+r02,grant_notes,6 9,1.0,6,,grant_release special_item_grants grants_received
+r02,interest_notes,4 7,1.0,5,,h_interest_unwinding
+r02,equity_ratio,,0.0,0,no candidate page,stated_equity_ratio_pct
+r02,forecast,28,2.0,1,,planned_capex_next_year
+r05,balance_sheet,2 3 7 8 9 18 19 25 26,12.0,8,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r05,income_statement,3 4 10 26,9.0,4,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r05,cash_flow,19,8.0,1,,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r05,fixed_asset_schedule,16 17 18,9.0,2,,h_dep_schedule h_additions_ppe h_additions_intangible
+r05,liabilities_schedule,9 10,6.0,1,,h_bank_debt_maturity
+r05,equity_statement,8 9 19,3.4,3,,h_equity_other_movements owner_equity_injection
+r05,profit_appropriation,4 14 19,4.0,5,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r05,querverbund,20 21 23,3.0,4,,city_loss_compensation
+r05,grant_notes,7 10,2.0,3,,grant_release special_item_grants grants_received
+r05,interest_notes,4,1.0,1,,h_interest_unwinding
+r05,equity_ratio,25,1.0,1,,stated_equity_ratio_pct
+r05,forecast,20 28 29,1.0,3,,planned_capex_next_year
+r06,balance_sheet,2 4 5 6 12 13 14 17,11.5,7,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r06,income_statement,6 14 17,11.0,3,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r06,cash_flow,2,3.85,1,,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r06,fixed_asset_schedule,10 11 12,9.0,2,,h_dep_schedule h_additions_ppe h_additions_intangible
+r06,liabilities_schedule,8,6.15,1,,h_bank_debt_maturity
+r06,equity_statement,,0.0,0,no candidate page,h_equity_other_movements owner_equity_injection
+r06,profit_appropriation,10 18,3.0,2,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r06,querverbund,,0.0,0,no candidate page,city_loss_compensation
+r06,grant_notes,5 7,1.0,6,,grant_release special_item_grants grants_received
+r06,interest_notes,6,1.0,1,,h_interest_unwinding
+r06,equity_ratio,3,1.0,1,,stated_equity_ratio_pct
+r06,forecast,3,1.0,1,,planned_capex_next_year
+r08,balance_sheet,7 8 9 26 27 28 29 30 31,15.0,14,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r08,income_statement,9 10 31 32 33 34,10.0,8,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r08,cash_flow,,0.0,0,no candidate page,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r08,fixed_asset_schedule,14 15 33 34 35,8.0,6,,h_dep_schedule h_additions_ppe h_additions_intangible
+r08,liabilities_schedule,8 9 11 12,6.0,8,,h_bank_debt_maturity
+r08,equity_statement,,0.0,0,no candidate page,h_equity_other_movements owner_equity_injection
+r08,profit_appropriation,13,2.0,1,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r08,querverbund,,0.0,0,no candidate page,city_loss_compensation
+r08,grant_notes,8 10,2.0,9,,grant_release special_item_grants grants_received
+r08,interest_notes,11,1.0,1,,h_interest_unwinding
+r08,equity_ratio,,0.0,0,no candidate page,stated_equity_ratio_pct
+r08,forecast,4 5 6,1.0,4,,planned_capex_next_year
+r11,balance_sheet,6 7 8 17 18 20 21 22 24 25 26,13.0,11,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r11,income_statement,8 22 23 26,9.0,7,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r11,cash_flow,,0.0,0,no candidate page,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r11,fixed_asset_schedule,14 15 16 17,9.0,3,,h_dep_schedule h_additions_ppe h_additions_intangible
+r11,liabilities_schedule,10 11 24 25,7.6,4,,h_bank_debt_maturity
+r11,equity_statement,,0.0,0,no candidate page,h_equity_other_movements owner_equity_injection
+r11,profit_appropriation,14 19 23,3.0,4,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r11,querverbund,,0.0,0,no candidate page,city_loss_compensation
+r11,grant_notes,9 10,1.0,4,,grant_release special_item_grants grants_received
+r11,interest_notes,11,1.0,1,,h_interest_unwinding
+r11,equity_ratio,2 4,1.0,2,,stated_equity_ratio_pct
+r11,forecast,2 5,2.0,2,,planned_capex_next_year
+r12,balance_sheet,10 11 21 22 24 25 26 27 28,13.0,8,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r12,income_statement,11 12 25 26 28,10.0,6,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r12,cash_flow,,0.0,0,no candidate page,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r12,fixed_asset_schedule,18 19 20 21,8.0,4,,h_dep_schedule h_additions_ppe h_additions_intangible
+r12,liabilities_schedule,15 16 30,8.0,2,,h_bank_debt_maturity
+r12,equity_statement,,0.0,0,no candidate page,h_equity_other_movements owner_equity_injection
+r12,profit_appropriation,1 12 23,2.0,5,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r12,querverbund,,0.0,0,no candidate page,city_loss_compensation
+r12,grant_notes,13 16,2.0,8,,grant_release special_item_grants grants_received
+r12,interest_notes,12 23,1.0,4,,h_interest_unwinding
+r12,equity_ratio,4,1.0,1,,stated_equity_ratio_pct
+r12,forecast,2 6 7,2.0,4,,planned_capex_next_year
+r14,balance_sheet,2 3 5 6 7 18 19,12.0,5,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r14,income_statement,3 4 5 19 20,8.0,4,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r14,cash_flow,24,4.3,1,,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r14,fixed_asset_schedule,11 12 13,9.0,3,,h_dep_schedule h_additions_ppe h_additions_intangible
+r14,liabilities_schedule,7 8,7.0,1,,h_bank_debt_maturity
+r14,equity_statement,,0.0,0,no candidate page,h_equity_other_movements owner_equity_injection
+r14,profit_appropriation,6 10 20,3.0,6,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r14,querverbund,22,3.0,1,,city_loss_compensation
+r14,grant_notes,1 6,2.0,12,,grant_release special_item_grants grants_received
+r14,interest_notes,7 20,1.0,2,,h_interest_unwinding
+r14,equity_ratio,26,1.0,1,,stated_equity_ratio_pct
+r14,forecast,24 25,2.0,2,,planned_capex_next_year
+r15,balance_sheet,3 7 8 19 20 23 24,14.0,10,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r15,income_statement,15 16 17 18 20,8.75,7,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r15,cash_flow,3,3.8,1,,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r15,fixed_asset_schedule,,0.0,0,no candidate page,h_dep_schedule h_additions_ppe h_additions_intangible
+r15,liabilities_schedule,,0.0,0,no candidate page,h_bank_debt_maturity
+r15,equity_statement,,0.0,0,no candidate page,h_equity_other_movements owner_equity_injection
+r15,profit_appropriation,13 26,2.0,2,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r15,querverbund,2,3.0,1,,city_loss_compensation
+r15,grant_notes,11 17,1.0,5,,grant_release special_item_grants grants_received
+r15,interest_notes,,0.0,0,no candidate page,h_interest_unwinding
+r15,equity_ratio,,0.0,0,no candidate page,stated_equity_ratio_pct
+r15,forecast,4,2.0,1,,planned_capex_next_year
+r16,balance_sheet,4 5 10 11 12 22 23 24 28 29,12.0,10,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r16,income_statement,11 12 13 23 24 25,8.5,9,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r16,cash_flow,,0.0,0,no candidate page,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r16,fixed_asset_schedule,25 26 27 30 31 32 35 36,10.5,11,,h_dep_schedule h_additions_ppe h_additions_intangible
+r16,liabilities_schedule,16 17 41 42 43,4.85,3,,h_bank_debt_maturity
+r16,equity_statement,,0.0,0,no candidate page,h_equity_other_movements owner_equity_injection
+r16,profit_appropriation,13 18 47,3.0,5,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r16,querverbund,,0.0,0,no candidate page,city_loss_compensation
+r16,grant_notes,5 14,1.0,6,,grant_release special_item_grants grants_received
+r16,interest_notes,12 13,1.0,9,,h_interest_unwinding
+r16,equity_ratio,4 5,1.0,2,,stated_equity_ratio_pct
+r16,forecast,2 8,1.0,2,,planned_capex_next_year
+r17,balance_sheet,8 9 10 11 12 20 21,10.3,6,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r17,income_statement,9 10 21 22 23,10.8,6,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r17,cash_flow,4,6.05,1,,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r17,fixed_asset_schedule,14 15 16,9.0,3,,h_dep_schedule h_additions_ppe h_additions_intangible
+r17,liabilities_schedule,11 12,6.6,2,,h_bank_debt_maturity
+r17,equity_statement,,0.0,0,no candidate page,h_equity_other_movements owner_equity_injection
+r17,profit_appropriation,5 10 19,2.0,6,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r17,querverbund,,0.0,0,no candidate page,city_loss_compensation
+r17,grant_notes,,0.0,0,no candidate page,grant_release special_item_grants grants_received
+r17,interest_notes,,0.0,0,no candidate page,h_interest_unwinding
+r17,equity_ratio,7,1.0,1,,stated_equity_ratio_pct
+r17,forecast,2 5 6,2.0,5,,planned_capex_next_year
+r22,balance_sheet,9 10 11 12 13 14 15 16 17,14.0,8,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r22,income_statement,3 10 11,8.4,2,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r22,cash_flow,4 12 13,7.05,2,,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r22,fixed_asset_schedule,19 20 21 22,10.0,4,,h_dep_schedule h_additions_ppe h_additions_intangible
+r22,liabilities_schedule,16 17 18,6.95,2,,h_bank_debt_maturity
+r22,equity_statement,16 17 23,2.95,2,,h_equity_other_movements owner_equity_injection
+r22,profit_appropriation,11 13 16,3.0,6,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r22,querverbund,,0.0,0,no candidate page,city_loss_compensation
+r22,grant_notes,14,1.0,1,,grant_release special_item_grants grants_received
+r22,interest_notes,10,1.0,1,,h_interest_unwinding
+r22,equity_ratio,4,1.0,1,,stated_equity_ratio_pct
+r22,forecast,6,1.0,1,,planned_capex_next_year
+r31,balance_sheet,2 3 6 7 14 15 21,8.0,5,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r31,income_statement,3 4 20,6.0,3,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r31,cash_flow,14 15 21,6.5,3,,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r31,fixed_asset_schedule,10 11 12 13,7.0,4,,h_dep_schedule h_additions_ppe h_additions_intangible
+r31,liabilities_schedule,7 8,4.55,3,,h_bank_debt_maturity
+r31,equity_statement,13 14 28,4.0,3,,h_equity_other_movements owner_equity_injection
+r31,profit_appropriation,3 10 14,3.0,11,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r31,querverbund,,0.0,0,no candidate page,city_loss_compensation
+r31,grant_notes,3 6,2.0,2,,grant_release special_item_grants grants_received
+r31,interest_notes,6 9,1.0,2,,h_interest_unwinding
+r31,equity_ratio,21,1.0,1,,stated_equity_ratio_pct
+r31,forecast,21,2.0,1,,planned_capex_next_year
+r37,balance_sheet,2 3 4 5,10.25,4,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r37,income_statement,6 7,6.6,2,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r37,cash_flow,,0.0,0,no candidate page,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r37,fixed_asset_schedule,,0.0,0,no candidate page,h_dep_schedule h_additions_ppe h_additions_intangible
+r37,liabilities_schedule,5,4.15,1,,h_bank_debt_maturity
+r37,equity_statement,,0.0,0,no candidate page,h_equity_other_movements owner_equity_injection
+r37,profit_appropriation,7,1.0,1,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r37,querverbund,,0.0,0,no candidate page,city_loss_compensation
+r37,grant_notes,,0.0,0,no candidate page,grant_release special_item_grants grants_received
+r37,interest_notes,,0.0,0,no candidate page,h_interest_unwinding
+r37,equity_ratio,,0.0,0,no candidate page,stated_equity_ratio_pct
+r37,forecast,2,1.0,1,,planned_capex_next_year
+r50,balance_sheet,5 8 9 16 17 18 19 20,14.0,7,,total_assets equity special_item_grants bank_debt cash h_total_passiva h_asset_groups h_equity_parts h_capital_reserve h_provisions h_liabilities_total
+r50,income_statement,9 17 18 19 20,7.4,5,,depreciation interest_expense net_profit h_profit_transferred h_loss_absorption_income
+r50,cash_flow,,0.0,0,no candidate page,capex_ppe capex_intangible grants_received owner_equity_injection h_cash_fund_end h_dep_cf h_interest_paid h_dividend_paid
+r50,fixed_asset_schedule,10 14 15 16,9.0,3,,h_dep_schedule h_additions_ppe h_additions_intangible
+r50,liabilities_schedule,,0.0,0,no candidate page,h_bank_debt_maturity
+r50,equity_statement,,0.0,0,no candidate page,h_equity_other_movements owner_equity_injection
+r50,profit_appropriation,14 21 24,2.0,3,,h_appropriation h_retention_quote h_profit_transferred h_dividend_paid
+r50,querverbund,,0.0,0,no candidate page,city_loss_compensation
+r50,grant_notes,8 10,1.0,4,,grant_release special_item_grants grants_received
+r50,interest_notes,,0.0,0,no candidate page,h_interest_unwinding
+r50,equity_ratio,5,1.0,1,,stated_equity_ratio_pct
+r50,forecast,7,1.0,1,,planned_capex_next_year

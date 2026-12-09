@@ -1,0 +1,433 @@
+{
+  "utility_id": "r15",
+  "report_file": "data/sampling/checklist/r15_JA_2025.pdf",
+  "prompt_version": "v2.1",
+  "metadata": {
+    "fiscal_year": "2025",
+    "entity_type": "single",
+    "accounting_standard": "HGB",
+    "pl_layout": "GKV",
+    "has_cash_flow_statement": "n",
+    "has_profit_transfer_agreement": {
+      "answer": "n",
+      "quote": null,
+      "page_pdf": null,
+      "page_printed": null
+    }
+  },
+  "core": {
+    "total_assets": {
+      "status": "found",
+      "value_current": "28.241.902,26",
+      "value_prior": "32.247.350,48",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "Summe Aktiva",
+      "note": ""
+    },
+    "equity": {
+      "status": "found",
+      "value_current": "15.386.945,57",
+      "value_prior": "16.127.302,44",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "A. Eigenkapital",
+      "note": ""
+    },
+    "special_item_grants": {
+      "status": "found",
+      "value_current": "2.957.397,00",
+      "value_prior": "2.758.470,00",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "B. Sonstige Sonderposten",
+      "note": "Sub-line I. Sonderposten für Investitionszulagen und für Zuschüsse Dritter 2.957.397,00 € (Vorjahr 2.758.470,00 €). No separate free CO2 allowance line found."
+    },
+    "bank_debt": {
+      "status": "found",
+      "value_current": "3.371.177,67",
+      "value_prior": "3.907.487,84",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "1. Verbindlichkeiten gegenüber Kreditinstituten",
+      "note": "Verbindlichkeiten gegenüber Gesellschaftern 285.842,27 € (label: 3. Verbindlichkeiten gegenüber Gesellschaftern) not included"
+    },
+    "cash": {
+      "status": "found",
+      "value_current": "4.103.325,10",
+      "value_prior": "7.978.844,08",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "III. Kassenbestand, Bundesbankguthaben, Guthaben bei Kreditinstituten und Schecks",
+      "note": ""
+    },
+    "depreciation": {
+      "status": "found",
+      "value_current": "1,2",
+      "value_prior": "1,2",
+      "unit": "Mio. €",
+      "page_pdf": 4,
+      "page_printed": "4",
+      "label": "Die Abschreibungen beziffern sich auf",
+      "note": "Only the rounded figure from the Lagebericht (Vorjahr: 1,2 Mio. €). The GuV line for Abschreibungen is not on the input pages; value not calculated."
+    },
+    "interest_expense": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "P&L line 'Zinsen und ähnliche Aufwendungen' not on the input pages (only segment statements, not used)"
+    },
+    "net_profit": {
+      "status": "found",
+      "value_current": "740.356,87",
+      "value_prior": "-158.975,46",
+      "unit": "€",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "Jahresfehlbetrag",
+      "note": "Copied as printed in the P&L (current year printed without minus sign, prior year printed as -158.975,46). Bilanz p. 8 shows the same values under 'V. Jahresfehlbetrag'."
+    },
+    "capex_ppe": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung on the pages. Lagebericht cash flow table shows only the total 'Investitionstätigkeit' -2.089 (T€); no split."
+    },
+    "capex_intangible": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung on the pages"
+    },
+    "grants_received": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung on the pages"
+    },
+    "owner_equity_injection": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No capital injection line on the pages"
+    },
+    "city_loss_compensation": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No loss compensation amount for buses, transport or pools printed on the pages",
+      "qv_direction": null,
+      "quote": null
+    },
+    "stated_equity_ratio_pct": {
+      "status": "found",
+      "value_current": "54,5",
+      "value_prior": null,
+      "unit": "%",
+      "page_pdf": 3,
+      "page_printed": "3",
+      "label": "Eigenkapital der Gesellschaft ohne die eigenkapitalähnlichen Investitionszuschüsse (Bilanzaufbau)",
+      "note": "No line printed as 'Eigenkapitalquote'; the ratio is stated in a sentence of the Lagebericht. Prior-year ratio not printed.",
+      "quote": "Das Eigenkapital der Gesellschaft beträgt ohne die eigenkapitalähnlichen Investitionszuschüsse 54,5% der Bilanzsumme."
+    },
+    "planned_capex_next_year": {
+      "status": "found",
+      "value_current": "4.669",
+      "value_prior": null,
+      "unit": "T€",
+      "page_pdf": 4,
+      "page_printed": "4",
+      "label": "Die Gesamtinvestitionen betragen voraussichtlich",
+      "note": "",
+      "period_text": "Wirtschaftsplan 2026"
+    },
+    "grant_release": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Auflösung of Sonderposten amount printed. Only a general statement on p. 11 that Baukostenzuschüsse are released via sonstige Erträge over the depreciation period."
+    }
+  },
+  "helpers": {
+    "h_total_passiva": {
+      "status": "found",
+      "value_current": "28.241.902,26",
+      "value_prior": "32.247.350,48",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "Summe Passiva",
+      "note": ""
+    },
+    "h_asset_groups": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "9.084.991,98",
+          "value_prior": "13.947.630,88",
+          "unit": "€",
+          "page_pdf": 7,
+          "page_printed": "7",
+          "label": "B. Umlaufvermögen",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "28.386,97",
+          "value_prior": "35.773,97",
+          "unit": "€",
+          "page_pdf": 7,
+          "page_printed": "7",
+          "label": "C. Rechnungsabgrenzungsposten",
+          "note": ""
+        }
+      ]
+    },
+    "h_equity_parts": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "2.050.000,00",
+          "value_prior": "2.050.000,00",
+          "unit": "€",
+          "page_pdf": 7,
+          "page_printed": "7",
+          "label": "I. Gezeichnetes Kapital / Kapitalkonto / Kapitalanteile",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "5.790.994,48",
+          "value_prior": "5.790.994,48",
+          "unit": "€",
+          "page_pdf": 7,
+          "page_printed": "7",
+          "label": "II. Kapitalrücklage",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "8.286.307,96",
+          "value_prior": "8.127.332,50",
+          "unit": "€",
+          "page_pdf": 7,
+          "page_printed": "7",
+          "label": "III. Gewinnrücklagen/Ergebnisrücklagen",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "0,00",
+          "value_prior": "0,00",
+          "unit": "€",
+          "page_pdf": 7,
+          "page_printed": "7",
+          "label": "IV. Gewinn-/Verlustvortrag",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "740.356,87",
+          "value_prior": "-158.975,46",
+          "unit": "€",
+          "page_pdf": 8,
+          "page_printed": "8",
+          "label": "V. Jahresfehlbetrag",
+          "note": ""
+        }
+      ]
+    },
+    "h_capital_reserve": {
+      "status": "found",
+      "value_current": "5.790.994,48",
+      "value_prior": "5.790.994,48",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "II. Kapitalrücklage",
+      "note": ""
+    },
+    "h_provisions": {
+      "status": "found",
+      "value_current": "1.118.306,94",
+      "value_prior": "1.244.023,98",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "C. Rückstellungen",
+      "note": ""
+    },
+    "h_liabilities_total": {
+      "status": "found",
+      "value_current": "8.045.542,63",
+      "value_prior": "11.441.182,68",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "D. Verbindlichkeiten",
+      "note": ""
+    },
+    "h_bank_debt_maturity": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "Verbindlichkeitenspiegel (p. 13) shows only the row 'Sonstige Verbindlichkeiten' and 'SUMME'; no bank-debt row"
+    },
+    "h_cash_fund_end": {
+      "status": "found",
+      "value_current": "4.103",
+      "value_prior": "7.979",
+      "unit": "T€",
+      "page_pdf": 3,
+      "page_printed": "3",
+      "label": "Stand am Jahresende",
+      "note": "From the Finanzlage table in the Lagebericht (Finanzmittelfonds), not from a Kapitalflussrechnung"
+    },
+    "h_dep_schedule": {
+      "status": "not_present",
+      "items": []
+    },
+    "h_dep_cf": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung on the pages"
+    },
+    "h_interest_paid": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung on the pages"
+    },
+    "h_interest_unwinding": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "Only Zinserträge aus der Abzinsungsverpflichtung of 5 T€ are printed (Lagebericht p. 3); no Aufzinsung expense amount in the notes on the pages"
+    },
+    "h_profit_transferred": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Gewinnabführung line"
+    },
+    "h_loss_absorption_income": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Ertrag aus Verlustübernahme line"
+    },
+    "h_dividend_paid": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No payout to shareholders printed"
+    },
+    "h_appropriation": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No payout. The 2025 Jahresfehlbetrag of 740.356,87 € is to be offset against the Kapitalrücklage (also Anhang p. 13, Ergebnisverwendungsvorschlag).",
+      "quote": "Die Gesellschafterversammlung beschließt, den Jahresfehlbetrag 2025 in Höhe von 740.356,87 € mit der Kapitalrücklage zu verrechnen."
+    },
+    "h_retention_quote": {
+      "answer": "y",
+      "quote": "Dieser wurde im Berichtsjahr auf der Grundlage des Beschlusses der Gesellschafterversammlung vom 1. August 2025 in die Gewinnrücklage eingestellt.",
+      "page_pdf": 4,
+      "page_printed": "4"
+    },
+    "h_equity_other_movements": {
+      "answer": null,
+      "quote": null,
+      "page_pdf": null,
+      "page_printed": null
+    },
+    "h_additions_ppe": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Anlagenspiegel on the pages. Lagebericht gives only total investments 2.021 T€ (Vorjahr 1.804 T€), p. 3."
+    },
+    "h_additions_intangible": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Anlagenspiegel on the pages"
+    }
+  }
+}

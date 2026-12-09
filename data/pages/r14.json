@@ -1,0 +1,460 @@
+{
+ "utility_id": "r14",
+ "report_file": "data/sampling/checklist/r14_JA_2025.pdf",
+ "pdf_sha256": "ebf34f6f035f97d9dc5c2b2c4678c5b1974a701c62b644ff8c4998c8f30f814f",
+ "extractor": "pdfplumber 0.11.10",
+ "n_pages_total": 26,
+ "n_pages_empty": 0,
+ "warning": "",
+ "n_pages_selected": 19,
+ "groups": {
+  "balance_sheet": {
+   "pages": [
+    2,
+    3,
+    5,
+    6,
+    7,
+    18,
+    19
+   ],
+   "best_score": 12.0,
+   "candidates": 5
+  },
+  "income_statement": {
+   "pages": [
+    3,
+    4,
+    5,
+    19,
+    20
+   ],
+   "best_score": 8.0,
+   "candidates": 4
+  },
+  "cash_flow": {
+   "pages": [
+    24
+   ],
+   "best_score": 4.3,
+   "candidates": 1
+  },
+  "fixed_asset_schedule": {
+   "pages": [
+    11,
+    12,
+    13
+   ],
+   "best_score": 9.0,
+   "candidates": 3
+  },
+  "liabilities_schedule": {
+   "pages": [
+    7,
+    8
+   ],
+   "best_score": 7.0,
+   "candidates": 1
+  },
+  "equity_statement": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "profit_appropriation": {
+   "pages": [
+    6,
+    10,
+    20
+   ],
+   "best_score": 3.0,
+   "candidates": 6
+  },
+  "querverbund": {
+   "pages": [
+    22
+   ],
+   "best_score": 3.0,
+   "candidates": 1
+  },
+  "grant_notes": {
+   "pages": [
+    1,
+    6
+   ],
+   "best_score": 2.0,
+   "candidates": 12
+  },
+  "interest_notes": {
+   "pages": [
+    7,
+    20
+   ],
+   "best_score": 1.0,
+   "candidates": 2
+  },
+  "equity_ratio": {
+   "pages": [
+    26
+   ],
+   "best_score": 1.0,
+   "candidates": 1
+  },
+  "forecast": {
+   "pages": [
+    24,
+    25
+   ],
+   "best_score": 2.0,
+   "candidates": 2
+  }
+ },
+ "pages": [
+  {
+   "page_pdf": 1,
+   "groups": {
+    "grant_notes": {
+     "score": 1.0,
+     "hits": [
+      "baukostenzuschuesse"
+     ]
+    }
+   },
+   "text": "Stadtwerke Speyer GmbH\n\n                                                          Speyer\n\n                   Jahres- und Tätigkeitsabschluss nach EnWG zum Geschäftsjahr vom 01.01.2025 bis zum 31.12.2025\n\n                                      Bilanz der Stadtwerke Speyer GmbH, zum 31. Dezember 2025\n\n                                           für die Tätigkeitsbereiche nach § 6 Abs. 3 EnWG\n\n        Aktivseite\n                                                      Elektrizitätsverteilung       Gasverteilung\n                                                      31.12.2025     Vorjahr      31.12.2025     Vorjahr\n                                                          €             €             €             €\n        A. Anlagevermögen\n        1. Immaterielle Vermögensgegenstände\n        1. Entgeltlich erworbene Konzessionen und ähnliche Rechte 156.882,73 158.960,17 104.574,38 111.271,66\n        2. Baukostenzuschüsse                         731.398,50       0,00          0,00          0,00\n        3. Geleistete Anzahlungen                        0,00          0,00          0,00          0,00\n                                                      888.281,23    158.960,17    104.574,38    111.271,66\n        II. Sachanlagen\n        1. Grundstücke und Bauten                     1.830.476,76  1.887.806,93  996.905,11   1.023.596,20\n        2. Technische Anlagen und Maschinen\n        a) Erzeugungs-, Gewinnungs- und Bezugsanlagen  73.478,31     88.609,40    192.346,11    202.372,54\n        b) Verteilungsanlagen                        11.126.320,97 10.232.638,81 10.912.875,25 8.375.086,01\n        3. Andere Anlagen, Betriebs- und Geschäftsausstattung 943.296,44 855.151,12 644.744,99  610.861,30\n        4. Geleistete Anzahlungen und Anlagen im Bau  1.763.928,81  463.824,46    245.933,14    369.100,42\n                                                     15.737.501,29 13.528.030,73 12.992.804,60 10.581.016,47\n        III. Finanzanlagen\n        1. Anteile an verbundenen Unternehmen            0,00          0,00          0,00          0,00\n        2. Beteiligungen                                 0,00          0,00          0,00          0,00\n        3. Genossenschaftsanteile                        0,00          0,00          0,00          0,00\n\n                                                      – Seite 1 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 2,
+   "groups": {
+    "balance_sheet": {
+     "score": 8.0,
+     "hits": [
+      "umlaufvermoegen",
+      "eigenkapital",
+      "rueckstellungen",
+      "kassenbestand",
+      "guthaben bei kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ]
+    }
+   },
+   "text": "Elektrizitätsverteilung       Gasverteilung\n                                                      31.12.2025     Vorjahr      31.12.2025     Vorjahr\n                                                          €             €             €             €\n        4. Ausleihungen an Unternehmen, mit denen ein Beteiligungsverhältnis besteht 0,00 0,00 0,00 0,00\n        5. Sonstige Ausleihungen                      709.163,55    625.500,00    212.749,07    220.500,00\n                                                      709.163,55    625.500,00    212.749,07    220.500,00\n                                                     17.334.946,07 14.312.490,90 13.310.128,05 10.912.788,13\n        B. Umlaufvermögen\n        I. Vorräte\n        1. Roh-, Hilfs- und Betriebsstoffe            755.232,30    674.894,37    234.094,53    242.682,72\n        2. Unfertige Leistungen                          0,00          0,00          0,00          0,00\n        3. geleistete Anzahlungen                        0,00          0,00          0,00          0,00\n                                                      755.232,30    674.894,37    234.094,53    242.682,72\n        II. Forderungen und sonstige Vermögensgegenstände\n        1. Forderungen aus Lieferungen und Leistungen 10.924.513,67 6.780.206,19 1.538.148,02  1.259.927,45\n        2. Forderungen gegen verbundene Unternehmen      0,00          0,00          0,00          0,00\n        3. Forderungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis besteht 0,00 63.270,52 0,00 0,00\n        4. Forderungen an den Gesellschafter             0,00       328.312,40       0,00          0,00\n        5. Forderungen gegen sonstige Aktivitäten      45.746,52     61.142,09      673,80        585,79\n        6. Sonstige Vermögensgegenstände               11.070,96     9.316,76      25.175,02     23.290,57\n                                                     10.981.331,15  7.242.247,97 1.563.996,84  1.283.803,81\n        III. Kassenbestand, Guthaben bei Kreditinstituten 5.490.079,39 9.208.267,40 10.359.990,56 13.358.121,49\n                                                     17.226.642,84 17.125.409,73 12.158.081,93 14.884.608,01\n        C. Rechnungsabgrenzungsposten                 108.383,04     91.248,50     79.191,02     65.774,08\n                                                     34.669.971,94 31.529.149,12 25.547.401,00 25.863.170,24\n        Passivseite\n                                                      Elektrizitätsverteilung       Gasverteilung\n                                                      31.12.2025     Vorjahr      31.12.2025     Vorjahr\n                                                          €             €             €             €\n        A. Eigenkapital                              19.462.583,41 20.663.485,24 21.742.586,39 22.548.456,57\n        B. Empfangene Ertragszuschüsse                2.358.155,48  1.027.068,61  533.553,96    512.551,28\n        C. Rückstellungen\n        1. Rückstellungen für Pensionen                99.287,92    100.186,19     70.544,00     69.997,54\n\n                                                      – Seite 2 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 3,
+   "groups": {
+    "balance_sheet": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 2
+    },
+    "income_statement": {
+     "score": 6.0,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "umsatzerloese",
+      "materialaufwand",
+      "sonstige betriebliche ertraege"
+     ]
+    }
+   },
+   "text": "Elektrizitätsverteilung       Gasverteilung\n                                                      31.12.2025     Vorjahr      31.12.2025     Vorjahr\n        2. Steuerrückstellungen                       115.788,44       0,00          0,00          0,00\n        3. Sonstige Rückstellungen                    3.768.376,63  1.973.653,57 2.127.693,05  1.696.403,78\n                                                      3.983.452,99  2.073.839,77 2.198.237,05  1.766.401,32\n        D. Verbindlichkeiten\n        1. Verbindlichkeiten gegenüber Kreditinstituten  0,00          0,00          0,00          0,00\n        2. Erhaltene Anzahlungen                      1.258.450,77  157.140,82     96.037,31      223,51\n        3. Verbindlichkeiten aus Lieferungen und Leistungen 2.683.325,01 2.950.393,56 547.296,27 547.606,03\n        4. Verbindlichkeiten gegenüber verbundenen Unternehmen 0,00    0,00          0,00          0,00\n        5. Verbindlichkeiten gegenüber Unternehmen, mit denen ein Beteiligungsverhältnis besteht 9.929,41 0,00 0,00 0,00\n        6. Verbindlichkeiten gegenüber sonstigen Aktivitäten 338.355,75 407.856,08 119.048,08   131.982,86\n        7. Verbindlichkeiten gegenüber dem Gesellschafter 79.037,66    0,00       178.169,41     52.490,91\n        8. Sonstige Verbindlichkeiten                 4.496.681,45  4.249.365,05  132.472,52    303.457,77\n                                                      8.865.780,05  7.764.755,51 1.073.023,59  1.035.761,08\n        F. Rechnungsabgrenzungsposten                    0,00          0,00          0,00          0,00\n                                                     34.669.971,94 31.529.149,12 25.547.401,00 25.863.170,24\n                                  Gewinn- und Verlustrechnung für das Geschäftsjahr 2025 (01.01. - 31.12.)\n\n                                             für die Tätigkeitsbereiche nach § 6b EnWG\n\n                                                      Elektrizitätsverteilung       Gasverteilung\n                                                         2025        Vorjahr         2025        Vorjahr\n                                                          €             €             €             €\n        1. Umsatzerlöse                              35.805.102,39 31.025.314,11 10.668.967,37 9.551.058,97\n        abzüglich Stromsteuer                            0,00          0,00          0,00          0,00\n        abzüglich Energiesteuer (Erdgassteuer)           0,00         486,02         0,00        1.006,01\n                                                     35.805.102,39 31.025.800,14 10.668.967,37 9.552.064,98\n        2. Verminderung (-) / Erhöhung (+) des Bestandes an unfertigen Leistungen 0,00 0,00 0,00   0,00\n        3. Andere aktivierte Eigenleistungen          523.584,59    316.174,10    226.489,84    308.632,76\n        4. Sonstige betriebliche Erträge               41.209,38     47.811,50     30.077,95     27.347,25\n        5. Materialaufwand\n\n                                                      – Seite 3 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 4,
+   "groups": {
+    "income_statement": {
+     "score": 8.0,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "personalaufwand",
+      "abschreibungen auf immaterielle vermoegensgegenstaende",
+      "zinsen und aehnliche aufwendungen",
+      "steuern vom einkommen",
+      "jahresueberschuss"
+     ]
+    }
+   },
+   "text": "Elektrizitätsverteilung       Gasverteilung\n                                                         2025        Vorjahr         2025        Vorjahr\n                                                          €             €             €             €\n        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren 27.273.547,32 22.483.717,88 5.381.273,47 5.232.897,23\n        b) Aufwendungen für bezogene Leistungen       394.663,27    388.817,77   1.130.757,58   568.280,69\n                                                     27.668.210,59 22.872.535,65 6.512.031,05  5.801.177,92\n        6. Personalaufwand\n        a) Löhne und Gehälter                         3.697.179,10  3.136.134,59 2.288.164,78  2.023.520,24\n        b) Soziale Abgaben und Aufwendungen für Altersversorgung und für Unterstützung 1.272.609,91 1.097.165,66 718.765,31 637.876,99\n                                                      4.969.789,01  4.233.300,25 3.006.930,09  2.661.397,23\n        7. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sach- 1.262.625,92 1.190.791,87 796.511,60 678.487,19\n        anlagen\n        8. Sonstige betriebliche Aufwendungen         3.265.911,34  3.197.068,92 1.311.649,10  1.223.714,09\n        9. Erträge aus Genossenschaftsanteilen           0,00          0,00          0,00          0,00\n        10. Erträge aus Beteiligungen                    0,00          0,00          0,00          0,00\n        11. Erträge aus anderen Wertpapieren und Ausleihungen des Finanzanlagevermögens 49.419,05 50.358,59 14.825,71 17.752,31\n        12. Sonstige Zinsen und ähnliche Erträge       2.715,13      11.911,65     21.744,72     20.245,15\n        13. Zinsen und ähnliche Aufwendungen          199.661,48    166.601,49     29.363,50     4.265,70\n        14. Aufwendungen aus Verlustübernahmen           0,00          0,00          0,00          0,00\n        15. Steuern vom Einkommen und vom Ertrag       68.072,94       0,00        97.080,94       0,00\n        16. Ergebnis nach Steuern                    -1.012.240,74  -208.242,19   -791.460,69   -442.999,68\n        17. Sonstige Steuern                           24.689,78     18.180,30     14.409,48     10.235,77\n        18. Jahresüberschuss/-fehlbetrag             -1.036.930,52  -226.422,53   -805.870,18   -453.235,46\n                                              Anhang für das Geschäftsjahr 2025\n\n        Die Stadtwerke Speyer GmbH hat ihren Sitz in Speyer und ist im Registergericht Ludwigshafen unter HRB 52013 eingetragen.\n        Der Jahresabschluss der Gesellschaft wurde nach den Vorschriften des Handelsgesetzbuches für große Kapitalgesellschaften und den ergänzenden Vorschriften des Gesetzes betreffend die Gesellschaften mit beschränkter Haftung aufgestellt.\n        Für die Gliederung der Gewinn- und Verlustrechnung wurde das Gesamtkostenverfahren gemäß § 275 Abs. 2 HGB gewählt.\n        Soweit für Pflichtangaben Wahlrechte bestehen, diese in der Bilanz, der Gewinn- und Verlustrechnung oder im Anhang darzustellen, sind diese aus Gründen der Übersichtlichkeit überwiegend im Anhang dargestellt. Die Ausweisstetigkeit wurde gewahrt, ein grundlegender\n        Bewertungswechsel gegenüber dem Vorjahr fand nicht statt.\n        Bilanzierungs- und Bewertungsgrundsätze\n\n                                                      – Seite 4 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 5,
+   "groups": {
+    "balance_sheet": {
+     "score": 5.8,
+     "hits": [
+      "bilanz",
+      "anlagevermoegen",
+      "rueckstellungen",
+      "kassenbestand",
+      "guthaben bei kreditinstituten"
+     ]
+    },
+    "income_statement": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 4
+    }
+   },
+   "text": "Die ausschließlich erworbenen immateriellen Vermögensgegenstände und die Sachanlagen werden zu Anschaffungs- und Herstellungskosten, vermindert um planmäßige gleichbleibende Abschreibungen, angesetzt. Die Herstellungskosten für eigene Leistungen enthalten\n        Material- und Fertigungseinzel- und -gemeinkosten.\n        Das bewegliche Sachanlagevermögen wird grundsätzlich nach der linearen Methode abgeschrieben. Die Abschreibungen basieren auf den betriebsgewöhnlichen Nutzungsdauern. Sofern vor Wirksamkeit der durch das Bilanzrechtsmodernisierungsgesetz (BilMoG)\n        geänderten Vorschriften nach steuerlicher Zulässigkeit die degressive Methode angewendet worden war, wurde diese unter Beachtung der steuerlichen Höchstsätze beibehalten. Die Abschreibungen auf die Geschäftsgebäude und das im Jahr 2007 fertig gestellte Sport-\n        Kombibad erfolgen nach der linearen Methode gemäß § 7 Abs. 4 EStG.\n        Selbstständig nutzbare, bewegliche und abnutzbare Anlagegüter, mit Anschaffungskosten von bis zu 800 € (ohne Umsatzsteuer) wurden gemäß §§ 254, 279 Abs. 2 HGB a.F. und § 6 Abs. 2 EStG, ab dem Jahr 2014, im Jahr ihrer Anschaffung in voller Höhe abgeschrieben.\n        Für Anlagegüter die in den vorangegangenen Geschäftsjahren angeschafft worden sind, wurde ein Sammelposten gemäß §6 Abs. 2a EStG gebildet. Wirtschaftsgüter mit Anschaffungskosten von bis zu 250 Euro werden gemäß § 6 Abs. 2 EStG direkt als Betriebsausgaben\n        abgesetzt. Seit dem Geschäftsjahr 2021 werden erhobene Ertragszuschüsse passivisch ausgewiesen.\n        Unter den Finanzanlagen werden die Anteile an verbundenen Unternehmen, die Beteiligungen und die Genossenschaftsanteile mit den Anschaffungskosten bilanziert, soweit nicht ein niedrigerer Wert am Abschlussstichtag beizulegen war. Die sonstigen Ausleihungen\n        betreffen verzinsliche Darlehen, die zum Nennwert bilanziert werden.\n        Die Roh-, Hilfs- und Betriebsstoffe sind mit den fortgeschriebenen Durchschnittspreisen bewertet. Im Geschäftsjahr 2025 beliefen sich die Gängigkeitsabschläge auf insgesamt 28 T€ (Vorjahr: 39 T€).\n        Die unfertigen Leistungen sind zu Herstellungskosten bewertet. Diese beinhalten Material- und Fertigungseinzel- und -gemeinkosten.\n        Forderungen und sonstige Vermögensgegenstände wurden unter Berücksichtigung des erkennbaren Ausfallrisikos bewertet.\n        Der Kassenbestand sowie die Guthaben bei Kreditinstituten sind zum Nennwert bewertet.\n        Die bis zum Jahr 2002 erhobenen Ertragszuschüsse wurden mit 5% des Ursprungswertes aufgelöst. In dem Zeitraum vom 01.01.2003 - 31.12.2020 wurden die empfangenen Ertragszuschüsse aktivisch vom Anlagevermögen abgesetzt. Seit dem 01.01.2021 werden die\n        empfangenen Ertragszuschüsse passivisch ausgewiesen.\n        Die Rückstellungen für Pensionen und für die Verpflichtungen aus Altersteilzeitregelungen sind zum versicherungsmathematisch mittels der so genannten „Projected-Unit-Credit- Methode“ (PUC-Methode) ermittelten Barwert angesetzt. Als Rechnungsgrundlagen\n        dienten die Richttafeln nach Prof. Dr. Klaus Heubeck. In der Handelsbilanz wurden die Richttafeln 2018 G zugrunde gelegt. Als Rechnungszinsfuß bei der Ermittlung der Pensionsverpflichtungen wurde der nach der Rückstellungsabzinsungsverordnung (RückAbzinsV)\n        festgelegte Marktzinssatz der vergangenen zehn Geschäftsjahre von 2,06% angesetzt. Bei den Verpflichtungen aus Altersteilzeitregelungen ein Rechnungszinsfuß von 2,22% (festgelegter Marktzinssatz der vergangenen sieben Geschäftsjahre). Künftige Gehalts- und\n        Rentenanpassungen sind mit einer Trendannahme von 2% p.a. angesetzt.\n        Bei den sonstigen Rückstellungen sind alle erkennbaren Risiken und ungewissen Verpflichtungen berücksichtigt. Der Ansatz erfolgt zum Erfüllungsbetrag gegebenenfalls unter Berücksichtigung künftiger Preissteigerungen, die mit einer Trendannahme von 2% p.a.\n        angesetzt wurden. Rückstellungen mit einer Restlaufzeit von mehr als einem Jahr sind nach der RückAbzinsV mit dem von der Deutschen Bundesbank ermittelten Marktzinssatz der vergangenen sieben Jahre abgezinst.\n        Die Arbeitnehmer sind bei der Zusatzversorgungskasse der bayerischen Gemeinden versichert. Es bestehen Versorgungszusagen, die den versicherten Arbeitnehmern eine zusätzliche Alters-, Berufsunfähigkeits- und Hinterbliebenenversorgung gewährleisten. Der\n        Umlagesatz betrug im Geschäftsjahr 2025 3,75% (unverändert), der Zusatzbeitrag 4,0% (Aufteilung von 3,76% und 0,24% Stabilisierungsbeitrag) des ZVK-pflichtigen Entgelts (bzw. der ZVK-relevanten Brutto-Lohn- und Gehaltssumme). Die umlagepflichtigen Löhne\n        und Gehälter beliefen sich im Geschäftsjahr 2025 auf 18.521 T€ (Vorjahr 15.964 T€).\n        Die Gesellschaft zahlte im Geschäftsjahr 2025 an die Versorgungskasse Umlagen und Zusatzbeiträge in Höhe von 1.416 T€ (VJ 1.245 T€).\n        Die Verbindlichkeiten sind zum Erfüllungsbetrag passiviert.\n        Angaben zu Posten der Bilanz\n        Anlagevermögen\n        Die Entwicklung des Anlagevermögens wird in Anlage 1, Seite 16 dargestellt.\n        Vorräte\n        Die Vorräte enthalten im Berichtsjahr die im Jahr 2025 für die Abgabemengen 2025 gekauften CO Zertifikate in Höhe von 5.803 T€ (i.Vj. 4.678 T€).\n                                              2\n        Forderungen und sonstige Vermögensgegenstände\n        Die Forderungen aus Lieferungen und Leistungen enthalten mit 26.499 T€ (i.Vj. 26.872 T€) den abgegrenzten Verbrauch zwischen Ablese- und Bilanzstichtag. Die Jahresverbrauchsablesung wird im rollierenden System durchgeführt. Mit den Forderungen aus Lieferungen\n        und Leistungen sind die von den Kunden erhaltenen Anzahlungen in Höhe von 29.608 T€ (i.Vj. 30.597 T€) verrechnet. Insgesamt wurden Einzelwertberichtigungen von 1.248 T€ (Vorjahr 1.136 T€) abgesetzt.\n        Die Forderungen gegen Unternehmen mit denen ein Beteiligungsverhältnis besteht, betreffen vor allem Forderungen aus Lieferungen und Leistungen und der Personalgestellung verrechnet mit Verbindlichkeiten aus Lieferungen und Leistungen gegen eine Gesellschaft.\n                                                      – Seite 5 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 6,
+   "groups": {
+    "balance_sheet": {
+     "score": 9.15,
+     "hits": [
+      "bilanz",
+      "anlagevermoegen",
+      "eigenkapital",
+      "gewinnruecklagen",
+      "rueckstellungen",
+      "kassenbestand",
+      "guthaben bei kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ]
+    },
+    "profit_appropriation": {
+     "score": 1.0,
+     "hits": [
+      "ausschuettung"
+     ]
+    },
+    "grant_notes": {
+     "score": 2.0,
+     "hits": [
+      "ertragszuschuesse",
+      "baukostenzuschuesse"
+     ]
+    }
+   },
+   "text": "Es ergab sich zum Bilanzstichtag folgender Forderungsspiegel:\n        Bilanzposition                                                                           Gesamt\n                                                                                                    €\n        Forderungen aus Lieferungen und Leistungen                                             23.830.237,94\n        Forderungen gegen verbundene Unternehmen                                               2.704.422,63\n        Forderungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis besteht             652.833,57\n        Forderungen gegen den Gesellschafter                                                       0,00\n        Sonstige Vermögensgegenstände                                                          2.352.866,03\n                                                                                               29.540.360,17\n        Die Forderungen und sonstigen Vermögensgegenstände sind vor Ablauf eines Jahres fällig.\n        Kassenbestand, Guthaben bei Kreditinstituten\n        Die Guthaben bei Kreditinstituten sind mit den Nominalbeträgen angesetzt.\n        Aktiver Rechnungsabgrenzungsposten\n        Die aktiven Rechnungsabgrenzungsposten betragen 515 T€ (i.Vj. 437 T€).\n        Eigenkapital\n        Das Stammkapital beträgt 9.715.000,00 €. Aus dem Jahresüberschuss 2024 von 3.506.818,41 € hat die Gesellschaft 1.500.000,00 € ausgeschüttet, der Restbetrag von 2.006.818,41 € wurde den Gewinnrücklagen zugeführt. Alleiniger Gesellschafter ist die Stadt Speyer.\n        Empfangene Ertragszuschüsse\n\n        Als Ertragszuschüsse werden Zuschüsse Dritter in Form von Hausanschlusskosten, Baukostenzuschüssen und Netzkostenbeiträgen für die Herstellung, Verstärkung und Änderung von Versorgungsanlagen passiviert. Die vom Jahr 2003 bis 2020 gewährten Zuschüsse sind\n        gemäß den steuerlichen Regelungen direkt vom Anlagevermögen abgesetzt worden. Die gewährten Zuschüsse seit dem 1.1.2021 wurden passiviert.\n        Pensionsrückstellungen\n        Die Pensionsrückstellung beträgt 402 T€. Der Unterschiedsbetrag gemäß § 253 Abs. 6 HGB bei den Pensionsrückstellungen beträgt -2.013 € zum 31.12.2025. Dieser Betrag ist ausschüttungsgesperrt.\n        Sonstige Rückstellungen\n        Die sonstigen Rückstellungen betreffen im technischen Bereich mit 2.615 T€ unterlassene Instandhaltungen, davon 1.822 T€ nach § 249 Absatz 2 HGB a.F. Es wurde von dem Wahlrecht nach Artikel 67 Absatz 3 Satz 1 EGHGB Gebrauch gemacht, diese in Vorjahren\n        nach § 249 Absatz 2 HGB gebildeten Aufwandsrückstellungen auch nach Einführung der durch das BilMoG zum 1. Januar 2010 geänderten Ansatz- und Bewertungsvorschriften beizubehalten. Diese Rückstellungen betreffen insgesamt die Sanierung von Altbauten (1.220\n        T€), die Erneuerung von Gasleitungen und Gashausanschlüssen (287 T€), die Sanierung von Brunnen (300 T€), sowie Instandhaltungen im Fernwärmenetz (15 T€). Für sonstige Instandhaltungen, welche innerhalb von 3 Monaten nachgeholt werden, sind Rückstellungen\n        von insgesamt 17 T€ sowie für die Verfüllung eines Teichs beim Wasserwerk- Süd (776 T€) gebildet worden. Weitere technische Verpflichtungen betreffen die Stilllegung des Heizkraftwerkes (95 T€).\n        Weitere Verpflichtungen im Personalbereich sind mit 2.520 T€ zurückgestellt.\n        Im Vertriebsbereich sind für Rückzahlungsrisiken Rückstellungen i.H.v. 5.250 T€, der EEG- Umlage, Mindermengen Abrechnungen und Nachzahlungen von Netzentgelten sowie ausstehende Abrechnungen i.H.v. 7.387 T€ Rückstellungen gebildet. In den ausstehenden\n        Abrechnungen ist die Rückstellung für die CO Zertifikate nach dem BEHG (6.065 T€) enthalten.\n                          2\n        Im Netzbereich sind für Risiken aus Netzentgeltabrechnungen Rückstellungen in Höhe von 953 T€ enthalten.\n        Die übrigen Rückstellungen betreffen mit 2.080 T€ die Erstellung und Prüfung des Jahresabschlusses, Aufbewahrungspflichten sowie Abrechnungsverpflichtungen aus der Jahresverbrauchsabrechnung. Rechtliche Auseinandersetzungen sind mit 3.507 T€ und weitere\n        Verpflichtungen mit 3.386 T€ zurückgestellt.\n        Die Rückstellungen entwickelten sich insgesamt wie folgt:\n                                                      – Seite 6 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 7,
+   "groups": {
+    "balance_sheet": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 6
+    },
+    "liabilities_schedule": {
+     "score": 7.0,
+     "hits": [
+      "folgende restlaufzeiten",
+      "restlaufzeit",
+      "bis zu einem jahr",
+      "mehr als fuenf jahre",
+      "verbindlichkeiten gegenueber kreditinstituten"
+     ]
+    },
+    "interest_notes": {
+     "score": 1.0,
+     "hits": [
+      "aufzinsung"
+     ]
+    }
+   },
+   "text": "Stand 01.01.2025 Inanspruchnahme Auflösung Aufzinsung/ Abzinsung Zuführung Stand 31.12.2025\n                                  €            €            €            €             €            €\n        Rückstellungen für Pensionen 400.379,00 0,00       0,00        1.640,00       0,00      402.019,00\n        Steuerrückstellungen 1.072.523,94     0,00         0,00         0,00          0,00     1.072.523,94\n        Sonstige Rückstellungen 24.233.242,26 8.608.503,69 1.011.720,63 -8.188,14 13.188.107,15 27.792.936,95\n        Summe               25.706.145,20 8.608.503,69  1.011.720,63  -6.548,14   13.188.107,15 29.267.479,89\n        Verbindlichkeiten\n        Für die Verbindlichkeiten bestehen folgende Restlaufzeiten:\n                                                                     Gesamt      davon mit einer Restlaufzeit\n                                                                               bis zu einem Jahr von mehr als fünf Jahren\n                                                                       T€            T€            T€\n        Verbindlichkeiten gegenüber Kreditinstituten                  15.385        8.449         3.227\n        (im Vorjahr)                                                  (4.503)        (73)         (3.176)\n        Erhaltene Anzahlungen                                         2.123         2.123           0\n        (im Vorjahr)                                                   (838)        (838)          (0)\n        Verbindlichkeiten aus Lieferungen und Leistungen              15.788        15.788          0\n        (im Vorjahr)                                                 (15.760)      (15.760)        (0)\n        Verbindlichkeiten gegenüber verbundenen Unternehmen             0             0             0\n        (im Vorjahr)                                                  (1.625)       (1.625)        (0)\n        Verbindlichkeiten gegenüber Unternehmen mit Beteiligungsverhältnis 96         96            0\n        (im Vorjahr)                                                   (0)           (0)           (0)\n        Verbindlichkeiten gegenüber Gesellschafter                     108           108            0\n        (im Vorjahr)                                                   (0)           (0)           (0)\n        Sonstige Verbindlichkeiten                                    13.398        10.423        2.919\n        (im Vorjahr)                                                 (13.999)      (11.011)       (2.933)\n                                                                      46.898        36.987        6.146\n        Im Vorjahr:                                                   36.726        29.307        6.109\n        Die Verbindlichkeiten gegenüber verbundenen Unternehmen beinhalten u.a. Verbindlichkeiten aus dem Zahlungsverkehr (5.041 T€; i.Vj. 805 T€), aus der Verlustübernahme (730 T€; i.Vj. 1.137 T€) verrechnet mit Forderungen aus der Umsatzsteuer (1.959 T€; i.Vj. 1.471 T€).\n        Haftungsverhältnisse und Angaben nach § 285 Nr. 27 HGB\n        Eine Patronatserklärung hat die SWS dem Verein StoREgio Energiespeichersysteme e.V. zur Vorlage beim Bundesministerium für Wirtschaft und Energie (BMWi) zur Absicherung einer Bundeszuwendung für das Projekt „Designetz - Anforderungen und Möglichkeiten\n        zur Nutzung von Flexibilitätsoptionen in unterschiedlichen Anwendungsgebieten“ abgegeben. Die SWS hat sich bereit erklärt, einen Eigenanteil an den Vorhabenkosten bis zu 10 T€ einzubringen sofern der Verein nicht die erforderlichen Mittel aufbringen kann. Für den\n        Fall der Inanspruchnahme hat die SWS eine Rückzahlungsvereinbarung mit dem Verein getroffen. Das Risiko aus der Patronatserklärung in Anspruch genommen zu werden ist nahezu ausgeschlossen.\n\n                                                      – Seite 7 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 8,
+   "groups": {
+    "liabilities_schedule": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 7
+    }
+   },
+   "text": "Ferner hat die Gesellschaft eine selbstschuldnerische Höchstbetragsbürgschaft in Höhe von 215 T€ gegenüber einem Kreditinstitut zur Sicherung zweier Vertragserfüllungsbürgschaften des Kreditinstituts in zusammen gleicher Höhe zugunsten der Tochtergesellschaft\n        WFS Windkraft für Speyer GmbH & Co. KG, Kirf, (verbundenes Unternehmen) übernommen. Ein Risiko ist derzeit nicht erkennbar.\n        Sonstige finanzielle Verpflichtungen\n        Für die Jahre 2026 bis 2028 hat die Gesellschaft Stromlieferverträge abgeschlossen, aus denen sie insgesamt mit einem Betrag in Höhe von 35,1 Mio. € zur Abnahme von Energie verpflichtet ist. Aus Gaslieferverträgen bestehen Abnahmeverpflichtungen für die Jahre\n        2026 bis 2028 in Höhe von 29,3 Mio. €.\n        Die sonstigen finanziellen Verpflichtungen aus Leasingverträgen betragen 185 T€, davon mit einer Laufzeit bis zu einem Jahr 90 T€. Aus Bestellungen bestanden am Bilanzstichtag Verpflichtungen i. H. v. 9.461 T€.\n        Erläuterungen zur Gewinn- und Verlustrechnung\n        Umsatzerlöse\n        Die Umsatzerlöse, vor Abzug der Strom- und Energiesteuer, betreffen folgende Sparten:\n                                                                                     2025          2024\n                                                                                     T€            T€\n        Strom                                                                       99.706        97.913\n        Gas                                                                         57.652        55.284\n        Wasser                                                                      7.350         6.579\n        Wärme                                                                       10.769        10.282\n        Sonstige                                                                    12.853        12.900\n                                                                                   188.330       182.958\n        Die abgegebenen Vertriebsmengen einschließlich Eigenverbrauch zeigen sich in den einzelnen Sparten wie folgt:\n                                                                                     2025          2024\n        Strom MWh                                                                  317.755       314.362\n        Gas MWh                                                                    626.897       636.988\n        Wasser Tm3                                                                  4.144         4.022\n        Wärme MWh                                                                   77.676        70.160\n        Die Umsatzerlöse enthalten außerdem Erträge aus der Vergütung des aufgenommenen EEG und KWK Stromes mit 3.638 T€, aus der Durchführung des Straßenbeleuchtungsvertrages 1.045 T€, aus der Personalgestellung und den Verwaltungskostenumlagen sowie der\n        Pauschale für Parkraumbewirtschaftung an die Verkehrsbetriebe Speyer GmbH 552 T€, Betriebsführungsentgelt der EBS 1.992 T€ sowie Erträge aus Mieten und Pachten 372 T€. Periodenfremde Umsatzerlöse fielen in Höhe von 123 T€ (i.Vj. 226 T€) an.\n        Sonstige betriebliche Erträge\n        Die sonstigen betrieblichen Erträge enthalten in Höhe von 455 T€ (i.Vj. 673 T€) periodenfremde Erträge, diese entfallen in voller Höhe auf die Erträge aus der Auflösung von Rückstellungen.\n        Sonstige betriebliche Aufwendungen\n        In den sonstigen betrieblichen Aufwendungen sind die Konzessionsabgabe mit 2.290 T€ für Speyer, 69 T€ für Otterstadt, 24 T€ für Römerberg, 9 T€ für Harthausen und 21 T€ für Dudenhofen enthalten. Weitere Aufwendungen betreffen unter anderem sonstige Fremd-\n        und Dienstleistungskosten 1.563 T€, EDV-Aufwendungen mit 2.351 T€, Versicherungen mit 605 T€, Aufwendungen für Rechts-, Prüfungs- und Beratungskosten mit 463 T€, Aufwendungen für Gebühren und Beiträge mit 490 T€ sowie Werbeaufwendungen mit 738 T\n        €. Die Aus- und Fortbildungskosten belaufen sich auf 428 T€. Periodenfremde und sonstige Aufwendungen fielen in Höhe von 308 T€ an.\n        Sonstige Steuern\n        In den sonstigen Steuern sind neben Grund- und Kfz-Steueraufwendungen Strom-, Energiesteuer auf Eigenverbrauch enthalten.\n\n                                                      – Seite 8 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 10,
+   "groups": {
+    "profit_appropriation": {
+     "score": 1.0,
+     "hits": [
+      "ergebnisabfuehrungsvertrag"
+     ]
+    }
+   },
+   "text": "f) 49% an der SW Windkraft Hatzenbühl GmbH & Co.KG, Speyer (Windkraft Hatzenbühl). Das Kommanditkapital beträgt 100.000,00 €. Das Eigenkapital beträgt zum 31.12.2025 in Summe 6.897.129,10 €. Der Jahresgewinn beträgt 375.527,24 €.\n           g) 49% an der SW Windenergie Hatzenbühl GmbH & Co. KG, Speyer (Windenergie Hatzenbühl). Das Eigenkapital betrug am 31.12.2025 in Summe 75.181,94 €. Das Jahresergebnis belief sich auf - 6.697,10 €.\n           h) 49% an der SW Windenergie Speyer GmbH & Co. KG, Speyer (Windenergie Speyer). Das Eigenkapital betrug am 31.12.2025 in Summe 76.463,64 €. Das Jahresergebnis belief sich auf -6.407,48 €.\n           i) 33% an der Trinkwasserverbund Bründelsberg GmbH (TBG), Dudenhofen. Das Eigenkapital betrug am 31.12.2025 103.000,00 €, das Jahresergebnis 2025 belief sich auf 0,00 €.\n           j) 25,1% an der Ecowerk Windpark Framersheim GmbH & Co. KG, Tübingen (Ecowerk). Der Jahresabschluss weist am 31.12.2025 ein Eigenkapital i.H.v. 372.817,87 € aus. Der Jahresfehlbetrag 2025 belief sich auf 238.298,55 €.\n           k) 10% an der WEAG Power GmbH & Co.KG, Mandern (WEAG Power). Der Jahresabschluss weist am 31.12.2025 ein Eigenkapital i.H.v. 7.264.199,89 € aus. Der Jahresüberschuss 2025 belief sich auf 1.373.981,47 €.\n        3. Beherrschungs- und Ergebnisabführungsvertrag mit der VBS\n        Mit der VBS besteht ein Beherrschungs- und Ergebnisabführungsvertrag. Das Jahresergebnis vor Ergebnisabführung der VBS wird dabei in voller Höhe von der Stadtwerke Speyer GmbH ausgeglichen. Der Vertrag lief ursprünglich bis zum 01.01.2000 und wurde im\n        Geschäftsjahr 2021 nach den Vorgaben eines BMF-Schreibens redaktionell angepasst. Er verlängert sich jeweils um ein Jahr, wenn er nicht sechs Monate vor seinem Ablauf gekündigt wird. Für 2026 ist der Vertrag nicht gekündigt.\n        4. Angaben nach § 6 b Abs. 2 EnWG\n        Die SWS hat mit VBS einen Vertrag über die Geschäftsbesorgung in den Bereichen Vertrieb, Lohn- und Gehaltsabrechnung, Rechnungswesen, Einkauf sowie allgemeine Verwaltung abgeschlossen. Im Jahr 2025 wurde die öffentliche Ladeinfrastruktur aus den Stadtwerken\n        in die VBS ausgelagert. Die Vergütung für die Verwaltungskosten der VBS an die SWS lag im Jahr 2025 bei 174 T€. Für die Personalgestellung hat die SWS ein Dienstleistungsentgelt in Höhe von 377 T€ erhalten.\n        Sonstige Geschäfte größeren Umfangs mit verbundenen oder assoziierten Unternehmen i. S. v. § 271 Abs. 2 HGB oder § 311 HGB waren in 2025 nicht zu verzeichnen.\n        5. Angabe nach § 285 Nr.17 HGB\n        Für im Jahr 2025 erbrachte Abschlussprüferleistungen des Abschlussprüfers Dr. Heilmaier & Partner GmbH, Wirtschaftsprüfungsgesellschaft, Steuerberatungsgesellschaft, wurden Honorare für die Jahresabschlussprüfung i.H.v. 29 T€ als Aufwand erfasst. Für andere\n        Bestätigungsleistungen wurden 5 T€ und für sonstige Leistungen wurden 16 T€ als Aufwand erfasst.\n        6. Angaben nach § 285 Nr. 23 HGB\n        Für die Jahre 2026 bis 2028 hat die Gesellschaft Stromlieferverträge abgeschlossen, aus denen sie insgesamt mit einem Betrag in Höhe von 35,1 Mio. € zur Abnahme von Energie verpflichtet ist. Aus Gaslieferverträgen bestehen Abnahmeverpflichtungen für die Jahre\n        2026 bis 2028 in Höhe von 29,3 Mio.€. Gegenseitige Wertveränderungen gleichen sich nach Auffassung der Gesellschaft aus.\n        7. Angaben nach § 285 Nr. 29 HGB\n        In Ausübung des Bilanzierungswahlrechtes nach § 274 Absatz 1 Satz 2 HGB ist der bestehende aktivische Überhang der latenten Steuern nicht angesetzt worden. Die latenten Steuern beruhen auf temporären Differenzen. Die Ermittlung der latenten Steuern erfolgte\n        mit einem Steuersatz von 30%. Die latenten Steuern betreffen den höheren Wertansatz der Pensionsrückstellungen sowie steuerlich nicht abzugsfähigen Instandhaltungs- und energierechtlich induzierten Rückstellungen bei der Gesellschaft und deren Organtochter\n        Verkehrsbetriebe sowie den in der Handelsbilanz abweichenden Beteiligungsansatz an der WFS und der Windkraft Hatzenbühl.\n        8. Belegschaft\n        Am 31.12.2025 waren 319 (i.Vj. 309) Mitarbeiter, einschließlich der Geschäftsführung, Auszubildender und ohne ruhende Arbeitsverhältnisse beschäftigt. Jahresdurchschnittlich betrug die Zahl der Beschäftigten 316 Mitarbeiter (i.Vj. 307 Mitarbeiter) einschließlich\n        durchschnittlich 28 (i.Vj. 21) Auszubildender und eines Geschäftsführers.\n        9. Ereignisse nach dem Bilanzstichtag\n        Der Konflikt im Nahen Osten hat sich Ende Februar 2026 erneut verschärft und die dadurch gestiegenen Erdöl- und Erdgaspreise sowie die verstärkte Volatilität der Preise stellen ein wirtschaftliches Risiko dar. Hinsichtlich der Auswirkungen des Konflikts im Nahen\n        Osten sowie der Auswirkungen der Energiewende verweisen wir auf die Risikoberichterstattung.\n        Speyer, den 12. Juni 2026\n                                                       Stadtwerke Speyer GmbH\n                                                         Geschäftsführung\n                                                         Georg Weyrich\n\n                                                      – Seite 10 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 11,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 9.0,
+     "hits": [
+      "entwicklung des anlagevermoegens",
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen",
+      "zugang",
+      "abgang",
+      "umbuchung",
+      "ahk"
+     ]
+    }
+   },
+   "text": "Entwicklung des Anlagevermögens der Stadtwerke Speyer GmbH für das Geschäftsjahr 2025\n\n                             AHK + BKZ 01.01.2025 AHK + BKZ Zugang AHK + BKZ Umbuchung AHK + BKZ Abgang AHK + BKZ 31.12.2025\n                                      €              €               €               €              €\n        I. Immaterielle Vermögensgegenstän-\n        de\n        1. Entgeltlich erworbene Konzessio- 4.691.856,72 424.360,00 58.444,74   -493.264,16    4.681.397,30\n        nen und ähnliche Rechte\n        2. Baukostenzuschüsse    1.039.892,00     746.325,00                                   1.786.217,00\n        3. Geleistete Anzahlungen    0,00                                                          0,00\n        Summe I.                 5.731.748,72    1.170.685,00     58.444,74     -493.264,16    6.467.614,30\n        II.Sachanlagen\n        1. Grundstücke und Grundstücksglei- 32.473.474,28 29.142,30 15.365,10                  32.517.981,68\n        che Rechte und Bauten einschließ-\n        lich der Bauten auf fremden Grund-\n        stücken\n        2. Technische Anlagen und Maschi-\n        nen\n        a) Erzeugungs-, Gewinnungs- und 25.797.608,45 32.508,27                  -6.903,01     25.823.213,71\n        Bezugsanlagen\n        b) Verteilungsanlagen   170.906.432,73  12.393.398,20   1.784.410,28    -912.775,22   184.171.465,99\n        Baukostenzuschüsse       -16.283.768,71                                                -16.283.768,71\n        Summe 2b)               154.622.664,02  12.393.398,20   1.784.410,28    -912.775,22   167.887.697,28\n        3. Andere Anlagen, Betriebs- und Ge- 28.263.035,88 1.236.727,62 15.298,37 -1.133.406,54 28.381.655,33\n        schäftsaustattung\n        4. Geleistete Anzahlungen und Anla- 3.599.011,21 6.878.061,67 -1.873.518,49 -104.622,20 8.498.932,19\n        gen im Bau\n        Summe II.               244.755.793,84  20.569.838,06    -58.444,74     -2.157.706,97 263.109.480,19\n        III. Finanzanlagen\n        1. Anteile an verbundenen Unterneh- 6.210.924,45 845.746,63                            7.056.671,08\n        men\n        2. Beteiligungen         7.914.920,28    1.000.000,00                                  8.914.920,28\n        3. Genossenschaftsanteile  21.460,00                                                     21.460,00\n        4. Ausleihungen an Unternehmen, 1.803.500,00                            -100.000,00    1.703.500,00\n        mit denen ein Beteiligungsverhältnis\n        besteht\n        5. Sonstige Ausleihungen 4.517.119,15                                    -69.863,19    4.447.255,96\n                                                      – Seite 11 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 12,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 8.0,
+     "hits": [
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen",
+      "zugang",
+      "abgang",
+      "umbuchung",
+      "ahk"
+     ]
+    }
+   },
+   "text": "AHK + BKZ 01.01.2025 AHK + BKZ Zugang AHK + BKZ Umbuchung AHK + BKZ Abgang AHK + BKZ 31.12.2025\n                                      €              €               €               €              €\n        Summe III.               20.467.923,88   1.845.746,63                   -169.863,19    22.143.807,32\n        Gesamtsumme             270.955.466,44  23.586.269,69       0,00        -2.820.834,32 291.718.898,98\n        Summe I.+II.            250.487.542,56  21.740.523,06       0,00        -2.650.971,13 269.575.091,66\n                            AfA 01.01.2025 AfA Zugang  AfA Abgang   AfA 31.12.2025 Restbuchwert 31.12.2025 Restbuchwert 31.12.2024\n                                  €            €            €            €             €            €\n        I. Immaterielle Vermögensge-\n        genstände\n        1. Entgeltlich erworbene Kon- 3.991.170,52 453.334,48 -493.264,16 3.951.240,84 730.156,46 700.686,20\n        zessionen und ähnliche Rechte\n        2. Baukostenzuschüsse 901.560,17   23.051,17                  924.611,34   861.605,66   138.331,83\n        3. Geleistete Anzahlungen                                                     0,00         0,00\n        Summe I.             4.892.730,69  476.385,65   -493.264,16  4.875.852,18 1.591.762,12  839.018,03\n        II.Sachanlagen\n        1. Grundstücke und Grund- 21.234.160,62 471.394,16          21.705.554,78 10.812.426,90 11.239.313,66\n        stücksgleiche Rechte und Bau-\n        ten einschließlich der Bauten\n        auf fremden Grundstücken\n        2. Technische Anlagen und Ma-\n        schinen\n        a) Erzeugungs-, Gewinnungs- 21.622.524,60 218.409,81 -6.903,01 21.834.031,40 3.989.182,31 4.175.083,85\n        und Bezugsanlagen\n        b) Verteilungsanlagen 117.489.467,82 3.806.623,24 -880.177,44 120.415.913,62 63.755.552,37 53.416.964,91\n        Baukostenzuschüsse   -8.377.018,10 -545.421,12               -8.922.439,22 -7.361.329,49 -7.906.750,61\n        Summe 2b)           109.112.449,72 3.261.202,12 -880.177,44 111.493.474,40 56.394.222,88 45.510.214,30\n        3. Andere Anlagen, Betriebs- 19.519.132,62 1.492.862,61 -470.957,92 20.541.037,31 7.840.618,02 8.743.903,26\n        und Geschäftsaustattung\n        4. Geleistete Anzahlungen und                                             8.498.932,19 3.599.011,21\n        Anlagen im Bau\n        Summe II.           171.488.267,56 5.443.868,70 -1.358.038,37 175.574.097,89 87.535.382,30 73.267.526,28\n        III. Finanzanlagen\n        1. Anteile an verbundenen Un- 1.614.769,10                   1.614.769,10 5.441.901,98 4.596.155,35\n        ternehmen\n        2. Beteiligungen      499.999,00                              499.999,00  8.414.921,28 7.414.921,28\n        3. Genossenschaftsanteile                                                  21.460,00     21.460,00\n                                                      – Seite 12 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 13,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 5.25,
+     "hits": [
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen",
+      "zugang",
+      "abgang"
+     ]
+    }
+   },
+   "text": "AfA 01.01.2025 AfA Zugang  AfA Abgang   AfA 31.12.2025 Restbuchwert 31.12.2025 Restbuchwert 31.12.2024\n                                  €            €            €            €             €            €\n        4. Ausleihungen an Unterneh-                                              1.703.500,00 1.803.500,00\n        men, mit denen ein Beteili-\n        gungsverhältnis besteht\n        5. Sonstige Ausleihungen                                                  4.447.255,96 4.517.119,15\n        Summe III.           2.114.768,10                            2.114.768,10 20.029.039,22 18.353.155,78\n        Gesamtsumme         178.495.766,35 5.920.254,35 -1.851.302,53 182.564.718,17 109.156.183,64 92.459.700,09\n        Summe I.+II.        176.380.998,25 5.920.254,35 -1.851.302,53 180.449.950,07 89.127.144,42 74.106.544,31\n                                                        Durchschnittl. Abschreibungssatz Durchschnittl. Restbuchwert 2025\n                                                                    %                             %\n        I. Immaterielle Vermögensgegenstände\n        1. Entgeltlich erworbene Konzessionen und ähnliche Rechte   9,68                          15,60\n        2. Baukostenzuschüsse                                       1,29                          48,24\n        3. Geleistete Anzahlungen\n        Summe I.                                                    7,37                          24,61\n        II.Sachanlagen\n        1. Grundstücke und Grundstücksgleiche Rechte und Bauten einschließlich der 1,45           33,25\n        Bauten auf fremden Grundstücken\n        2. Technische Anlagen und Maschinen\n        a) Erzeugungs-, Gewinnungs- und Bezugsanlagen               0,85                          15,45\n        b) Verteilungsanlagen                                       2,07                          34,62\n        Baukostenzuschüsse                                          3,35                          45,21\n        Summe 2b)                                                   1,94                          33,59\n        3. Andere Anlagen, Betriebs- und Geschäftsaustattung        5,26                          27,63\n        4. Geleistete Anzahlungen und Anlagen im Bau                                              100,00\n        Summe II.                                                   2,07                          33,27\n        III. Finanzanlagen\n        1. Anteile an verbundenen Unternehmen                                                     77,12\n        2. Beteiligungen                                                                          94,39\n        3. Genossenschaftsanteile                                                                 100,00\n        4. Ausleihungen an Unternehmen, mit denen ein Beteiligungsverhältnis be-                  100,00\n        steht\n        5. Sonstige Ausleihungen                                                                  100,00\n                                                      – Seite 13 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 18,
+   "groups": {
+    "balance_sheet": {
+     "score": 12.0,
+     "hits": [
+      "bilanz",
+      "eigenkapital",
+      "gezeichnetes kapital",
+      "kapitalruecklage",
+      "gewinnruecklagen",
+      "rueckstellungen",
+      "verbindlichkeiten gegenueber kreditinstituten",
+      "kassenbestand",
+      "guthaben bei kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ]
+    }
+   },
+   "text": "31.12.2025                Vorjahr\n                                                                        €             €             €\n        3. Forderungen an den Gesellschafter                           0,00                    1.878.738,99\n        4. Sonstige Vermögensgegenstände                            2.352.866,03               1.333.493,88\n                                                                   29.540.360,17               27.492.857,93\n        III. Kassenbestand, Guthaben bei Kreditinstituten           8.536.045,08               13.148.157,45\n                                                                                 46.707.702,63 47.827.655,97\n        C. Rechnungsabgrenzungsposten                                             514.655,90    437.422,99\n                                                                                 156.378.542,17 140.724.779,05\n        Passivseite\n                                                                       31.12.2025                Vorjahr\n                                                                        €             €             €\n        A. Eigenkapital\n        I. Gezeichnetes Kapital                                     9.715.000,00               9.715.000,00\n        II. Kapitalrücklage                                         4.789.109,20               4.789.109,20\n        III. (andere) Gewinnrücklagen                              58.572.956,34               56.566.137,93\n        IV. Bilanzgewinn                                            1.374.941,85               3.506.818,41\n                                                                                 74.452.007,39 74.577.065,54\n        B. Empfangene Ertragszuschüsse                                           5.760.987,52  3.714.909,97\n        C. Rückstellungen\n        1. Rückstellungen für Pensionen                             402.019,00                  400.379,00\n        2. Steuerrückstellungen                                     1.072.523,94               1.072.523,94\n        3. Sonstige Rückstellungen                                 27.792.936,95               24.233.242,26\n                                                                                 29.267.479,89 25.706.145,20\n        D. Verbindlichkeiten\n        1. Verbindlichkeiten gegenüber Kreditinstituten            15.385.025,21               4.502.535,58\n        2. Erhaltene Anzahlungen                                    2.122.987,32                837.882,78\n        3. Verbindlichkeiten aus Lieferungen und Leistungen        15.787.736,51               15.760.326,70\n        4. Verbindlichkeiten gegenüber verbundenen Unternehmen         0,00                    1.625.370,52\n        5. Verbindlichkeiten gegenüber Unternehmen mit Beteiligungsverhältnis 95.659,43\n        6. Verbindlichkeiten gegenüber den Gesellschaftern          108.585,43\n        7. Sonstige Verbindlichkeiten\n        --davon aus Steuern 5.984.069,41 € (im Vorjahr: 7.112.000,24 €)--\n\n                                                      – Seite 18 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 19,
+   "groups": {
+    "balance_sheet": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 18
+    },
+    "income_statement": {
+     "score": 8.0,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "umsatzerloese",
+      "materialaufwand",
+      "personalaufwand",
+      "abschreibungen auf immaterielle vermoegensgegenstaende",
+      "sonstige betriebliche ertraege"
+     ]
+    }
+   },
+   "text": "31.12.2025                Vorjahr\n                                                                        €             €             €\n        --davon im Rahmen der sozialen Sicherheit 83.397,38 € (im Vorjahr: 76.711,60 €)-- 13.398.073,47 13.999.442,78\n                                                                                 46.898.067,37 36.725.558,36\n        E. Rechnungsabgrenzungsposten                                                0,00        1.099,98\n                                                                                 156.378.542,17 140.724.779,05\n\n                               Gewinn- und Verlustrechnung für das Geschäftsjahr 2025 (01.01. - 31.12.)\n\n                                                                        2025                     Vorjahr\n                                                                        €             €             €\n        1. Umsatzerlöse                                            188.329.529,59             182.958.080,93\n        abzüglich Stromsteuer                                      -6.411.364,23               -6.307.852,26\n        abzüglich Energiesteuer (Erdgassteuer)                     -3.290.175,00               -3.323.588,80\n                                                                                 178.627.990,36 173.326.639,87\n        2. Erhöhung (+) / Verminderung (-) des Bestandes an unfertigen Leistungen 238.632,07     9.129,04\n        3. Andere aktivierte Eigenleistungen                                     1.147.046,03   973.665,98\n        4. Sonstige betriebliche Erträge                                          526.814,62    735.973,00\n        5. Materialaufwand\n        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren 130.582.705,92 126.164.016,22\n        b) Aufwendungen für bezogene Leistungen                     6.032.276,85               6.624.585,24\n                                                                                 136.614.982,77 132.788.601,46\n        6. Personalaufwand\n        a) Löhne und Gehälter                                      19.047.331,63               16.746.481,24\n        b) Soziale Abgaben und Aufwendungen für Altersversorgung und für Unterstützung 5.392.155,77 4.674.092,14\n                                                                                 24.439.487,40 21.420.573,38\n        7. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen 5.920.254,35 5.380.419,11\n        8. Sonstige betriebliche Aufwendungen                                    11.296.745,43 10.054.389,22\n        9. Erträge aus Genossenschaftsanteilen                                      562,66        562,66\n        10. Erträge aus Beteiligungen                                             807.722,12   1.215.644,43\n        11. Erträge aus anderen Wertpapieren und Ausleihungen des Finanzanlagevermögens 317.654,05 379.861,98\n        12. Sonstige Zinsen und ähnliche Erträge                                   58.942,45    124.853,50\n\n                                                      – Seite 19 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 20,
+   "groups": {
+    "income_statement": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 19
+    },
+    "profit_appropriation": {
+     "score": 3.0,
+     "hits": [
+      "ausschuettung",
+      "einstellung in die",
+      "bilanzgewinn"
+     ]
+    },
+    "interest_notes": {
+     "score": 1.0,
+     "hits": [
+      "aufzinsung"
+     ]
+    }
+   },
+   "text": "2025                     Vorjahr\n                                                                        €             €             €\n        --davon aus der Abzinsung von Rückstellungen 35.548,1 € (Vorjahr 33.851,94 €)--\n        13. Zinsen und ähnliche Aufwendungen\n        --davon Aufwendungen aus der Aufzinsung von Rückstellungen 33.985,96 € (Vorjahr 33.605,56 €)-- 604.945,46 541.991,83\n        14. Aufwendungen aus Verlustübernahmen                                    730.164,52   1.136.675,30\n        15. Steuern vom Einkommen und vom Ertrag                                  408.999,67   1.632.372,66\n        16. Ergebnis nach Steuern                                                1.709.784,76  3.811.307,50\n        17. Sonstige Steuern                                                      334.842,91    304.489,09\n        18. Jahresüberschuss                                                     1.374.941,85  3.506.818,41\n        19. Bilanzgewinn des Vorjahres                                           3.506.818,41  1.589.917,78\n        20. Ausschüttung                                                             0,00      1.500.000,00\n        21. Einstellung in die Gewinnrücklagen                                   3.506.818,41    89.917,78\n        22. Bilanzgewinn                                                         1.374.941,85  3.506.818,41\n\n                                             Lagebericht für das Geschäftsjahr 2025\n\n        I. Darstellung des Geschäftsverlaufs\n        1. Geschäftsfelder\n        Kerngeschäft der Stadtwerke Speyer GmbH (SWS) ist die Energie- und Wasserversorgung. Als weitere Geschäftszweige haben die Stadtwerke das Dienstleistungsgeschäft ausgebaut und betreiben das Sport-Kombibad „bademaxx“. Zu 100% ist die SWS beteiligt an\n        der Verkehrsbetriebe Speyer GmbH (VBS), welche den Hafen, die Industriegleise, die Ladeinfrastruktur (E-Mobilität) und die Parkraumbewirtschaftung betreibt. Eine weitere 100%ige Tochtergesellschaft ist die WFS Windkraft für Speyer GmbH & Co.KG. Weitere\n        Beteiligungen hält die SWS wie folgt:\n        Gesellschaft                                                                              Anteil\n        geopfalz GmbH & Co.KG                                                                      50%\n        TDG Technik und Dienstleistungs-GmbH                                                     49,97%\n        SW Windenergie Hatzenbühl GmbH & Co.KG                                                     49%\n        SW Windenergie Speyer GmbH & Co.KG                                                         49%\n        SW Windkraft Hatzenbühl GmbH & Co.KG                                                       49%\n        Trinkwasserverbund Bründelsberg GmbH                                                       33%\n        Ecowerk Windpark Framersheim GmbH & Co.KG                                                 25,1%\n        WEAG Power GmbH & Co.KG                                                                    10%\n        Von der Stadt Speyer ist die Gesellschaft mit der Führung der EntsorgungsBetriebe Speyer (EBS) mit den Sparten Abwasser und Abfall beauftragt.\n\n                                                      – Seite 20 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 22,
+   "groups": {
+    "querverbund": {
+     "score": 3.0,
+     "hits": [
+      "querverbund",
+      "verlustuebernahme",
+      "ausgleichszahlung"
+     ]
+    }
+   },
+   "text": "Die Gasabgabe ohne Eigenverbrauch verringerte sich um 9.553 MWh (-1,5%) auf 614.067 MWh. Der Umsatz im Gasbereich (vor Abzug der Energiesteuer) erhöht sich aufgrund der gestiegenen Durchleitungsmenge und einer Preiserhöhung im Netzbereich um 2.016\n        TEUR (+3,6%) auf 57.618 TEUR.\n        Die Umsatzerlöse der Wasserversorgung erhöhten sich entsprechend der höheren Abgabemenge sowie der Preiserhöhung zum 01.04.2025 gegenüber dem Vorjahr um 1.022 TEUR auf 6.608 TEUR (+18,3%).\n        Obwohl die Nahwärmeabgabe mit 73 MWh nur leicht angestiegen ist, konnte die Wärmeabgabe insgesamt einen Anstieg von 7.516 MWh (+10,7%) auf 77.676 MWh verzeichnen. Ursächlich hierfür ist die um 7.443 MWh (+11,46%) angestiegene Fernwärmeabgabe.\n        Die Umsatzerlöse erhöhten sich aufgrund der höheren Mengenabgabe um 429 T€ (+5%) auf 9.026 TEUR.\n        Der Materialaufwand erhöhte sich gegenüber dem Vorjahr um 3.826 TEUR oder 2,9% auf 136.615 TEUR, dies beruht im Wesentlichen auf den erhöhten Energiebezugsaufwendungen.\n        5. Beschaffung\n        Die Gesellschaft beschafft die Strom- und Gasmengen im Rahmen eines Portfoliomanagements auf der Grundlage von Fahrplänen und Forward Kontrakten. Für die Jahre 2026 und 2027 sind die Mengen weitgehend gesichert eingekauft. In geringerem Maße wurden\n        bereits Teilmengen für das Jahr 2028 beschafft. Die Beschaffung erfolgt hierbei über einen mehrjährigen und mehrstufigen Beschaffungsplan, welcher im Rahmen der Strategiesitzungen regelmäßig mit der Geschäftsführung abgestimmt wird, und eine Diversifikation\n        der Beschaffungszeitpunkte ermöglicht.\n        6. Mitarbeiterinnen und Mitarbeiter\n        Die SWS beschäftigt zum 31.12.2025 319 (Vj. 309) Mitarbeiter. Davon waren 28 Menschen in Ausbildung. Mit der anhaltend hohen Ausbildungsquote wird die SWS ihrer Rolle in der Gesellschaft gerecht, jungen Menschen einen guten Start in das Berufsleben zu\n        ermöglichen. Außerdem ist es eine gute Möglichkeit die in der Energiebranche doch teils sehr speziellen Anforderungen zu vermitteln und somit Personal mit guten Branchen- und Unternehmenskenntnissen rekrutieren zu können.\n        II. Darstellung der Lage\n        1. Ertragslage\n        Das Jahresergebnis liegt nach Verrechnung der Ertragsteuern und dem Aufwand aus der Verlustübernahme der Verkehrsbetriebe Speyer GmbH in Höhe von TEUR mit 730 TEUR um 2.132 TEUR unter dem des Vorjahres. Das Jahresergebnis wurde maßgeblich durch\n        positive steuerliche Effekte aus dem Querverbund beeinflusst.\n        Im Berichtsjahr ist der Anteil der Ertragsteuer im Vergleich zum Vorjahr deutlich geringer, da in der Berechnung des Steueraufwandes die rückläufigen Beteiligungsergebnisse der Windgesellschaften und die Verlustübernahme der Verkehrsbetriebe Speyer GmbH\n        berücksichtigt werden mussten.\n        Die Stromabgabe hat sich insgesamt um 1,14% gegenüber dem Vorjahr erhöht. Gegenüber dem Vorjahr verringerte sich die Gasabgabe bei einer geringeren Anzahl von Kunden um 1,5%. Die Wärmeabgabe erhöhte sich aufgrund einer höheren Kundenzahl, die sich durch\n        den Fernwärme-Ausbau ergibt, um 10,7%. Die Wasserabgabe ist im Berichtsjahr um 3% angestiegen. Die Besucherzahlen im Sport-Kombibad liegen über dem Vorjahr, geholfen hat der Ausfall eines benachbarten Bades.\n        Der Personalaufwand ist mit 24.439 TEUR bei einer höheren Mitarbeiterzahl von 10 weiteren Mitarbeitern (Durchschnitt ohne Auszubildende), der Inflationsausgleichszahlung, der gezahlten Lohnerhöhung und der Tarifanpassung gegenüber dem Vorjahr um 14,09\n       % gestiegen.\n        Die Abschreibungen auf Anlagen liegen investitionsbedingt mit 5.920 TEUR um 540 T€ über dem Vorjahresniveau (5.380 TEUR).\n        Der Jahresfehlbetrag der VBS wurde mit 730 TEUR (i. Vj. Fehlbetrag 1.137 TEUR) von der SWS ausgeglichen.\n        2. Entwicklung der Spartenergebnisse\n        Die Spartenergebnisse zeigten sich wie folgt:\n        Sparte                                                         2025          2024      Veränderung\n                                                                      TEUR          TEUR          TEUR\n        Stromversorgung                                                +17          +2.943        -2.926\n        Gasversorgung                                                 +3.197        +2.319         878\n        gMSB                                                           - 157         - 28          -129\n        Wasserversorgung                                               - 203         - 444         241\n        Wärmeversorgung                                                +651          +277          374\n                                                      – Seite 22 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 24,
+   "groups": {
+    "cash_flow": {
+     "score": 4.3,
+     "hits": [
+      "laufenden geschaeftstaetigkeit",
+      "investitionstaetigkeit",
+      "finanzierungstaetigkeit"
+     ]
+    },
+    "forecast": {
+     "score": 2.0,
+     "hits": [
+      "investitionen",
+      "investitionsvolumen"
+     ]
+    }
+   },
+   "text": "Aktuelles Geschäftsjahr Vorjahr\n        Strom Intelligente Messsysteme                                            922 TEUR      483 TEUR\n        Gasnetz                                                                   432 TEUR      2.891 TEUR\n        Wassernetz                                                                3.170 TEUR    1.719 TEUR\n        Fernwärmenetz                                                             3.818 TEUR    2.359 TEUR\n        Gesamt Netze                                                             11.462 TEUR    9.345 TEUR\n        Weiterhin ist auf den fortschreitenden Ausbau des Breitbands hinzuweisen. Der Bereich Telekommunikation hat ein Gesamtinvestitionsvolumen von:\n                                                                             Aktuelles Geschäftsjahr Vorjahr\n        Telekommunikation                                                         5.074 TEUR    2.690 TEUR\n        Um den rechtlichen Erfordernissen gerecht zu werden sowie auch, um die betrieblichen Prozessabläufe optimal zu gestalten, bedarf es im Bereich der Informationstechnologie stetige Investitionen.\n\n                                                                             Aktuelles Geschäftsjahr Vorjahr\n        Informationstechnologie                                                   861 TEUR      1.107 TEUR\n        Folgende Einzelinvestitionen sind im aktuellen Geschäftsjahr besonders hervorzuheben:\n                                                                                        Investitionen gesamt (inkl. Um-\n                                                                            Investitionen aktuelles Ge- buchung der Anlagen im Bau\n                                                                                  schäftsjahr aus Vorjahren)\n        Baukostenzuschuss an die Pfalzwerke für die Erhöhung der Netzanschlussdichte 746 TEUR   746 TEUR\n        Investitionen für das Kombibad                                            227 TEUR      227 TEUR\n        Neuanschaffung Kraftfahrzeuge                                             220 TEUR      220 TEUR\n        Zukünftig ist eine abgestimmte Kapitalausstattung zur Unterstützung der Investitionstätigkeit erforderlich.\n        Der Cash-Flow aus der laufenden Geschäftstätigkeit i.H.v. 10.033 TEUR (i. Vj. - 4.088 TEUR) hat sich gegenüber dem Vorjahr im Wesentlichen durch den geringeren Jahresüberschuss sowie einem deutlichen Rückgang der Forderungen und einem Anstieg der\n        Rückstellungen erhöht. Der Mittelabfluss aus der Investitionstätigkeit ist mit -21.518 TEUR (i. Vj. - 15.456 TEUR) durch höhere Investitionen in das Sach- sowie das Finanzanlagevermögen, bei deutlich geringeren erhaltenen Gewinnausschüttungen, gesunken. Die\n        Finanzierungstätigkeit ergibt einen Mittelzufluss i.H.v. 3.609 TEUR (i. Vj. - 841) was aus dem Abruf von Darlehen, den Zugängen von Ertragszuschüssen bei gezahlten Zinsen und Tilgungen resultiert.\n        Der Finanzmittelbestand betrug zum 31.12.2025 6.077 TEUR nach 13.953 TEUR im Vorjahr.\n        III. Voraussichtliche Entwicklung mit Hinweisen auf wesentliche Chancen und Risiken der künftigen Entwicklung\n        1. Voraussichtliche Entwicklung\n        Für das Geschäftsjahr 2026 erwartet die Stadtwerke Speyer GmbH, bei einem Umsatz nach Abzug von Strom- und Energiesteuer von 198.439 TEUR, ein Betriebsergebnis von 2.013 TEUR. Der voraussichtliche Verlust des bademaxx wird 2026 mit 1.894 TEUR angesetzt,\n        aus der Sparte Telekommunikation/Breitbandausbau werden Verluste i.H.v. 1.966 TEUR erwartet. Inwieweit sich die durch die Energiewende verbundenen Einschränkungen in der Wirtschaft sowie der Konflikt im Nahen Osten auf das Ergebnis der Stadtwerke Speyer\n        GmbH auswirken, kann im Augenblick nur grob abgeschätzt werden.\n        Die geplanten Investitionen belaufen sich auf 37.591 TEUR. Die Schwerpunkte der Investitionstätigkeit werden sich auf die Netze der Strom-, Gas-, Wasser- und Fernwärmeversorgung erstrecken, für den Breitbandausbau sind 5.470 TEUR geplant. Weitere 9.162 TEUR\n        sind für Investitionen in gemeinsame Betriebsanlagen geplant.\n        Die Investitionen in das Strom-, Gas- und Wassernetz dienen überwiegend der Erhaltung der Leistungsfähigkeit der Anlagen sowie der Ertüchtigung mit Blick auf die Anforderungen durch die Energiewende.\n        2. Hinweise auf Chancen und Risiken\n                                                      – Seite 24 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 25,
+   "groups": {
+    "forecast": {
+     "score": 1.0,
+     "hits": [
+      "investitionen"
+     ]
+    }
+   },
+   "text": "Die Gesellschaft hat gemäß den Vorgaben des KonTraG und der entsprechenden Anwendung für alle dem § 53 Haushaltsgrundsätzegesetz unterliegenden Unternehmen, aber auch aus eigener Überzeugung ein Risikomanagement-System aufgebaut und kontinuierlich\n        weiterentwickelt. Die erkannten Risiken wurden bezüglich Vollständigkeit, Eintrittswahrscheinlichkeit und geschätzter Schadenshöhe beurteilt und bei Notwendigkeit entsprechend angepasst.\n        Die Lage am Energiemarkt hat sich nach den letzten Jahren verbessert, doch die Unsicherheit in Europa bleibt wegen des Krieges in der Ukraine sowie dem Konflikt im Nahen Osten. Das erschwert die Prognose der wirtschaftlichen Entwicklung. Aufgrund der globalen\n        politischen Unsicherheiten ist vorsichtiges Planen weiterhin notwendig. Die zukünftigen Erträge hängen somit auch von der weiteren geopolitischen Entwicklung und der Ausgestaltung der Energiewende ab.\n        Die Stadtwerke Speyer GmbH hat das vergangene Jahr erfolgreich gemeistert, vor allem durch ihre nachhaltige, digitale und wachstumsorientierte Strategie. Auch in Krisenzeiten bleibt sie auf Kurs, um das führende grüne Energiewende-Unternehmen in Speyer zu\n        bleiben und weiterhin große Fortschritte zu erzielen.\n        Die Energiekrise hat die Energiewende beschleunigt, da nachhaltige Energiesysteme wichtiger denn je sind. Sie ist nicht nur eine Antwort auf den Klimawandel, sondern auch eine Chance für Europa und Deutschland, wettbewerbsfähig und resilient zu bleiben. Politische\n        Beschlüsse unterstreichen die Bedeutung von Energiesicherheit, Unabhängigkeit sowie einer resilienten, digitalen Energieinfrastruktur.\n        Die Stadtwerke Speyer GmbH treibt mit ihrer Wachstumsstrategie, insbesondere bei der Geothermie, die Versorgungssicherheit und sektorenübergreifende Dekarbonisierung voran. Mit dem Abschalten der letzten Kernenergieanlagen und dem Kohleausstieg bis 2030\n        gewinnt das Thema immer mehr an Bedeutung.\n        Aktuell steht die Energiewende vor allem im Zeichen der Wärmewende. Ohne Netzausbau, Innovationen und Bürokratieabbau droht die Energiewende zu scheitern - technisch ist sie möglich, doch die Kosten und der Erfolg hängen von den regulatorischen Rahmenbe-\n        dingungen ab.\n        Trotz des Wachstums erneuerbarer Energien bleibt unser Geschäft durch hohe regulatorische und politische Risiken geprägt. Kurzfristig bestehen Risiken durch mögliche Ausdehnung der Abschöpfungen, die hohen administrativen Aufwand verursachen, sowie langfristig\n        durch eine stärkere staatliche Regulierung des Strommarkts, etwa via Abschöpfungsmechanismen oder Differenzverträge.\n        Fördersysteme für erneuerbare Energien und Wasserstoffprojekte sind nur bedingt planbar. Änderungen können die Attraktivität der Projekte verringern oder zu Förderkürzungen führen. Dennoch besteht die Chance, dass die EU und die Bundesregierung ein günstigeres\n        Investitionsumfeld schaffen. Wir fordern von der Politik stabile und verlässliche Rahmenbedingungen, da willkürliche Eingriffe die Erreichung unserer Emissionsziele und den Übergang zu nachhaltigen Energien gefährden können.\n        Die Stadtwerke Speyer GmbH entwickelt sich weiterhin stetig im Kerngeschäft durch neue Produkte zu einem ganzheitlichen Systemdienstleister, vor allem in Richtung klimaschonender Energieerzeugung und -verwendung. Hier greift die Stadtwerke Speyer GmbH auf ihre\n        eigenen motivierten und innovativen Mitarbeiterinnen und Mitarbeiter zurück. Ziel ist die Vertiefung der Kunden und Mitarbeiterbindung, um Absatzrückgänge, Margendruck durch Drittanbieter sowie Kundenabwanderung an dritte Strom- und Gasanbieter auszugleichen.\n        Als zentraler Partner der Stadt Speyer für die Klimawende fördert die Stadtwerke Speyer GmbH den Ausbau erneuerbarer Energien wie Photovoltaik, Wind, Geothermie und Kraft- Wärme-Kopplung sowie die Nutzung vorhandener Energiequellen für Wärme. Zudem\n        baut sie Elektrotankstellen aus und unterstützt den Einsatz von Elektrofahrzeugen durch die Verkehrsbetriebe, um die Elektromobilität und den Klimaschutz zu stärken. Die zunehmende dezentrale Energieerzeugung stellt höhere Anforderungen an das Netz, weshalb\n        Netzsteuerung und -monitoring durch Investitionen in neue IKT-Technologien für einen Smart-City-Ausbau vorbereitet werden.\n        Bei den Investitionen in Windkraftanlagen haben die Stadtwerke Speyer GmbH dem Aufbau eigener Kompetenzen sowie eigenen Windparkentwicklungen zusammen mit Partnern den Vorzug gegeben. Dadurch liefern die meisten Anlagen im Bestand einen guten\n        Ergebnisbeitrag, welcher beim Kauf fertiger Projekte von Entwicklern nicht zu erzielen gewesen wäre. Die Wirtschaftlichkeit ist jedoch trotz umfassender wirtschaftlicher und technischer Betrachtung im Vorfeld und einem umfassenden Projektcontrolling laufender\n        Anlagen abhängig von der erreichten Windverfügbarkeit und Abschaltungen aufgrund von Artenschutzbestimmungen sowie reparaturbedingter Ausfälle, entwickelt sich aber insbesondere aufgrund der höheren Stromerlöse weiter positiv.\n        Ein weiteres Risiko stellen die steigenden Materialkosten dar, die durch globale Lieferengpässe und erhöhte Nachfrage verursacht werden. Diese Entwicklung wirkt sich auf Investitions- und Instandhaltungskosten aus und erfordert eine sorgfältige Planung sowie\n        gegebenenfalls Anpassungen bei Projekten und Beschaffungen. Gleichzeitig bietet dies die Möglichkeit, durch innovative Beschaffungsstrategien und verstärkte Kooperationen mit Lieferanten Kostensteigerungen abzufedern und nachhaltige Materialalternativen zu prüfen.\n        Witterungs- und wirtschaftsabhängige Verkaufsmengen der Gas -, Wasser- und Wärmeversorgung sind nicht beeinflussbar, ebenso zeigen die steten Energieeinsparmaßnahmen sowie die Eigenstromnutzung Wirkung. Die Stadtwerke Speyer GmbH baut daher ihr\n        Dienstleistungsangebot rund um die Energie konsequent aus, um sich von Monostrukturen zu lösen. Es werden permanent Produkte entwickelt, die es erlauben, den Kunden Komplettleistungen anzubieten und die Energieeffizienz zu steigern.\n        Volatile Energiebezugspreise bedingen den Auf- und Ausbau der Marktinstrumente zum Einkauf von Strom und Gas mit Partnern. Durch den strukturierten Strom- und Gaseinkauf und den Aufbau von Bezugsportfolien mit marktfähigen Preisen wird die Stadtwerke\n        Speyer GmbH Kundenverluste vermeiden. Handelsrichtlinien begrenzen die darin liegenden Risiken.\n        Handel und Vertrieb der Stadtwerke Speyer GmbH haben die Chancen des Marktes genutzt und sowohl im Kerngebiet der Stadtwerke Speyer GmbH als auch in Netzgebieten Dritter mit ihrem Preis-Leistungs-Verhältnis überzeugt. Hierdurch wurde die geringe\n        Wechselbereitschaft der Stammkunden untermauert, wobei Kundenverluste in anderen Netzgebieten die Erlöskraft, aufgrund des höheren Abverkauf Preises dieser Mengen im Handel, erhöhten.\n        Die Stadtwerke Speyer erweitern kontinuierlich das Fernwärmenetz, gewinnen neue Kunden und verdichten bestehende Trassen, um CO -Emissionen zu reduzieren. Dabei nutzen sie Fördermöglichkeiten des KWK-G. Zudem planen sie mit einem kommunalen Partner\n                                                             2\n        in der Gesellschaft geopfalz GmbH & Co. KG eine Geothermie-Erzeugungsanlage als Teil der Energiewende und des Ausstiegs aus fossilen Brennstoffen.\n        Durch die von der BNetzA festgelegten massiv reduzierten Eigenkapitalzinssätze in der 3. bzw. 4. Regulierungsperiode gerät die Ertragskraft der Netze stark unter Druck. Diese Auswirkungen sind auch im Unternehmensergebnis erkennbar. Unsicherheiten ergeben sich\n        ebenso vor dem Hintergrund der durch die Pandemie stark beeinflussten Zahlenwerke in Bezug auf die Fotojahre.\n        Weitere Veränderungen stehen eventuell durch die Diskussion bzgl. dem Fortbestand bzw. dem Ende fossiler Brennstoffe an, welche dem entsprechend in der Risikovorsorge berücksichtigt wurden. Weiterhin nicht abschätzbar sind die eventuellen Veränderungen aus\n        der Entscheidung des EuGH bzgl. der regulatorischen Ausgestaltung in Deutschland.\n                                                      – Seite 25 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 26,
+   "groups": {
+    "equity_ratio": {
+     "score": 1.0,
+     "hits": [
+      "eigenkapitalquote"
+     ]
+    }
+   },
+   "text": "Große Herausforderungen stellt das Messstellenbetriebsgesetz an die technische und finanzielle Leistungsfähigkeit. Es ist absehbar, dass hier auch durch die regulatorischen Vorschriften Mehrkosten anfallen, welche per Gesetz nicht am Markt realisiert, werden können.\n        Trotzdem sieht es die Stadtwerke Speyer GmbH als ihre Kernaufgabe, Messstellenbetreiber in ihren Netzen zu bleiben an. Dementsprechend wird nach technologischen und organisatorischen Optimierungsmöglichkeiten gesucht.\n        Die kommunale Zusammenarbeit mit den Umlandgemeinden wird seit vielen Jahren in unterschiedlichsten Tätigkeitsfeldern auf Augenhöhe gelebt. Die Stadtwerke Speyer GmbH ist darüber hinaus bestrebt, weitere Kooperationen einzugehen.\n        Ein Beitrag zur Kostenoptimierung durch wirtschaftliche Nutzung der Ressourcen der Stadtwerke Speyer GmbH ist auch der Ausbau der Erbringung von energiebezogenen Leistungen zur Abrechnung, IT-Betreuung und Organisation von Abläufen bei benachbarten EVU.\n        Bestehendes Systemwissen der Stadtwerke Speyer GmbH wird dadurch noch wirtschaftlicher genutzt.\n        Die Datensicherheit nimmt immer größeren Raum ein und wird bei der Stadtwerke Speyer GmbH ernst genommen. So wurde auf der Grundlage des § 11 Abs. 1a EnWG ein Informationssicherheits-Managementsystem (ISMS) eingeführt. Durch die Zertifizierung nach\n        ISO 27001 wurde bestätigt, dass die Stadtwerke Speyer GmbH die Anforderungen des IT-Sicherheitskataloges erfüllt. Das ermöglicht der Stadtwerke Speyer GmbH im eigenen Rechenzentrum Serverkapazitäten an Unternehmen auch über die eigene Branche hinaus\n        zur Verfügung zu stellen.\n        Im immer größer werdenden Zwang der Digitalisierung versteht sich die Stadtwerke Speyer GmbH als kompetenter Partner in der Stadt Speyer, um sowohl Gewerbetreibenden als auch Privatnutzern durch ihre Netz- und IT-Ausstattung sowie dem clusterweisen Aufbau\n        eines Glasfasernetzes schnelles Internet zur Verfügung zu stellen. Anfänglich wird dies die Jahresergebnisse belasten, auf Dauer sieht die Stadtwerke Speyer GmbH hierin jedoch eine Notwendigkeit sowie ein lukratives Geschäftsfeld. Auch im eigenen Haus wird die\n        Digitalisierung vorangetrieben. Die Stadtwerke Speyer GmbH erhofft sich hierdurch Prozessverbesserungen, welche die Effizienz und somit die Jahresergebnisse auch in Zukunft stützen.\n        Generell pflegen die Stadtwerke einen engen Austausch mit Banken, um Finanzierungsrisiken frühzeitig zu erkennen, und begleiten die Entwicklung durch eine vorausschauende Finanzplanung. Die volatile Situation auf den Finanzmärkten sowie neue Anforderungen durch\n        die Energiewende werden sich in einem wachsenden Bedarf nach Kapital und höheren Finanzierungskosten zeigen. Die Finanzierung der steigenden Investitionen stellt die Stadtwerke vor stetig steigende Herausforderungen. Wünschenswert wäre in diesem Zusammenhang\n        eine Stabilisierung der Eigenkapitalquote bzw. die Thesaurierung des Ergebnisses.\n        Der steuerliche Querverbund der ertragsstarken Energiesparten mit dem Verlustbetrieb bademaxx sowie der Verluste VBS gerät zunehmend in den Fokus des BMF und der EU-Kommission. Somit steigt die Gefahr, dass dieser als unzulässige Beihilfe eingestuft und\n        rückabgewickelt werden muss.\n        Speyer, den 12. Juni 2026\n                                                       Stadtwerke Speyer GmbH\n                                                         Geschäftsführung\n                                                         Georg Weyrich\n\n                                                      – Seite 26 von 26 –\n                                                   Tag der Erstellung: 09.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  }
+ ]
+}

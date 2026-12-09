@@ -1,0 +1,18 @@
+{
+ "script": "code/2_extraction/check_inputs.py",
+ "version": "1.1",
+ "run_at": "2026-12-09T11:24:37",
+ "worksheet": "data/sampling/candidates_worksheet_handcheck_20261205.csv",
+ "decisions_file": "data/extracted/review_decisions.csv",
+ "n_decisions": 2,
+ "tolerances": {
+  "1a": 0.001,
+  "1b": 0.02,
+  "ratio_pp": 0.5,
+  "rollforward_eur_m": 0.5,
+  "unit_jump": 1000.0,
+  "screen_total_assets": 0.01,
+  "profit_jump": 2.0,
+  "capex_jump": 1.5
+ }
+}

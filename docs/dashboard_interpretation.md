@@ -1,0 +1,5 @@
+- If investment doubles and the cities keep their current profit and payment policy, 9 of 13 Stadtwerke are below 25% equity by 2030.
+- 8 of these 9 also fall below 20% by 2034. The exception is Eutin (20.3% in 2035).
+- Payout: Lehrte, Halberstadt, Kleve and Eichsfeld transfer 100% of their profit, so their equity hardly grows while their assets do. If they kept half, all except Eichsfeld would stay above 25%. Eutin already keeps half and would need to keep almost all of it.
+- Earnings: Ettlingen and Gunzenhausen made a loss in the base year, and Speyer earned EUR 1.4m while investing EUR 21.7m. Keeping profit cannot help here. But this rests on one weak year: with last year's profit, Speyer and Gunzenhausen would stay above 25%.
+- Capital: ZVO starts at 21.2%, already below the line. None of the four tested actions brings it back to 25%.

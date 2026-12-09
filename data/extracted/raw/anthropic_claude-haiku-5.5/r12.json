@@ -1,0 +1,474 @@
+{
+  "utility_id": "r12",
+  "report_file": "data/sampling/checklist/r12_JA_2025.pdf",
+  "prompt_version": "v2.1",
+  "metadata": {
+    "fiscal_year": "2025",
+    "entity_type": "single",
+    "accounting_standard": "HGB",
+    "pl_layout": "GKV",
+    "has_cash_flow_statement": "n",
+    "has_profit_transfer_agreement": {
+      "answer": "y",
+      "quote": "Es besteht ein Gewinnabführungsvertrag mit der NOSA GmbH Holding der Stadt Halberstadt.",
+      "page_pdf": 12,
+      "page_printed": "12"
+    }
+  },
+  "core": {
+    "total_assets": {
+      "status": "found",
+      "value_current": "98.424.603,10",
+      "value_prior": "91.579.479,18",
+      "unit": "€",
+      "page_pdf": 10,
+      "page_printed": "10",
+      "label": "[no label: last line of Aktiva]",
+      "note": ""
+    },
+    "equity": {
+      "status": "found",
+      "value_current": "29.444.936,59",
+      "value_prior": "29.444.936,59",
+      "unit": "€",
+      "page_pdf": 10,
+      "page_printed": "10",
+      "label": "[no label: subtotal A. EIGENKAPITAL]",
+      "note": "Single entity (Einzelabschluss), no group accounts on pages."
+    },
+    "special_item_grants": {
+      "status": "found",
+      "value_current": "7.037.804,63",
+      "value_prior": "6.962.436,52",
+      "unit": "€",
+      "page_pdf": 10,
+      "page_printed": "10",
+      "label": "B. EMPFANGENE ERTRAGSZUSCHÜSSE",
+      "note": "No separate Sonderposten line for Investitionszuschüsse; these are customer Ertragszuschüsse (Baukostenzuschüsse). No Emissionsberechtigungen line on this balance sheet."
+    },
+    "bank_debt": {
+      "status": "found",
+      "value_current": "25.833.164,08",
+      "value_prior": "25.129.561,21",
+      "unit": "€",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "D. VERBINDLICHKEITEN 1. Verbindlichkeiten gegenüber Kreditinstituten",
+      "note": "Not included: 4. Verbindlichkeiten gegenüber verbundenen Unternehmen 5.554.636,29 € (Gewinnabführung an Gesellschafterin); 5. Verbindlichkeiten gegenüber Unternehmen, mit denen ein Beteiligungsverhältnis besteht 1.640.921,55 €."
+    },
+    "cash": {
+      "status": "found",
+      "value_current": "16.939.432,79",
+      "value_prior": "9.355.952,84",
+      "unit": "€",
+      "page_pdf": 10,
+      "page_printed": "10",
+      "label": "III. Kassenbestand, Guthaben bei Kreditinstituten und Schecks",
+      "note": ""
+    },
+    "depreciation": {
+      "status": "found",
+      "value_current": "5.745.976,21",
+      "value_prior": "5.761.139,10",
+      "unit": "€",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen",
+      "note": "Single line in GKV P&L; no grant release netting stated."
+    },
+    "interest_expense": {
+      "status": "found",
+      "value_current": "825.015,45",
+      "value_prior": "587.800,03",
+      "unit": "€",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "10. Zinsen und ähnliche Aufwendungen",
+      "note": ""
+    },
+    "net_profit": {
+      "status": "found",
+      "value_current": "0,00",
+      "value_prior": "0,00",
+      "unit": "€",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "16. Jahresüberschuss",
+      "note": "Profit transfer agreement in place; 15. Aufgrund eines Ergebnisabführungsvertrages abgeführter Gewinn 7.480.977,97 € (Vorjahr 3.415.298,23 €) on same page. Pre-split result line: 12. Ergebnis nach Steuern vom Einkommen und vom Ertrag 9.616.318,27 €."
+    },
+    "capex_ppe": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung among the pages."
+    },
+    "capex_intangible": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung among the pages."
+    },
+    "grants_received": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung among the pages."
+    },
+    "owner_equity_injection": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung and no Eigenkapitalspiegel among the pages."
+    },
+    "city_loss_compensation": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No amount of a transport or pool loss or of a covering payment printed.",
+      "qv_direction": null,
+      "quote": null
+    },
+    "stated_equity_ratio_pct": {
+      "status": "found",
+      "value_current": "29,9",
+      "value_prior": "32,2",
+      "unit": "%",
+      "page_pdf": 4,
+      "page_printed": "4",
+      "label": "Eigenkapitalquote",
+      "note": "",
+      "quote": "Die Eigenkapitalquote beträgt zum Ende des Geschäftsjahres 2025 29,9% (Vorjahr: 32,2%)."
+    },
+    "planned_capex_next_year": {
+      "status": "found",
+      "value_current": "10,3",
+      "value_prior": null,
+      "unit": "Mio. €",
+      "page_pdf": 6,
+      "page_printed": "6",
+      "label": "Für 2026 sind insgesamt rd. 10,3 Mio. € Investitionen geplant.",
+      "note": "",
+      "period_text": "2026"
+    },
+    "grant_release": {
+      "status": "found",
+      "value_current": "523",
+      "value_prior": null,
+      "unit": "T€",
+      "page_pdf": 15,
+      "page_printed": "15",
+      "label": "Die empfangenen Ertragszuschüsse wurden im Berichtsjahr in Höhe von 523 T€ umsatzwirksam aufgelöst.",
+      "note": "Prior year not printed."
+    }
+  },
+  "helpers": {
+    "h_total_passiva": {
+      "status": "found",
+      "value_current": "98.424.603,10",
+      "value_prior": "91.579.479,18",
+      "unit": "€",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "[no label: last line of Passiva]",
+      "note": ""
+    },
+    "h_asset_groups": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "63.804.535,21",
+          "value_prior": "61.172.483,18",
+          "unit": "€",
+          "page_pdf": 10,
+          "page_printed": "10",
+          "label": "[no label: subtotal A. ANLAGEVERMÖGEN]",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "34.159.575,05",
+          "value_prior": "30.167.963,91",
+          "unit": "€",
+          "page_pdf": 10,
+          "page_printed": "10",
+          "label": "[no label: subtotal B. UMLAUFVERMÖGEN]",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "460.492,84",
+          "value_prior": "239.032,09",
+          "unit": "€",
+          "page_pdf": 10,
+          "page_printed": "10",
+          "label": "C. RECHNUNGSABGRENZUNGSPOSTEN",
+          "note": ""
+        }
+      ]
+    },
+    "h_equity_parts": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "10.000.000,00",
+          "value_prior": "10.000.000,00",
+          "unit": "€",
+          "page_pdf": 10,
+          "page_printed": "10",
+          "label": "I. Gezeichnetes Kapital",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "17.249.957,70",
+          "value_prior": "17.249.957,70",
+          "unit": "€",
+          "page_pdf": 10,
+          "page_printed": "10",
+          "label": "II. Kapitalrücklage",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "2.194.978,89",
+          "value_prior": "2.194.978,89",
+          "unit": "€",
+          "page_pdf": 10,
+          "page_printed": "10",
+          "label": "III. Gewinnrücklagen",
+          "note": "Subtotal of the two lines below."
+        },
+        {
+          "status": "found",
+          "value_current": "582.584,89",
+          "value_prior": "582.584,89",
+          "unit": "€",
+          "page_pdf": 10,
+          "page_printed": "10",
+          "label": "1. Sonderrücklage gemäß § 17 Abs. 4 DMBilG",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "1.612.394,00",
+          "value_prior": "1.612.394,00",
+          "unit": "€",
+          "page_pdf": 10,
+          "page_printed": "10",
+          "label": "2. Andere Gewinnrücklagen",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "0,00",
+          "value_prior": "0,00",
+          "unit": "€",
+          "page_pdf": 12,
+          "page_printed": "12",
+          "label": "16. Jahresüberschuss",
+          "note": "No Gewinnvortrag or Bilanzgewinn line printed."
+        }
+      ]
+    },
+    "h_capital_reserve": {
+      "status": "found",
+      "value_current": "17.249.957,70",
+      "value_prior": "17.249.957,70",
+      "unit": "€",
+      "page_pdf": 10,
+      "page_printed": "10",
+      "label": "II. Kapitalrücklage",
+      "note": ""
+    },
+    "h_provisions": {
+      "status": "found",
+      "value_current": "19.860.232,45",
+      "value_prior": "16.289.531,77",
+      "unit": "€",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "C. RÜCKSTELLUNGEN",
+      "note": "Total line printed without label."
+    },
+    "h_liabilities_total": {
+      "status": "found",
+      "value_current": "42.080.291,93",
+      "value_prior": "38.876.139,58",
+      "unit": "€",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "[no label: subtotal D. VERBINDLICHKEITEN]",
+      "note": ""
+    },
+    "h_bank_debt_maturity": {
+      "status": "found",
+      "value_current": "25.833.164,08",
+      "value_prior": "-25.129.561,21",
+      "unit": "€",
+      "page_pdf": 15,
+      "page_printed": "15",
+      "label": "1. Verbindlichkeiten gegenüber Kreditinstituten (Verbindlichkeitenspiegel, Gesamtbetrag)",
+      "note": "Prior-year figure is printed in the row below the current-year figure, with a leading minus sign as printed."
+    },
+    "h_cash_fund_end": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung among the pages."
+    },
+    "h_dep_schedule": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "174.105,96",
+          "value_prior": null,
+          "unit": "€",
+          "page_pdf": 19,
+          "page_printed": "19",
+          "label": "I. Immaterielle Vermögensgegenstände (Entgeltlich erworbene Konzessionen ..., Zugänge der Abschreibungen)",
+          "note": "Single row, no subtotal printed."
+        },
+        {
+          "status": "found",
+          "value_current": "5.571.870,25",
+          "value_prior": null,
+          "unit": "€",
+          "page_pdf": 20,
+          "page_printed": "20",
+          "label": "II. Sachanlagen (Subtotal, Zugänge der Abschreibungen)",
+          "note": ""
+        }
+      ]
+    },
+    "h_dep_cf": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung among the pages."
+    },
+    "h_interest_paid": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung among the pages."
+    },
+    "h_interest_unwinding": {
+      "status": "found",
+      "value_current": "124.590,05",
+      "value_prior": "135.637,43",
+      "unit": "€",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "- davon aus Aufzinsung (unter 10. Zinsen und ähnliche Aufwendungen)",
+      "note": ""
+    },
+    "h_profit_transferred": {
+      "status": "found",
+      "value_current": "7.480.977,97",
+      "value_prior": "3.415.298,23",
+      "unit": "€",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "15. Aufgrund eines Ergebnisabführungsvertrages abgeführter Gewinn",
+      "note": ""
+    },
+    "h_loss_absorption_income": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Ertraege aus Verlustuebernahme line."
+    },
+    "h_dividend_paid": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No Kapitalflussrechnung; profit is transferred under the profit transfer agreement."
+    },
+    "h_appropriation": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No payout or appropriation of profit printed.",
+      "quote": null
+    },
+    "h_retention_quote": {
+      "answer": "n",
+      "quote": null,
+      "page_pdf": null,
+      "page_printed": null
+    },
+    "h_equity_other_movements": {
+      "answer": null,
+      "quote": null,
+      "page_pdf": null,
+      "page_printed": null
+    },
+    "h_additions_ppe": {
+      "status": "found",
+      "value_current": "8.431.832,32",
+      "value_prior": null,
+      "unit": "€",
+      "page_pdf": 19,
+      "page_printed": "19",
+      "label": "II. Sachanlagen (Subtotal, Zugänge)",
+      "note": ""
+    },
+    "h_additions_intangible": {
+      "status": "found",
+      "value_current": "838.583,96",
+      "value_prior": null,
+      "unit": "€",
+      "page_pdf": 18,
+      "page_printed": "18",
+      "label": "I. Immaterielle Vermögensgegenstände (Entgeltlich erworbene Konzessionen ..., Zugänge)",
+      "note": "Single row, no subtotal printed."
+    }
+  }
+}

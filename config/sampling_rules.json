@@ -1,0 +1,22 @@
+{
+  "_comment": "Fixed BEFORE the draw. Do not change after seeing results. Thresholds from Agora Energiewende, Stiftung Klimaneutralitaet, Dezernat Zukunft (2025), Abb. 10.",
+  "seed": 20261202,
+  "n_candidates": 45,
+  "thresholds": {
+    "total_assets_small_below_eur_m": 50,
+    "total_assets_large_above_eur_m": 500,
+    "equity_ratio_low_below_pct": 20,
+    "equity_ratio_high_above_pct": 75,
+    "supra_regional_from_municipalities": 15
+  },
+  "quotas": {
+    "public_energy_group": 0,
+    "medium_sized_stadtwerk": 7,
+    "medium_regional_operator": 3,
+    "small_classic": 4,
+    "small_highly_indebted": 2,
+    "small_wealthy": 2,
+    "private_energy_group": 0
+  },
+  "reserves_per_cluster": 2
+}

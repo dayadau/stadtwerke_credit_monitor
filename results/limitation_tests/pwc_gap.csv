@@ -1,0 +1,5 @@
+case,start_assets_eur_bn,depreciation_2030,depreciation_2035,need_group_1,need_group_2,need_group_3,group_3_share_of_investment,need_group_4,need_group_5,need_total_2035
+1 first benchmark,289,83,195,17.1,7.4,3.3,0.048,0.0,0.0,27.8
+"2 + old assets of mixed age, size from PwC's depreciation",184,89,186,16.5,7.8,5.3,0.077,2.7,0.0,32.3
+3 + current assets grow too,184,89,186,20.2,9.8,7.2,0.105,4.6,0.0,41.8
+PwC (2025),not published,89,193,19,9,7,0.1,5,0,40

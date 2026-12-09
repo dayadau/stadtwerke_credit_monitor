@@ -1,0 +1,60 @@
+{
+  "step": "draw",
+  "script_version": "1.0",
+  "script_sha256": "d1785f75bd7c19998c3f587f8fff2f0e57657655bcd74bce31e3ce7d727598ad",
+  "run_at_utc": "2026-12-02T20:27:59+00:00",
+  "python": "3.12.7",
+  "seed": 20261202,
+  "n_candidates": 45,
+  "rules_file": {
+    "path": "/Users/dayadau/stadtwerke-credit-monitor/config/sampling_rules.json",
+    "sha256": "d3331747e4476a103e2f97dc2a2bb4a7375ed64ce76d3e608081c415e4ad8119"
+  },
+  "exclude_file": {
+    "path": "/Users/dayadau/stadtwerke-credit-monitor/config/exclude_keywords.txt",
+    "sha256": "840cc722c0df067ce89187b1eb8f335cfa261dd7825de9217862dfb8e56a6c71",
+    "keywords": [
+      "Flughafen",
+      "Airport",
+      "Chemiepark",
+      "Industriepark",
+      "Chempark",
+      "Infraserv",
+      "DB Energie",
+      "Deutsche Bahn",
+      "Amprion",
+      "TenneT",
+      "TransnetBW",
+      "50Hertz",
+      "Open Grid Europe"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "/Users/dayadau/stadtwerke-credit-monitor/data/raw/mastr/mastr_strom_2026-12-02.csv",
+      "sha256": "6e338a6c961597841dfbad4c7ebfe3c19dbfca32f7540090bcfa02495ef1ffb5",
+      "rows": 869,
+      "name_col": "Name des Marktakteurs",
+      "id_col": "MaStR-Nr.",
+      "state_col": "Bundesland"
+    },
+    {
+      "path": "/Users/dayadau/stadtwerke-credit-monitor/data/raw/mastr/mastr_gas_2026-12-02.csv",
+      "sha256": "44a4841b6be40e14525d8f952bdf1c514f13925faf0dfbb7b574b0bf3e9ac86d",
+      "rows": 717,
+      "name_col": "Name des Marktakteurs",
+      "id_col": "MaStR-Nr.",
+      "state_col": "Bundesland"
+    }
+  ],
+  "rows_with_name": 1586,
+  "duplicates_removed": 532,
+  "excluded_by_keyword": 27,
+  "frame_size": 1027,
+  "outputs": {
+    "random_order_full.csv": 1027,
+    "candidates_worksheet.csv": 45,
+    "frame_duplicates.csv": 532,
+    "frame_excluded.csv": 27
+  }
+}

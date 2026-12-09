@@ -1,0 +1,59 @@
+{
+  "step": "select",
+  "script_version": "1.1",
+  "run_at_utc": "2026-12-05T17:00:54+00:00",
+  "worksheet": {
+    "path": "/Users/dayadau/stadtwerke-credit-monitor/data/sampling/candidates_worksheet_handcheck_20261205.csv",
+    "sha256": "00c219ff1de3a4a06acfbe29c00bca897c6cb47f0365ce3ab8f69fb2be4b87b2"
+  },
+  "rules_file": {
+    "path": "/Users/dayadau/stadtwerke-credit-monitor/config/sampling_rules.json",
+    "sha256": "8f05f7a695a6cc330d318fe25ca988b413e32f4c9443807f76e704c08a3eb403"
+  },
+  "thresholds": {
+    "total_assets_small_below_eur_m": 50,
+    "total_assets_large_above_eur_m": 500,
+    "equity_ratio_low_below_pct": 20,
+    "equity_ratio_high_above_pct": 75,
+    "supra_regional_from_municipalities": 15
+  },
+  "quotas": {
+    "public_energy_group": 0,
+    "medium_sized_stadtwerk": 7,
+    "medium_regional_operator": 3,
+    "small_classic": 4,
+    "small_highly_indebted": 2,
+    "small_wealthy": 2,
+    "private_energy_group": 0
+  },
+  "accepted": {
+    "public_energy_group": 0,
+    "medium_sized_stadtwerk": 7,
+    "medium_regional_operator": 1,
+    "small_classic": 4,
+    "small_highly_indebted": 0,
+    "small_wealthy": 2,
+    "private_energy_group": 0
+  },
+  "reserves": {
+    "public_energy_group": 0,
+    "medium_sized_stadtwerk": 2,
+    "medium_regional_operator": 0,
+    "small_classic": 2,
+    "small_highly_indebted": 0,
+    "small_wealthy": 0,
+    "private_energy_group": 0
+  },
+  "shortfall": {
+    "medium_regional_operator": 2,
+    "small_highly_indebted": 2
+  },
+  "status_counts": {
+    "quota_full": 22,
+    "sample": 14,
+    "ineligible": 18,
+    "reserve": 4,
+    "excluded": 2
+  },
+  "screened_down_to_rank": 60
+}

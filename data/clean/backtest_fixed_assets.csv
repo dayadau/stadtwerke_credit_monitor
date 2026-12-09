@@ -1,0 +1,12 @@
+utility_id,fixed_assets_prior,fixed_assets_actual,unit,page_pdf,source
+r02,106.232063,115.260230,EUR m,5,Summe Anlagevermoegen
+r05,344.869258,350.585643,EUR m,1,subtotal A. Anlagevermoegen
+r06,15.568404,17.538768,EUR m,4,A. Anlagevermoegen
+r08,10.323323,11.833504,EUR m,7,Summe Anlagevermoegen
+r11,53.018660,55.122973,EUR m,6,A. Anlagevermoegen
+r12,61.172483,63.804535,EUR m,10,subtotal A. Anlagevermoegen
+r14,92.459700,109.156184,EUR m,17,subtotal A. Anlagevermoegen
+r15,18.263946,19.128523,EUR m,6,A. Anlagevermoegen
+r16,48.810398,52.302615,EUR m,10,subtotal A. Anlagevermoegen
+r17,13.987000,14.991294,EUR m,8,I + II + III added up (no total printed; prior year in TEUR)
+r50,11.174520,10.799815,EUR m,8,A. Anlagevermoegen

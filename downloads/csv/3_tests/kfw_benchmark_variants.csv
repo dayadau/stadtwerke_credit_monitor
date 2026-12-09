@@ -1,0 +1,7 @@
+﻿variant,group_1,group_2,group_3,group_4,group_5,total_need_2035_eur_bn,depreciation_2025_2035_eur_bn
+base: our model with PwC inputs,17.1,7.4,3.3,0.0,0.0,27.8,195
+fixed assets stay 80% of total assets,20.6,9.2,5.1,1.1,0.0,36.1,195
+smaller start balance sheet (EUR 200 bn),18.2,9.3,6.5,3.7,0.0,37.7,156
+larger start balance sheet (EUR 320 bn),16.7,6.7,2.2,0.0,0.0,25.6,209
+new assets last 35 years (setting of our tool),19.3,8.8,4.8,0.7,0.0,33.6,166
+PwC (2025),19,9,7,5,0,40,193

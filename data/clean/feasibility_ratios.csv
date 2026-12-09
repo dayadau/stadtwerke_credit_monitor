@@ -1,0 +1,7 @@
+utility,fiscal_year,gaap,equity_mio,total_assets_mio,equity_ratio_pct,stated_ratio_pct,diff_pp,flag,op_cf_mio,capex_mio,cf_capex_coverage
+Osnabrück,2025,HGB,231.7,1006.1,23.03,23.0,0.03,ok,75.9,110.5,0.69
+MVV,2025 (FY to 30.9.2025),IFRS,2615.2,6634.1,39.42,44.1,-4.68,CHECK,462.3,466.4,0.99
+Osterholz,2025,HGB,47.4,120.7,39.28,39.3,-0.02,ok,15.3,11.2,1.37
+Köln,2025,HGB,,7888.9,,,,,,,
+Köln,2024,HGB,2528.1,7709.3,32.79,32.8,-0.01,ok,664.1,715.3,0.93
+Augsburg,2025,HGB,,,,,,,,,

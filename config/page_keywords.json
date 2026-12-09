@@ -1,0 +1,296 @@
+{
+  "_about": "Keywords for code/find_pages.py. Taken from the 'Search:' lines of docs/data_dictionary.md (5 Dec 2026), grouped by the report section where the fields are printed. All keywords are lower case and in ASCII form (ae, oe, ue, ss), because find_pages.py normalises the page text the same way. A page is a candidate for a group if it hits at least min_hits different keywords (and one require_any word, if given). The best max_pages pages per group are kept. 'fields' lists the data dictionary fields (core and helper) the group serves; it is used for the coverage log. 'neighbours': also keep the page before/after a chosen page if it is a candidate for the same group or (after) a continuation page full of amounts - statements often run over two pages (Aktiva/Passiva, equity statement, Anlagenspiegel).",
+  "version": "1.2",
+  "skip_page_if_any": [
+    "inhaltsverzeichnis"
+  ],
+  "groups": {
+    "balance_sheet": {
+      "fields": [
+        "total_assets",
+        "equity",
+        "special_item_grants",
+        "bank_debt",
+        "cash",
+        "h_total_passiva",
+        "h_asset_groups",
+        "h_equity_parts",
+        "h_capital_reserve",
+        "h_provisions",
+        "h_liabilities_total"
+      ],
+      "keywords": [
+        "bilanz",
+        "aktiva",
+        "passiva",
+        "summe aktiva",
+        "summe passiva",
+        "bilanzsumme",
+        "anlagevermoegen",
+        "umlaufvermoegen",
+        "eigenkapital",
+        "gezeichnetes kapital",
+        "kapitalruecklage",
+        "gewinnruecklagen",
+        "kapitalanteile",
+        "sonderposten",
+        "rueckstellungen",
+        "verbindlichkeiten gegenueber kreditinstituten",
+        "kassenbestand",
+        "guthaben bei kreditinstituten",
+        "rechnungsabgrenzungsposten"
+      ],
+      "min_hits": 4,
+      "max_pages": 4,
+      "table": true,
+      "neighbours": true
+    },
+    "income_statement": {
+      "fields": [
+        "depreciation",
+        "interest_expense",
+        "net_profit",
+        "h_profit_transferred",
+        "h_loss_absorption_income"
+      ],
+      "keywords": [
+        "gewinn- und verlustrechnung",
+        "umsatzerloese",
+        "materialaufwand",
+        "personalaufwand",
+        "abschreibungen auf immaterielle vermoegensgegenstaende",
+        "sonstige betriebliche ertraege",
+        "zinsen und aehnliche aufwendungen",
+        "steuern vom einkommen",
+        "jahresueberschuss",
+        "konzernjahresueberschuss",
+        "jahresfehlbetrag",
+        "abgefuehrte gewinne",
+        "ertraege aus verlustuebernahme"
+      ],
+      "min_hits": 4,
+      "max_pages": 3,
+      "table": true,
+      "neighbours": true
+    },
+    "cash_flow": {
+      "fields": [
+        "capex_ppe",
+        "capex_intangible",
+        "grants_received",
+        "owner_equity_injection",
+        "h_cash_fund_end",
+        "h_dep_cf",
+        "h_interest_paid",
+        "h_dividend_paid"
+      ],
+      "keywords": [
+        "kapitalflussrechnung",
+        "laufenden geschaeftstaetigkeit",
+        "investitionstaetigkeit",
+        "finanzierungstaetigkeit",
+        "finanzmittelfonds",
+        "auszahlungen fuer investitionen in das sachanlagevermoegen",
+        "auszahlungen fuer investitionen in das immaterielle anlagevermoegen",
+        "einzahlungen aus erhaltenen zuschuessen",
+        "investitionszuschuessen",
+        "eigenkapitalzufuehrung",
+        "gezahlte zinsen",
+        "auszahlungen an gesellschafter",
+        "dividende"
+      ],
+      "min_hits": 3,
+      "max_pages": 3,
+      "table": true,
+      "neighbours": true
+    },
+    "fixed_asset_schedule": {
+      "fields": [
+        "h_dep_schedule",
+        "h_additions_ppe",
+        "h_additions_intangible"
+      ],
+      "keywords": [
+        "anlagenspiegel",
+        "anlagengitter",
+        "entwicklung des anlagevermoegens",
+        "anschaffungs- und herstellungskosten",
+        "zugaenge",
+        "abgaenge",
+        "umbuchungen",
+        "kumulierte abschreibungen",
+        "abschreibungen des geschaeftsjahres",
+        "immaterielle vermoegensgegenstaende",
+        "sachanlagen",
+        "zugang",
+        "abgang",
+        "umbuchung",
+        "ahk"
+      ],
+      "min_hits": 4,
+      "max_pages": 3,
+      "table": true,
+      "neighbours": true
+    },
+    "liabilities_schedule": {
+      "fields": [
+        "h_bank_debt_maturity"
+      ],
+      "keywords": [
+        "verbindlichkeitenspiegel",
+        "folgende restlaufzeiten",
+        "davon restlaufzeit",
+        "restlaufzeit",
+        "bis zu 1 jahr",
+        "bis 1 jahr",
+        "bis zu einem jahr",
+        "1 bis 5 jahre",
+        "ueber 5 jahre",
+        "mehr als 5 jahre",
+        "mehr als fuenf jahre",
+        "ueber fuenf jahre",
+        "verbindlichkeiten gegenueber kreditinstituten"
+      ],
+      "min_hits": 3,
+      "max_pages": 2,
+      "table": true,
+      "neighbours": true
+    },
+    "equity_statement": {
+      "fields": [
+        "h_equity_other_movements",
+        "owner_equity_injection"
+      ],
+      "keywords": [
+        "eigenkapitalspiegel",
+        "entwicklung des eigenkapitals",
+        "eigenkapitalveraenderungsrechnung",
+        "konzerneigenkapitalspiegel"
+      ],
+      "min_hits": 1,
+      "max_pages": 2,
+      "table": true,
+      "neighbours": true
+    },
+    "profit_appropriation": {
+      "fields": [
+        "h_appropriation",
+        "h_retention_quote",
+        "h_profit_transferred",
+        "h_dividend_paid"
+      ],
+      "keywords": [
+        "gewinnverwendung",
+        "ergebnisverwendung",
+        "verwendung des jahres",
+        "ausschuettung",
+        "vorabausschuettung",
+        "vortrag auf neue rechnung",
+        "einstellung in die",
+        "gewinnruecklagen eingestellt",
+        "dividende",
+        "gewinnabfuehrungsvertrag",
+        "ergebnisabfuehrungsvertrag",
+        "thesauriert",
+        "bilanzgewinn",
+        "verbleibt im unternehmen",
+        "abfuehrung an den haushalt",
+        "ergebnisverwendungsvorschlag",
+        "gewinnverwendungsvorschlag",
+        "auf neue rechnung vorzutragen"
+      ],
+      "min_hits": 1,
+      "max_pages": 3,
+      "table": false
+    },
+    "querverbund": {
+      "fields": [
+        "city_loss_compensation"
+      ],
+      "keywords": [
+        "querverbund",
+        "verlustausgleich",
+        "verlustuebernahme",
+        "oepnv",
+        "baeder",
+        "betrauungsakt",
+        "ausgleichszahlung",
+        "nahverkehr",
+        "schwimmbad",
+        "freibad",
+        "hallenbad"
+      ],
+      "min_hits": 2,
+      "max_pages": 3,
+      "table": false
+    },
+    "grant_notes": {
+      "fields": [
+        "grant_release",
+        "special_item_grants",
+        "grants_received"
+      ],
+      "keywords": [
+        "aufloesung des sonderpostens",
+        "aufloesung von sonderposten",
+        "aufloesung der sonderposten",
+        "aufloesung von investitionszuschuessen",
+        "aufloesung der baukostenzuschuesse",
+        "aufloesung von baukostenzuschuessen",
+        "ertraege aus der aufloesung",
+        "ertragszuschuesse",
+        "baukostenzuschuesse"
+      ],
+      "min_hits": 1,
+      "max_pages": 2,
+      "table": false
+    },
+    "interest_notes": {
+      "fields": [
+        "h_interest_unwinding"
+      ],
+      "keywords": [
+        "aufzinsung"
+      ],
+      "min_hits": 1,
+      "max_pages": 2,
+      "table": false
+    },
+    "equity_ratio": {
+      "fields": [
+        "stated_equity_ratio_pct"
+      ],
+      "keywords": [
+        "eigenkapitalquote"
+      ],
+      "min_hits": 1,
+      "max_pages": 2,
+      "table": false
+    },
+    "forecast": {
+      "fields": [
+        "planned_capex_next_year"
+      ],
+      "keywords": [
+        "investitionen",
+        "investitionsvolumen",
+        "investitionsprogramm",
+        "wirtschaftsplan",
+        "investitionsplan"
+      ],
+      "require_any": [
+        "prognose",
+        "geplant",
+        "planen",
+        "vorgesehen",
+        "wirtschaftsplan",
+        "erwarten",
+        "kommenden",
+        "zukuenftig"
+      ],
+      "min_hits": 1,
+      "max_pages": 3,
+      "table": false
+    }
+  }
+}

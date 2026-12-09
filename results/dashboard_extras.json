@@ -1,0 +1,257 @@
+{
+ "r02": {
+  "m": 2.0,
+  "profit_2035": -1.2324196189820569,
+  "cost_inj": 40.012463107217144,
+  "last_year": {
+   "profit": 0.425746,
+   "b25": {
+    "plan, status quo": 2031,
+    "plan, full retention": 2033,
+    "plan, no injections": 2031,
+    "1.5x, status quo": 2030,
+    "1.5x, full retention": 2031,
+    "1.5x, no injections": 2030,
+    "2x, status quo": 2028,
+    "2x, full retention": 2029,
+    "2x, no injections": 2028,
+    "3x, status quo": 2027,
+    "3x, full retention": 2027,
+    "3x, no injections": 2027
+   }
+  }
+ },
+ "r05": {
+  "m": 3.0,
+  "profit_2035": 20.687051020297762,
+  "cost_inj": 15.733094394029338,
+  "last_year": {
+   "profit": 0.153658,
+   "b25": {
+    "plan, status quo": 2029,
+    "plan, full retention": 2029,
+    "plan, no injections": 2029,
+    "1.5x, status quo": 2031,
+    "1.5x, full retention": 2031,
+    "1.5x, no injections": 2031,
+    "2x, status quo": 2028,
+    "2x, full retention": 2028,
+    "2x, no injections": 2028,
+    "3x, status quo": 2027,
+    "3x, full retention": 2027,
+    "3x, no injections": 2027
+   }
+  }
+ },
+ "r06": {
+  "m": 2.0,
+  "profit_2035": 1.0359507186276575,
+  "flat_keep": 0.0,
+  "last_year": {
+   "profit": 0.741927,
+   "b25": {
+    "1.5x, status quo": null,
+    "1.5x, full retention": null,
+    "1.5x, no injections": null,
+    "2x, status quo": null,
+    "2x, full retention": null,
+    "2x, no injections": null,
+    "3x, status quo": null,
+    "3x, full retention": null,
+    "3x, no injections": 2033
+   }
+  }
+ },
+ "r08": {
+  "m": 2.0,
+  "profit_2035": 4.565872919819592,
+  "flat_keep": 0.3188619771650637,
+  "last_year": {
+   "profit": 1.505514,
+   "b25": {
+    "1.5x, status quo": null,
+    "1.5x, full retention": null,
+    "1.5x, no injections": null,
+    "2x, status quo": null,
+    "2x, full retention": null,
+    "2x, no injections": null,
+    "3x, status quo": null,
+    "3x, full retention": null,
+    "3x, no injections": null
+   }
+  }
+ },
+ "r11": {
+  "m": 2.0,
+  "profit_2035": 5.849017897280705,
+  "cost_keep": 9.216006993509367,
+  "cost_inj": 9.111517984126998,
+  "flat_keep": 0.36112980251856946,
+  "last_year": {
+   "profit": 2.244923,
+   "b25": {
+    "1.5x, status quo": 2029,
+    "1.5x, full retention": null,
+    "1.5x, no injections": 2027,
+    "2x, status quo": 2027,
+    "2x, full retention": null,
+    "2x, no injections": 2026,
+    "3x, status quo": 2026,
+    "3x, full retention": null,
+    "3x, no injections": 2026
+   }
+  }
+ },
+ "r12": {
+  "m": 2.0,
+  "profit_2035": 15.595491918465886,
+  "cost_keep": 22.645538264600248,
+  "cost_inj": 24.168577178571432,
+  "flat_keep": 0.3230670799803372,
+  "last_year": {
+   "profit": 3.415298,
+   "b25": {
+    "plan, status quo": 2030,
+    "plan, full retention": null,
+    "plan, no injections": 2030,
+    "1.5x, status quo": 2028,
+    "1.5x, full retention": null,
+    "1.5x, no injections": 2028,
+    "2x, status quo": 2027,
+    "2x, full retention": null,
+    "2x, no injections": 2027,
+    "3x, status quo": 2026,
+    "3x, full retention": null,
+    "3x, no injections": 2026
+   }
+  }
+ },
+ "r14": {
+  "m": 2.0,
+  "profit_2035": -0.3251509301312776,
+  "cost_inj": 37.98977999890973,
+  "last_year": {
+   "profit": 3.506818,
+   "b25": {
+    "plan, status quo": null,
+    "plan, full retention": null,
+    "plan, no injections": null,
+    "1.5x, status quo": null,
+    "1.5x, full retention": null,
+    "1.5x, no injections": null,
+    "2x, status quo": null,
+    "2x, full retention": null,
+    "2x, no injections": null,
+    "3x, status quo": 2029,
+    "3x, full retention": 2029,
+    "3x, no injections": 2029
+   }
+  }
+ },
+ "r15": {
+  "m": 2.0,
+  "profit_2035": -2.0619728258465315,
+  "cost_inj": 9.842892717562675,
+  "last_year": {
+   "profit": 0.158975,
+   "b25": {
+    "plan, status quo": null,
+    "plan, full retention": null,
+    "plan, no injections": null,
+    "1.5x, status quo": null,
+    "1.5x, full retention": null,
+    "1.5x, no injections": null,
+    "2x, status quo": null,
+    "2x, full retention": null,
+    "2x, no injections": null,
+    "3x, status quo": 2033,
+    "3x, full retention": 2033,
+    "3x, no injections": 2033
+   }
+  }
+ },
+ "r16": {
+  "m": 2.0,
+  "profit_2035": 9.518486801012308,
+  "cost_keep": 9.78829842965655,
+  "cost_inj": 11.769831392857103,
+  "flat_keep": 0.23604625074381477,
+  "last_year": {
+   "profit": 3.883942,
+   "b25": {
+    "plan, status quo": 2031,
+    "plan, full retention": null,
+    "plan, no injections": 2029,
+    "1.5x, status quo": 2033,
+    "1.5x, full retention": null,
+    "1.5x, no injections": 2031,
+    "2x, status quo": 2029,
+    "2x, full retention": null,
+    "2x, no injections": 2029,
+    "3x, status quo": 2027,
+    "3x, full retention": null,
+    "3x, no injections": 2027
+   }
+  }
+ },
+ "r17": {
+  "m": 2.0,
+  "profit_2035": 1.5703227725819844,
+  "cost_keep": 11.070476265097975,
+  "cost_inj": 8.1105024,
+  "flat_keep": 0.963986277298971,
+  "last_year": {
+   "profit": 0.987838,
+   "b25": {
+    "plan, status quo": 2025,
+    "plan, full retention": null,
+    "plan, no injections": 2025,
+    "1.5x, status quo": 2025,
+    "1.5x, full retention": null,
+    "1.5x, no injections": 2025,
+    "2x, status quo": 2025,
+    "2x, full retention": null,
+    "2x, no injections": 2025,
+    "3x, status quo": 2025,
+    "3x, full retention": 2025,
+    "3x, no injections": 2025
+   }
+  }
+ },
+ "r22": {
+  "m": 2.0,
+  "profit_2035": 2.317417895686912,
+  "cost_keep": 10.38595601401265,
+  "cost_inj": 9.304571144153847,
+  "flat_keep": 1.1009282578894037
+ },
+ "r31": {
+  "m": 2.0,
+  "profit_2035": 6.749611835229899,
+  "cost_inj": 393.47178156054986,
+  "two_step": {
+   "first": 35.770161960050004,
+   "then": 16.04671111583862,
+   "total": 196.23727311843618
+  }
+ },
+ "r50": {
+  "m": 2.0,
+  "profit_2035": 1.4495966590626235,
+  "flat_keep": 0.0,
+  "last_year": {
+   "profit": 4.258694,
+   "b25": {
+    "1.5x, status quo": null,
+    "1.5x, full retention": null,
+    "1.5x, no injections": null,
+    "2x, status quo": null,
+    "2x, full retention": null,
+    "2x, no injections": null,
+    "3x, status quo": null,
+    "3x, full retention": null,
+    "3x, no injections": null
+   }
+  }
+ }
+}

@@ -1,0 +1,4 @@
+model,n_scored,acc_all_pct,n_critical,acc_critical_pct,missed,invented,wrong,page_ok_pct,unit_ok_pct,cost_usd,tokens
+anthropic_claude-haiku-5.5,64,98.4,30,96.7,0,0,1,93.9,100.0,0.1364,677531
+anthropic_claude-haiku-5.5__extract_v2_0,64,98.4,30,96.7,0,0,1,93.9,100.0,0.0302,143900
+anthropic_claude-sonnet-5.5,64,96.9,30,96.7,0,0,2,93.9,100.0,0.4618,132164

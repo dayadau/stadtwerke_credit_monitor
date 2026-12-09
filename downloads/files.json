@@ -1,0 +1,78 @@
+[
+ [
+  "1_inputs/annual_report_figures.csv",
+  "All figures from the 13 annual reports, with page and label"
+ ],
+ [
+  "1_inputs/automatic_checks.csv",
+  "Every automatic check of the inputs: pass or review"
+ ],
+ [
+  "1_inputs/corrections_by_hand.csv",
+  "Values corrected by hand, with reason and date"
+ ],
+ [
+  "2_results/actions.csv",
+  "What each action of the city changes"
+ ],
+ [
+  "2_results/peer_comparison.csv",
+  "Rank, median and range within the peer group"
+ ],
+ [
+  "2_results/scenarios.csv",
+  "One row per Stadtwerk and scenario: breach years, ratio 2035, missing equity"
+ ],
+ [
+  "2_results/tornado.csv",
+  "Equity ratio 2035 when one assumption changes"
+ ],
+ [
+  "2_results/year_by_year.csv",
+  "Every model line for every year, Stadtwerk and scenario"
+ ],
+ [
+  "3_tests/ai_extraction_gold_labels.csv",
+  "Figures read by hand from 3 reports: the answer key for the AI"
+ ],
+ [
+  "3_tests/ai_extraction_scores.csv",
+  "AI value against hand-read value, field by field"
+ ],
+ [
+  "3_tests/ai_extraction_second_check.csv",
+  "Hand check of 2 more reports"
+ ],
+ [
+  "3_tests/ai_extraction_summary.csv",
+  "Accuracy and cost per AI model"
+ ],
+ [
+  "3_tests/backtest_by_group.csv",
+  "Backtest error per group"
+ ],
+ [
+  "3_tests/backtest_by_stadtwerk.csv",
+  "Start one year earlier: predicted against actual ratio"
+ ],
+ [
+  "3_tests/kfw_benchmark_groups.csv",
+  "The same per PwC group"
+ ],
+ [
+  "3_tests/kfw_benchmark_market.csv",
+  "Our model with the inputs of the KfW/PwC study: market totals"
+ ],
+ [
+  "3_tests/kfw_benchmark_variants.csv",
+  "What closes the gap to PwC"
+ ],
+ [
+  "3_tests/limits_profit_and_current_assets.csv",
+  "Results with last year's profit, and with growing current assets"
+ ],
+ [
+  "3_tests/limits_pwc_gap.csv",
+  "Causes of the gap to PwC, step by step"
+ ]
+]

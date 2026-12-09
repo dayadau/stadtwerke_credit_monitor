@@ -1,0 +1,5 @@
+{
+ "_note": "The files the scripts use when you give no option. New version of a file? Change the path here, not in the code. 'Current' means the version you decided to use, not the newest by date.",
+ "ai_outputs": "data/extracted/raw/anthropic_claude-haiku-5.5",
+ "worksheet": "data/sampling/candidates_worksheet_handcheck_20261205.csv"
+}

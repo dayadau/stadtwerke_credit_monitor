@@ -1,0 +1,3 @@
+utility_id,check,field,decision,reason,checked_by,date
+r02,derive_flag,owner_equity_injection,accepted,"0,00 is zero in any unit",checked by hand in the PDF,2026-12-07
+r08,derive_flag,interest_unwinding,accepted,"p. 11: Aufzinsung 0,00; zero is zero in any unit",checked by hand in the PDF,2026-12-07

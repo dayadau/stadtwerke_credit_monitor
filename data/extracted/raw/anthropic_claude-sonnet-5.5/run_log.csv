@@ -1,0 +1,4 @@
+timestamp_utc,model,utility_id,prompt_sha12,status,prompt_tokens,completion_tokens,cost_usd,seconds,note
+2026-12-06T14:54:39+00:00,anthropic/claude-sonnet-5.5,r02,8d5eae6b8a8f,ok,48962,9419,0.192114,52.5,
+2026-12-06T14:55:29+00:00,anthropic/claude-sonnet-5.5,r05,8d5eae6b8a8f,ok,42225,9008,0.17453,50.0,
+2026-12-06T14:56:02+00:00,anthropic/claude-sonnet-5.5,r37,8d5eae6b8a8f,ok,16299,6251,0.095108,33.1,

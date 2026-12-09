@@ -1,0 +1,444 @@
+{
+ "utility_id": "r17",
+ "report_file": "data/sampling/checklist/r17_JA_2024.pdf",
+ "pdf_sha256": "28f37c09c02a614b7305c3b1ae040c90ec6d8b7e4d50c73c6b9673464e54cf26",
+ "extractor": "pdfplumber 0.11.10",
+ "n_pages_total": 23,
+ "n_pages_empty": 0,
+ "warning": "",
+ "n_pages_selected": 18,
+ "groups": {
+  "balance_sheet": {
+   "pages": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    20,
+    21
+   ],
+   "best_score": 10.3,
+   "candidates": 6
+  },
+  "income_statement": {
+   "pages": [
+    9,
+    10,
+    21,
+    22,
+    23
+   ],
+   "best_score": 10.8,
+   "candidates": 6
+  },
+  "cash_flow": {
+   "pages": [
+    4
+   ],
+   "best_score": 6.05,
+   "candidates": 1
+  },
+  "fixed_asset_schedule": {
+   "pages": [
+    14,
+    15,
+    16
+   ],
+   "best_score": 9.0,
+   "candidates": 3
+  },
+  "liabilities_schedule": {
+   "pages": [
+    11,
+    12
+   ],
+   "best_score": 6.6,
+   "candidates": 2
+  },
+  "equity_statement": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "profit_appropriation": {
+   "pages": [
+    5,
+    10,
+    19
+   ],
+   "best_score": 2.0,
+   "candidates": 6
+  },
+  "querverbund": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "grant_notes": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "interest_notes": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "equity_ratio": {
+   "pages": [
+    7
+   ],
+   "best_score": 1.0,
+   "candidates": 1
+  },
+  "forecast": {
+   "pages": [
+    2,
+    5,
+    6
+   ],
+   "best_score": 2.0,
+   "candidates": 5
+  }
+ },
+ "pages": [
+  {
+   "page_pdf": 2,
+   "groups": {
+    "forecast": {
+     "score": 1.0,
+     "hits": [
+      "investitionen"
+     ]
+    }
+   },
+   "text": "All diese Entwicklungen bei der Energiewende sind mit massiven Investitionssummen verbunden. Bis 2030 müssen allein in der deutschen Energiewirtschaft 721 Milliarden Euro investiert werden, bis 2035 weitere 493 Milliarden Euro. Die Summe bis 2030 setzt sich\n        aus über 350 Milliarden Euro für grüne Stromerzeugungsanlagen, rund 140 Milliarden Euro für die Transportnetze Strom und Gas, weitere 140 Milliarden Euro für die Verteilnetze Strom und Gas, 32 Milliarden Euro für die Fernwärme, 15 Milliarden Euro für das H2-\n        Kernnetz, 17 Milliarden Euro für Speicher und 23 Milliarden Euro für Erzeugungskapazitäten für grüne Gase zusammen.\n        Trotz Verbesserungen in den rechtlichen Rahmenbedingungen bleiben zur Zielerreichung noch enorme Herausforderungen zu bewältigen und vor allem viel Kapital für die Energiewende zu mobilisieren. Dieses anzureizen und Investitionen zu ermöglichen ist womöglich\n        die größte Herausforderung der kommenden Jahre.\n        Aufgrund des Klimawandels und anderer Entwicklungen steht die Wasserwirtschaft vor enorm großen Herausforderungen. Umfangreiche Anpassungsmaßnahmen müssen in den nächsten Jahrzehnten für Jahrzehnte umgesetzt werden, um die öffentliche Wasserversorgung\n        sowie Entsorgung und Aufbereitung von Abwasser weiterhin mit hoher Verlässlichkeit und einwandfreier Qualität sicherzustellen.\n        Die Schutzbedürftigkeit der Wasservorkommen ist sowohl qualitativ wie auch quantitativ sehr hoch. Beeinträchtigungen müssten so weit wie möglich vermieden werden. Themen der Energiewirtschaft wie Geothermie oder Carbon Capture Storage (CCS) tangieren die\n        Schutzbedürfnisse der Wasservorkommen immer häufiger. Auch kritische Einträge von Nitrat aus der Landwirtschaft bis hin zu den sogenannten Spurenstoffen, induziert vor allem über Produkte aus der Chemie- und Pharmaindustrie, stellen die Wasserwirtschaft nicht\n        nur vor neue Herausforderungen, sondern sind, wenn nicht umgesteuert wird, vor allem eine enorme zusätzliche Kostenbelastung\n        Die im Bundeskabinett im März 2023 verabschiedete nationale Wasserstrategie mit einem 78 Maßnahmen umfassenden Aktionsprogramm, welches schrittweise bis 2030 umzusetzen ist, bildet hierbei die Grundlage für ein zukunftsfähiges Management unserer Wasser-\n        ressourcen und den Schutz unserer Gewässer. Für die Wasserversorgungsunternehmen in Deutschland leiten sich aus den Vorgaben verschiedenste Handlungsfelder ab, denen es gilt mit zukunftsorientierten Konzepten gerecht zu werden. Neben einer Anpassung und\n        Modernisierung der Infrastruktur, Anpassungen an die klimatischen Veränderungen, dem Gewässerschutz und einer nachhaltigen Handlungsweise sind auch die Belange des Verbraucherschutzes zur berücksichtigen.\n        Darüber hinaus sind Vorgaben aus der Niedersächsischen Landesdüngeverordnung (NDüngGewNPVO), sowie aus der 5. Verordnung zur Änderung der Pflanzenschutz-Anwendungsverordnung zu berücksichtigen. Die finanziellen Auswirkungen für Wasserversorger\n        sind als vielfältig einzustufen. So sind auf Grund steigender Anforderungen an die Wasserqualität zusätzliche Investitionen in Aufbereitungstechnologien oder die Überwachung der Wasserqualität erforderlich. Die umfangreichen rechtlichen Anforderungen aus den\n        Verordnungen sind nur unter Einbeziehung weiterer rechtlicher Beratung umsetzbar. Ferner wird eine noch engere Zusammenarbeit zwischen den Wasserversorgungsunternehmen und landwirtschaftlichen Betrieben gefordert. Hier sind steigende Aufwendungen für\n        Beratung und Koordination der Zusammenarbeit erforderlich. Ein erweitertes Monitoring und eine erweiterte Berichterstattung werden voraussichtlich weitere personelle Ressourcen in den Unternehmen binden.\n        Die Umsetzung der Verordnung führt zu weitergehenden Ausgleichsverpflichtungen von Wasserversorgungsunternehmen. Beispielhaft ist hier die Ausgleichsverpflichtung der 5. Verordnung zur Änderung der Pflanzenschutz-Anwendungsverordnung anzuführen, nach\n        der Wasserversorgungsunternehmen für das Verbot zum Einsatz von Glyphosat in Wasserschutzgebieten ausgleichspflichtig sind.\n        Zur Umsetzung der im Dezember 2020 verabschiedeten EU-Trinkwasserrichtlinie in nationale Regelungen ist am 24. Juni 2023 die zweite Novellierung der Trinkwasserverordnung in Kraft getreten. Die Verordnung verfolgt grundsätzlich einen risikobasierten Ansatz\n        für Wasserversorgungsanlagen von der Wassergewinnung bis zum Endkunden. Der Schutz der Trinkwasserressourcen nimmt hierbei eine besondere Rolle ein. Daher wurde mit einer Bundesverordnung zur verpflichtenden Risikobewertung und zum Risikomanagement\n        im Einzugsgebiet von Trinkwassergewinnungsanlagen der sogenannten Trinkwassereinzugsgebieteverordnung ein gesondertes Berichts- und Managementverfahren eingerichtet. Bis zum 12. November 2025 ist nun jeder Betreiber einer Wassergewinnung verpflichtet,\n        erstmalig eine Risikoanalyse des Einzugsgebietes seiner Gewinnungsanlagen vorzunehmen und daraufhin entsprechende Untersuchungen durchzuführen. Die Ergebnisse sind den zuständigen Behörden zu berichten, woraus weitergehende Aufgaben und Maßnahmen zur\n        Risikoverringerung für die Wassergewinnungsunternehmen angeordnet werden können. In der Verordnung ist ein sechsjähriger Überprüfungsrhythmus vorgesehen, welcher eine kontinuierliche Überwachung der Wirksamkeit der ergriffenen Maßnahmen zur kontinuierlichen\n        Verbesserung der Rohwasserqualität sicherstellen soll. Die geforderten umfangreichen Berichtspflichten stellen aufgrund der engen gesetzlichen Fristen für alle Wasserversorgungsunternehmen eine große Herausforderung dar.\n        Die Gesellschaft ist Betreiberin kritischer Infrastruktur gemäß des am 25. Juli 2015 in Kraft getretenen Gesetzes zur Erhöhung der Sicherheit informationstechnischer Systeme (IT-Sicherheitsgesetz). Am 23. April 2021 wurde das IT-Sicherheitsgesetz 2.0 (IT-Sig 2.0)\n        verabschiedet, welches eine Weiterentwicklung des IT-Sig 1.0 darstellt. Das IT-Sig 2.0 konkretisiert die Anforderungen an die KRITIS-Betreiber und weitet die Anforderungen an die Sicherheitsmaßnahmen der IT-Infrastruktur aus. Gleichlautend bildet die Fortentwicklung\n        der BSI-Kritisverordnung mit Veröffentlichung der Dritten Verordnung zur Änderung der BSI-Kritisverordnung am 2. März 2023 sowie die Vierte Verordnung, in Kraft getreten am 01. Januar 2024 den aktuellen Rahmen für die Sicherheitsanforderungen an die IT-\n        Infrastruktur.\n        Seit dem 25. Mai 2018 gilt in Deutschland die EU-Datenschutzgrundverordnung (EU-DSGVO). Die EU-DSGVO vereinheitlicht hierbei das Datenschutzrecht innerhalb der Europäischen Union (EU). Die Gesellschaft hat ein Datenschutzmanagementsystem aufgebaut und\n        entwickelt dieses laufend fort. Die Umsetzung der EU-DSGVO stellt die IT-Systeme der Unternehmen vor enorme Herausforderungen im organisatorischen und finanziellen Bereich und wird den Datenschutz auch in unserem Unternehmen nachhaltig prägen.\n        Verlauf des vergangenen Geschäftsjahres\n        Allgemein\n        Das Geschäftsjahr 2024 schließt mit einem Jahresüberschuss vor Ergebnisabführung und nach Ausgleichszahlung in Höhe von 764,9 TEUR (Vorjahr 987,8 TEUR). Der Gewinn wird auf Grund der bestehenden Ausgleichszahlungs- und Ergebnisabführungsverträge an\n        die Gesellschafter ausgeschüttet.\n        Die Umsatzerlöse haben sich im Vergleich zum Vorjahr um TEUR 2.823 auf TEUR 27.692 verringert.\n        Im Strom-Netzbetrieb ist im Vergleich zum Vorjahr ein Anstieg der Erlöse - nach interner Verrechnung - um TEUR 908 auf TEUR 6.970 zu verzeichnen. Grund für die Entwicklung ist neben einem Anstieg der Netznutzung durch fremde Stromhändler vor allem ein\n        erheblicher Anstieg der Erlöse aus der EEG-Einspeisevergütung in Höhe von TEUR 471 welche ihre Ursache in der börslichen Strompreisentwicklung finden.\n        Die Umsatzerlöse im Stromvertrieb haben sich nach interner Verrechnung - um TEUR 4.000 auf insgesamt TEUR 14.571 verringert. Diese Entwicklung ist dem hoch volatilen Marktumfeld des Stromhandels sowie gesunkenen Beschaffungs- und Bereitstellungskosten\n        aber auch Kundenverlusten geschuldet.\n                                                      – Seite 2 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 4,
+   "groups": {
+    "cash_flow": {
+     "score": 6.05,
+     "hits": [
+      "kapitalflussrechnung",
+      "laufenden geschaeftstaetigkeit",
+      "investitionstaetigkeit",
+      "finanzierungstaetigkeit",
+      "finanzmittelfonds"
+     ]
+    }
+   },
+   "text": "Vermögensentwicklung\n        Die Bilanzsumme hat sich insgesamt von 23.437 TEUR um 1.053 TEUR auf 23.921 TEUR erhöht. Die Entwicklung ist auf der Aktivseite auf einen Anstieg der Technischen Anlagen und Maschinen (787 TEUR) sowie höheren anderen Anlagen und einem Anstieg der\n        Betriebs- und Geschäftsausstattung (TEUR 359) zurückzuführen. Demgegenüber steht im Wesentlichen ein um 215 TEUR geringerer Bestand an geleisteten Anzahlungen für Anlagen im Bau sowie 104 TEUR geringere Forderungen und sonstige Vermögensgegenstände.\n        Auf der Passivseite ist die Verlängerung der Bilanz u.a. auf einen Anstieg der Verbindlichkeiten gegenüber Kreditinstituten in Höhe von 2.136 TEUR zurückzuführen. Verbindlichkeiten gegenüber Gesellschaftern sinken dagegen um 1.401 TEUR als auch die aus der\n        Jahresendabrechnung gegenüber dem Endkunden resultierenden erhaltene Anzahlungen auf Bestellungen (-746 TEUR). Das Niveau der Rückstellungen erhöht sich insgesamt auf 720 TEUR durch einen Anstieg der sonstigen Rückstellungen (+ 264 TEUR). Sonstige\n        Verbindlichkeiten aus Lieferungen und Leistungen steigen um 231 TEUR während Verbindlichkeiten aus Lieferungen und Leistungen um 287 TEUR ansteigen.\n        Investitionsvolumen\n        Die Investitionen im Geschäftsjahr belaufen sich auf insgesamt 2.188,4 TEUR (im Vorjahr 2.315,8 TEUR). Auf die Wasserversorgung entfallen davon 1.511,5 TEUR (im Vorjahr 1.827,5 TEUR), auf den Strom-Netzbetrieb einschließlich Messstellenbetrieb (giMSB)\n        669,3 TEUR (im Vorjahr 446,1 TEUR) und auf den Strom-Handel 7,5 TEUR (im Vorjahr 42,1 TEUR).\n        Investitionsschwerpunkte lagen in der Wasserversorgung im Umbau sowie der Modernisierung und Erneuerung diverser Versorgungsanlagen und in der Anschaffung von sonstiger Betriebs- und Geschäftsausstattung sowie Investitionen in den Fuhrpark. Ferner stellt die\n        Erstellung von Hausanschlüssen sowie der Ausbau und die Erneuerung der Mess- und Regeltechnik ein wesentlicher Investitionsschwerpunkt dar. Der Strom-Netzbetrieb hat insbesondere in den Um- und Ausbau der Netzinfrastruktur, insbesondere in Trafostationen im\n        Zusammenhang mit Neubaumaßnahmen investiert. Zudem hat die Gesellschaft in technische Ausrüstung des Messstellenbetriebes investiert. Darüber hinaus hat die EEW im Zusammenhang mit der weiteren Digitalisierung Investitionen in die IT-Infrastruktur vorgenommen.\n        Finanzlage\n        Die zur Analyse der Finanzlage für das Geschäftsjahr 2024 erstellte Kapitalflussrechnung zeigt die Zahlungsströme getrennt nach Geschäfts-, Investitions- und Finanzierungstätigkeit. Als Saldo der Kapitalflussrechnung ergibt sich die zahlungswirksame Veränderung\n        des Finanzmittelbestandes, der die flüssigen Mittel enthält.\n                                                                                     2024          2023\n                                                                                       .            .\n                                                                                   in TEUR       in TEUR\n        Cash-Flow aus der laufenden Geschäftstätigkeit                              1.012         3.229\n        Cash-Flow aus der Investitionstätigkeit                                     -2.185        -2.305\n        Cash-Flow aus der Finanzierungstätigkeit                                     497          1.455\n        Zahlungswirksame Veränderung des Finanzmittelfonds                           -676         2.379\n        Ertragslage\n        Entwicklung der Umsatzerlöse\n        a) Wasserversorgung\n        Die Erlöse aus dem Trinkwasserverkauf belaufen sich auf 5.067,1 TEUR und liegen damit um 168,1 TEUR über den Umsatzerlösen des Vorjahres. Die Entwicklung ist bei leicht rückläufigen Abgabenmengen auf eine notwenige Anpassung des Trinkwasserpreises\n        zurückzuführen. Aus Arbeiten für Dritte, den Nebengeschäften, u. a. aus den Betriebsführungen sowie Leistungen innerhalb des Unternehmensverbundes konnten Umsatzerlöse von 913,5 TEUR (Vorjahr 830,7 TEUR) erzielt werden.\n        b) Stromversorgung\n        Die Vertriebsabteilung konnte im Geschäftsjahr 2024 aus dem Stromverkauf sowie aus den Verrechnungen der Differenzbilanzkreiskosten und vermiedenen Netzentgelten insgesamt einen Umsatzerlös von 14.571,0 TEUR (Vorjahr 18.570,7 TEUR) erzielen. Neben\n        eingetretenen Mengenreduzierungen in Folge von Kundenverlusten trägt auch die Rückkehr des Strompreises auf ein stabileres Niveau nach den Verzerrungen an den Märkten einen Großteil zum Rückgang der Umsatzerlöse bei.\n        Der Stromnetzbetrieb hat im Berichtsjahr insgesamt 6.970,2 TEUR (Vorjahr 6.061,8 TEUR) an Umsatzerlösen erzielt. Der Anstieg beruht im Wesentlichen auf einem Anstieg der Umsatzerlöse aus Vergütung nach EEG (Einspeisung Biogasanlagen) sowie auf einem\n        Anstieg der Netznutzung durch fremde Händler.\n        Aus der neuen Marktrolle des grundzuständigen intelligenten Messstellenbetriebes (giMSB) werden dem Geschäftsumfang entsprechend geringe Umsatzerlöse generiert.\n        Jahresergebnis 2024\n        Für 2024 ergibt sich vor Gewinnabführung an die EWB sowie der Ausgleichszahlung inklusive Steuern an die Harz Energie GmbH & Co. KG ein Ergebnis nach Steuern von 970,7 TEUR. Ein Teil des erwirtschafteten Jahresüberschusses ist an die Harz Energie GmbH &\n        Co. KG abzuführen. Der abzuführende Betrag setzt sich zusammen aus einer festen und einer ergebnisabhängigen variablen Ausgleichszahlung. Für das Jahr 2024 beträgt die Ausgleichszahlung inkl. der darauf entfallenden Körperschaftsteuer und des Solidaritätszuschlages\n                                                      – Seite 4 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 5,
+   "groups": {
+    "profit_appropriation": {
+     "score": 2.0,
+     "hits": [
+      "ausschuettung",
+      "ergebnisabfuehrungsvertrag"
+     ]
+    },
+    "forecast": {
+     "score": 2.0,
+     "hits": [
+      "investitionen",
+      "wirtschaftsplan"
+     ]
+    }
+   },
+   "text": "198,2 TEUR (Vorjahr 255,9 TEUR). Der sich nach Ausschüttung an die Harz Energie ergebende restliche Jahresüberschuss von 764,9 TEUR (Vorjahr 987,8 TEUR) wird aufgrund eines gültigen Beherrschungs- und Ergebnisabführungsvertrages an die Eichsfelder\n        Wirtschaftsbetriebe GmbH abgeführt.\n        Kooperationen / Beteiligungen\n        Acht südniedersächsische Stadtwerke und Versorgungsbetriebe, u. a. die EEW, haben per Kooperationsvertrag vom 3. Februar 2014 eine Zusammenarbeit unter der Bezeichnung „SVS Stadtwerke Verbund Südniedersachsen“ vereinbart. Ziel ist es, die vorhandenen\n        Kompetenzen zu bündeln, um zukunftsorientierte Strategien für Stadtwerke zu entwickeln und anspruchsvolle Projekte gemeinsam zu verwirklichen.\n        Die Harz Energie GmbH & Co. KG (Harz Energie), mit Sitz in Osterode, hält 25,1% des Stammkapitals der Gesellschaft. Als Ausgleich hält die Muttergesellschaft, Eichsfelder Wirtschaftsbetriebe GmbH einen Anteil von 0,884% an der Harz Energie. Beide Gesellschafter\n        haben Einigung darüber erzielt, dass für die Gesellschaft EEW die Standortsicherung unter Beachtung der bestmöglichen regionalen Versorgung mit Strom und Wasser von hoher Bedeutung ist. Im Geschäftsjahr 2024 konnte in den Bereichen gemeinsame Arbeiten an\n        Wasser- und Gas-Hausanschlüssen, Strombeschaffung und Bereitschaftsdienste zusammengearbeitet werden. Weitere gemeinsame Handlungsfelder werden stetig analysiert und wenn wirtschaftlich, realisiert.\n        Darüber hinaus ist die EEW an dem Wasserbeschaffungsverband Dachsberg, Sitz in Sattenhausen, beteiligt, der die Beschaffung von Trink-, Brauch- und Feuerlöschwasser für das Verbandsgebiet zur Aufgabe hat.\n        3. Prognose-, Chancen- und Risikobericht\n        Prognose auf das Geschäftsjahr 2024\n        Das unternehmerische Handeln unterliegt nach wie vor sehr stark regulatorischen und energierechtlichen Vorgaben. Das Tätigkeitsfeld ist darüber hinaus politischen, strategischen und operativen Risiken ausgesetzt. Neben einer immer komplexer werdenden Bürokrati-\n        sierung erschwert zudem die Unsicherheit politischer Entscheidungen in der Energiepolitik eine effiziente Arbeitsweise. Aufgrund des demographischen Wandels steht zudem ein zunehmender Fachkräftemangel in der Region mittlerweile im Zentrum der Unternehmens-\n        politik. Infolge inflationärer Auswirkungen, starkem Wettbewerbsdruck sowie dem Ausbau privater Erzeugungskapazitäten sind zudem die im eigenen Netzgebiet abgesetzten Strommengen rückläufig. Hier spiegeln sich die Einsparbemühungen der Kunden sowohl im\n        Stromverbrauch als auch im Verbrauch von Trinkwasser wider.\n        Strenge energiewirtschaftliche Rahmenbedingungen, insbesondere mittelfristige Auswirkungen durch die Anreizregulierung, machen künftige strategische Kooperationen mit leistungsstarken Partnern sinnvoll. Begonnene Kooperationen sind zu intensivieren und auszu-\n        bauen. Zusätzliche Geschäftsfelder konnten in den Erneuerbaren Energien (Windkraft) gemeinsam mit der Harz Energie GmbH & Co. KG und THEE Projektentwicklungs GmbH & Co. KG identifiziert werden.\n        Die sich aus dem IT-Sicherheitsgesetz und der EU-DSGVO ergebenden Anforderungen an den Datenschutz und die Datensicherheit im Bereich der kritischen Infrastruktur werden auch im Geschäftsjahr 2024 in der Energie- und Wasserversorgung intensiviert und\n        ausgebaut. Um die Vorgaben der Gesetze dauerhaft erfüllen zu können, werden in den kommenden Jahren Investitionen in Hard- und Software sowie in die Schulung und Sensibilisierung der Mitarbeiterinnen und Mitarbeiter erforderlich sein.\n        Gesamtwirtschaftliche Situation\n        Angesichts der aktuellen geopolitischen Krisen und Herausforderungen und den damit verbundenen Unsicherheiten gehen Wirtschaftsinstitute in ihrem Wirtschaftsausblick zu Beginn des Jahres 2025 von einer Stagnation des BIP aus. Damit wird die Wirtschaft im dritten\n        Jahr in Folge kein Wachstum generieren. Weiterhin belasten Faktoren des demographischen Wandels, geoökonomische Fragmentierung aber auch eine generell schwache Wettbewerbsposition die Konjunkturaussichten. Zudem müssen die deutschen Unternehmen den\n        Umbau hin zu einer CO -neutralen Wirtschaft bewältigen. Inwieweit kurzfristige politische Entscheidungen die Wettbewerbsfähigkeit und Wirtschaftskraft verschiedener Branchen nachhaltig stärken können, bleibt abzuwarten.\n                 2\n        Digitalisierung und Nachhaltigkeit werden in den kommenden Jahren die strategischen Schlüsselfaktoren sein, um sich Wettbewerbsvorteile zu verschaffen, den Kundenanforderungen gerecht zu werden und den Umbau des Energiesystems zu beschleunigen.\n        Entwicklung der Trinkwasserabgabe und Trinkwasserpreise\n        Die Einsparbemühungen der Verbraucher sowie die demographischen Auswirkungen innerhalb unseres Netzgebietes werden mittel- und langfristig zu Rückgängen bei den Wasserverkaufsmengen führen. Der Entwicklung überproportional steigender, konjunkturell\n        bedingter Baukosten sowie tarifvertraglicher Personalkosten bei sinkender bzw. nahezu unveränderter Trinkwassermenge wird mit einer permanenten Überprüfung der Wasserpreise Rechnung getragen. Der Klimawandel sowie der daraus resultierende Einfluss auf das\n        regionale Wasserdargebot und die Wassergewinnung wird zunehmend in den Fokus der Unternehmensstrategie rücken.\n        Zum Schutz der Grundwasser- und Trinkwasserreserven wurde bei der Genehmigung zur Wasserförderung vom 27.05.1992 der EEW die Auflage zur Beantragung eines Wasserschutzgebietes für das Wassergewinnungsgebiet Obernfeld erteilt. Das langwierige, z.T.\n        mehrere Jahre unterbrochene Verfahren wurde seitens des Landkreises Göttingen im Jahr 2023 neu aufgesetzt, in 2024 fortgeführt und bis zum heutigen Zeitpunkt nicht abgeschlossen. Auswirkungen werden für die betroffenen Bürger, Grundstückseigentümer sowie die\n        EEW aus den im Genehmigungsverfahren festgesetzten Auflagen und Vorgaben erwartet.\n        Darüber hinaus bleibt abzuwarten, wie sich kurz- und mittelfristig die Vorgaben aus der im März 2023 verabschiedeten Nationale Wasserstrategie einschließlich der Trinkwassereinzugsgebieteverordnung, den erweiterten und verschärften Vorgaben aus der Niedersächsische\n        Landesdüngeverordnung (NDüngGewNPVO), sowie aus der 5. Verordnung zur Änderung der Pflanzenschutz-Anwendungsverordnung auswirken werden. Ziel aller Vorgaben und Anstrengungen der Wasserversorger wie auch der EEW ist es, auch in Zukunft Trinkwasser\n        in hervorragender Qualität zu fördern und der Bevölkerung zur Verfügung stellen zu können.\n        Bei der Erstellung des Wirtschaftsplanes für 2025 wird unter Berücksichtigung des demographischen Wandels im Vergleich zum Vorjahr von einer gleichbleibenden Trinkwasserabgabemenge ausgegangen.\n        In kleineren Mengen wird Trinkwasser nach wie vor an den Wasserbeschaffungsverband Dachsberg, Sattenhausen, geliefert, der dieses Wasser zur „Veredelung“ (Nitratreduzierung) seines selbst geförderten Wassers einsetzt. Vertragsgemäß ist der Abgabepreis an den\n        Wasserbeschaffungsverband an unseren Trinkwasserpreis gekoppelt.\n                                                      – Seite 5 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 6,
+   "groups": {
+    "forecast": {
+     "score": 2.0,
+     "hits": [
+      "investitionen",
+      "wirtschaftsplan"
+     ]
+    }
+   },
+   "text": "Entwicklung des Stromhandels und der Strompreise\n        Nationale und europäische Dekarbonisierungsstrategien weisen Strom in einer künftigen Energieversorgung eine zentrale Rolle zu. Anstelle fossiler Brenn- und Treibstoffe wird Strom zum zentralen Energieträger für Wärmeerzeugung und Mobilität.\n        Die Mittelfristprognose zur deutschlandweiten Abgabe von Strommengen an Letztverbraucher für die Kalenderjahre 2023 bis 2027 der RWTH Aachen, Lehrstuhl für Energiesystemökonomik geht für die Jahre 2021 - 2027 von einer kontinuierlichen Steigerung des\n        Nettostrombedarfs von 503,6 TWh im Jahr 2022 auf 611,0 TWh im Jahr 2027 aus. Für das Jahr 2024 geht die Prognose von einem Nettostrombedarf In Höhe von 542 TWh aus. Der deutliche Anstieg verglichen mit dem Jahr 2021 wird maßgeblich durch den schnellen\n        Markthochlauf von Sektorenkopplungstechnologien und die damit einhergehende voranschreitende Elektrifizierung des Wärme-, Verkehrs- und Industriesektors beeinflusst.\n        Die allgemeinen Preisteuerungsraten der letzten Jahre belasten in nahezu allen Bereichen die Verbraucher auch in Zukunft stark. In den nächsten Jahren haben insbesondere die Kosten der Dekarbonisierung der Energieversorgung (Netzumbau & Netzstabilisierung) einen\n        erheblichen Anteil am Strompreis. Eine Beschleunigung dieses Ausbaus senkt den Marktpreis in den Zeiten deutlich, in denen sie Strom einspeisen bzw. preissetzend sind, führt aber auf der anderen Seite, d.h. auf Übertragungs- und Verteilerebene zu erheblich hohen\n        Investitionen. Daher ist hier grundsätzlich mit einem Anstieg der Netzentgelte zu rechnen.\n        Das Zusammenwirken dieser konträren Effekte hat einen unmittelbaren Einfluss auf das Vertriebsgebiet der EEW, so dass für das Jahr 2025 von einer ähnlichen Strommenge wie in der Vorperiode auszugehen ist. Eine verlässliche Prognose der 2025 folgenden Jahre lässt\n        sich aufgrund der geopolitischen Krisen und nur schwer berechenbaren politisch motivierten Einflüssen, der inflationären Entwicklung sowie dem Zielerreichungsgrad der nachhaltigen Transformation der Energieversorgung nicht erstellen. Auf die jeweiligen Auswirkungen\n        kann nur kurzfristig und nicht vorrausschauend reagiert werden.\n        Entwicklung des Stromnetzbetriebes\n        Insgesamt sinkende Letztverbrauchermengen im Netzgebiet, der erhebliche Aufwand zur Aufnahme der in allen Netzebenen eingespeisten EEG- und KWK-G-Strommengen, steigender Aufwand zur Verbesserung der Netzstabilität und -qualität, die erheblichen Aufwen-\n        dungen zum Aufbau eines intelligenten Messstellenbetriebes erforderten auch 2024 wieder eine Anpassung der Netzentgelte.\n        Der Netzbetrieb hat insbesondere durch das Erneuerbare-Energien-Gesetz (EEG) erhebliche Belastungen zu tragen, welche aus der technischen Abwicklung der Netzeinbindung und aus der administrativen Abwicklung der Einspeisevergütungen resultieren. Auszahlung\n        an Einspeiser und Weiterberechnung an den Übertragungsnetzbetreiber bergen hohe Liquiditätsrisiken. Der im deutschen Strommarkt hohe Anteil von über 59% der Netzlast aus dezentraler Einspeisung regenerativer Erzeugungsanlagen und hocheffizienter Kraft-Wär-\n        me-Kopplungsanlagen und die Vorgaben aus dem Messstellenbetriebsgesetz (sternförmige Kommunikation, Steuermaßnahmen nach Systemstabilitätsverordnung etc.) erfordern auch weiterhin kurz und mittelfristig umfangreiche technische Umrüstungen, Netzerweite-\n        rungen und Nachrüstungen von Steuereinrichtungen, um die nach dem EnWG geforderte Systemstabilität über alle Netzebenen gewährleisten zu können. Diese Maßnahmen sind nur mit erheblichem personellem und finanziellem Aufwand umsetzbar.\n        Im Jahr 2024 wird der vom Gesetzgeber vorgegebene Einbau von modernen Messeinrichtungen weiter umgesetzt, Der Einbau intelligenter Messsysteme (IMSys) ist auf den Systemen unseres Dienstleiters und Gatewayadministrator Thüga SmartService implementiert.\n        Aktuell startet der Einbau intelligenter Messsysteme (iMSys) ab einem Jahresstromverbrauch über 6.000 kWh. Schon jetzt binden vorbereitende Maßnahmen (Rolloutplanung, Gerätebeschaffung, Umsetzung Kommunikationsprozesse in der Gatewayadministration, etc.)\n        erhebliche finanzielle und personelle Ressourcen.\n        Die vermehrte Einspeisung von Strom aus erneuerbaren Energien wirkt sich auf die Lastflüsse im Netz aus und führen dazu, dass Netzbetreiber häufiger als bisher Redispatch-Maßnahmen vornehmen müssen. Unter Redispatch versteht man daher Eingriffe in die Erzeu-\n        gungsleistung von Kraftwerken, um Leitungsabschnitte vor einer Überlastung zu schützen. Droht an einer bestimmten Stelle im Netz ein Engpass, werden Kraftwerke diesseits des Engpasses angewiesen, ihre Einspeisung zu drosseln, während Anlagen jenseits des Engpasses\n        ihre Einspeiseleistung erhöhen müssen. Auf diese Weise wird ein Lastfluss erzeugt, der dem Engpass entgegenwirkt. Zudem muss die Kompensation fehlender Blindleistung sichergestellt werden. Blindleistung wird zur Spannungshaltung in den Übertragungsnetzen\n        benötigt und muss gleichmäßig verteilt bereitgestellt werden. Hierbei werden neben personellen vor allem finanzielle Ressourcen das zukünftige Netzergebnis belasten und dauerhaft beeinflussen.\n        Entwicklung der Elektromobilität\n        Im Zuge der Energiewende gewinnt der Bereich der Elektromobilität einen immer wichtigeren Anteil im Bereich der individuellen Mobilität. Im Jahr 2024 wurden insgesamt gut 380.600 Elektroautos in Deutschland (Vorjahr: rd. 500.000) neu zugelassen und 23.545\n        neue Ladesäulen installiert. Ein Grund für den deutlichen Rückgang der Neuzulassungen batterieelektrischer Pkw liegt vermutlich in dem plötzlichen Wegfall des Umweltbonus im Dezember 2023. Die allgemeine wirtschaftliche Krisenstimmung, Unklarheit über die\n        zukünftigen politischen Rahmenbedingungen und die Entwicklung der Energiepreise haben ebenfalls zur Zurückhaltung beim Neukauf batterieelektrischer Pkw in Deutschland beigetragen\n        Der Geschäftsbereich Ladesäulen/Elektromobilität wurde zum 01.01.2025 in die neu gegründete Eichsfelder Entwicklungs- und Projektplanungsgesellschaft überführt.\n        Investitionen\n        Im Jahr 2025 sind Investitionen i. H. v. insgesamt 3.704,7 TEUR vorgesehen. Davon entfallen auf die Wasserversorgung 2.526,8 TEUR, auf den Strom-Netzbetrieb 939,5 TEUR, den grundzuständigen intelligenten Messstellenbetrieb 133,4 TEUR, den Stromvertrieb\n        22,5 TEUR und auf die gemeinsame Verwaltung 82,5 TEUR.\n        In der Trinkwasserversorgung stehen die stetige Erneuerung und Erweiterung des Wasserverteilnetzes im Vordergrund. Darüber hinaus zählt die Sanierung der inzwischen bis zu 50 Jahre alten Trinkwasserbehälter in den nächsten Jahren weiterhin zu den Schwerpunkten.\n        Jahresergebnis 2025\n        Die Erstellung des Wirtschaftsplans 2025 wurde unter Beachtung des kaufmännischen Grundsatzes des Vorsichtsprinzips vorgenommen. Danach ist unter Berücksichtigung erforderlicher Nachträge und aktueller Erkenntnisse ein Ergebnis vor Ausgleichszahlungen inkl.\n        Steuern und Gewinnabführung i. H. v. 514,3 TEUR zu erwarten.\n        Chancen und Risiken der künftigen Unternehmensentwicklung\n                                                      – Seite 6 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 7,
+   "groups": {
+    "equity_ratio": {
+     "score": 1.0,
+     "hits": [
+      "eigenkapitalquote"
+     ]
+    }
+   },
+   "text": "Die Geschäftsführung geht davon aus, dass die rechtlichen und regulatorischen Anforderungen weiter steigen und weitere zusätzliche Belastungen sowohl in finanzieller als auch in personeller Hinsicht nach sich ziehen werden.\n        Gerade in den letzten Jahren, im Zuge der Wirtschaftskrisen und der Transformation zu einer nachhaltigen Energieversorgung, haben politische Interventionen im Bereich der Steuern, Preisregulierung sowie in der Fördermittellandschaft zugenommen. Diese staatlichen\n        Eingriffe waren teilweise sehr kurzfristig und mit einer großen Unsicherheit behaftet und können nur mit hohem fachlichem Wissen, durch zusätzliche Schulungen und mit Blick auf die Altersstruktur des zur Verfügung stehenden Personals sowie durch zusätzliches\n        Fachpersonal bewältigt werden.\n        Weiterhin muss die Gesellschaft mittelfristig den sich aus der Energiewende ergebenden Investitionsbedarf realisieren können mit dem Ziel, die hohen Anforderungen, die Banken im Rahmen Ihrer Kreditvergabe an das Eigenkapital stellen, zu erfüllen. Vor dem Hintergrund\n        bestehender Gewinnabführungsverträge mit der Muttergesellschaft und einem starken Anstieg von Investitionen kann sich eine Verschlechterung der Eigenkapitalquote ergeben und eine damit einhergehende Verschlechterung der Kreditvergabekriterien erfolgen. Um dies\n        zu verhindern, müssen neben der klassischen Finanzierung von Investitionen über Fremdkapital der Banken weitere Finanzierungsinstrumente mit einbezogen werden. Insbesondere in der Finanzierung von Großprojekte bieten sich hier alternative Finanzierungsformen\n        wie Bürgerbeteiligungen, Nachrangdarlehen oder auch genossenschaftliche Ansätze an.\n        Das Marktumfeld, indem sich die EEW vor allem im Netzbereich - Strom bewegt ist den üblichen Risiken von Netzbetreibern unterlegen. Im Vordergrund steht hier die Frage nach dem Betrieb des örtlichen Stromnetzes sowie der Geschäftsgrundlage in dieser Sparte.\n        Daher ist der Erhalt von Bestandskonzessionen und der Hinzugewinn neuer Konzessionen insgesamt als starkes Risiko einzuschätzen.\n        Nach Beendigung des Verfahrens um die Strom-Netzkonzession der Ortsteile der Stadt Duderstadt (ohne Gerblingerode) wird die Gesellschaft den Netzbetrieb im Rahmen der bestehenden Konzession fortführen. Hierbei gilt es weiter im besonderen Maße Optimierungs-\n        potentiale für einen wirtschaftlichen und kundenbezogenen Netzbetrieb zu heben.\n        Das Marktumfeld, indem sich die EEW vor allem im Bereich des Stromvertriebs und der e-Mobilität bewegt ist den allgemeinen Risiken der konjunkturellen Entwicklung unterlegen.\n        Der Stromvertrieb hat sich einem immer aggressiveren Wettbewerb zu stellen. Aufgrund der nach der in den letzten Jahren eingetretenen Energiekrise erheblich gesunkenen Preise an den Energiebörsen treten vermehrt wieder Billiganbieter in den Markt, die kurzfristig\n        zu deutlich geringeren Konditionen Strom an die Endkunden liefern können als es die Gesellschaft mit ihrem langfristigen, auf Risikominimierung basierenden Tranchenmodell realisieren kann. Hier gilt es, sich mit intelligenten Preisgestaltungen und Tarifalternativen im\n        regionalen Markt zu behaupten. Außerdem ist die Beschaffungsstrategie so zu gestalten, dass unter den bekannten Eckdaten optimale Beschaffungskonditionen generiert werden können.\n        Im Bereich der Wasserversorgung stellen die sich in verschärfenden gesetzlichen Anforderungen stetige wachsende Herausforderungen dar. Für die EEW bieten sich hier vielfältige Möglichkeiten zur Erweiterung der geschäftlichen Tätigkeiten. Die Gesellschaft befindet\n        sich in Gesprächen und Abstimmungen mit umliegenden Kommunen, Gemeinden und Zweckverbänden zur Intensivierung der künftigen Zusammenarbeit und sieht den weiteren Entwicklungen positiv entgegen.\n        Zusätzliche Risiken resultieren aus dem Klimawandel und lassen mittel- bis langfristig steigende Anforderungen an ein nachhaltiges Trinkwassermanagement erwarten.\n        Die operative und strategische Steuerung der EEW ist maßgeblich abhängig von einer komplexen Informationstechnologie. Dies beinhaltet Risiken und Chancen im Zusammenhang mit der Informationssicherheit. Bei der Erzeugung (Wasser) und Verteilung (Strom,\n        Wasser) werden technologisch komplexe Produktionsanlagen und Verteilungssysteme eingesetzt. Hier bestehen wesentliche Risiken hinsichtlich Beschaffung und Logistik, Bau, Betrieb und Wartung der Anlagen und Systeme. Im Hinblick auf unsere Aktivitäten existieren\n        die wesentlichen Risiken eines Stromausfalls beim vorgelagerten Netzbetreiber sowie höherer Kosten und zusätzlicher Investitionen infolge unvorhergesehener Betriebsstörungen oder sonstiger Probleme. Betriebsstörungen oder längere Ausfälle von Anlagen oder\n        Komponenten könnten unsere Ertragslage beeinträchtigen beziehungsweise unsere Kostensituation beeinflussen oder es könnten etwaige Strafzahlungen anfallen.\n        Fortlaufend steigende Anforderungen an die Dokumentation der laufenden Tätigkeiten und notwendige Zertifizierungen bei gleichzeitiger höherer Produktivität erfordern eine fortlaufende Änderung der vorhandenen Prozesse. Die Gesellschaft begegnet diesen wachsenden\n        Anforderungen sowohl in der Technik wie auch in den Verwaltungsbereichen mit einem steten Ausbau der bestehenden IT-Infrastruktur. Die Gesellschaft arbeitet an der Einführung eines Technisches Sicherheitsmanagement (TSM) für die Bereiche Strom und Wasser.\n        Überdies werden die steigenden Anforderungen in der Wasserversorgung auch als Chance betrachtet, die Leistungen und das Angebot der Gesellschaft stetig auszubauen.\n        Duderstadt, 27. Mai 2025\n                                               Eichsfelder Energie- und Wasserversorgungsgesellschaft mbH\n                                                    gez. Martin Kuhlhüser, Geschäftsführer\n                                                Bilanz zum 31. Dezember 2024\n        AKTIVA\n\n                                                      – Seite 7 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 8,
+   "groups": {
+    "balance_sheet": {
+     "score": 9.45,
+     "hits": [
+      "passiva",
+      "anlagevermoegen",
+      "umlaufvermoegen",
+      "eigenkapital",
+      "gezeichnetes kapital",
+      "kassenbestand",
+      "guthaben bei kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ]
+    }
+   },
+   "text": "Vorjahr\n                                                                                                    .\n                                                                                      €            T€\n        A. Anlagevermögen\n        I. Immaterielle Vermögensgegenstände\n        1. Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an solchen Rechten und Werten 221.266,00 186\n        2. geleistete Anzahlungen                                                 182.961,41       125\n                                                                                  404.227,41       311\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 633.129,13 653\n        2. Technische Anlagen und Maschinen                                      11.967.967,00    11.181\n        3. andere Anlagen, Betriebs- und Geschäftsausstattungen                  1.186.794,00      828\n        4. geleistete Anzahlungen und Anlagen im Bau                              798.976,46      1.014\n                                                                                 14.586.866,59    13.676\n        III. Finanzanlagen\n        1. sonstige Finanzanlagen                                                   200,00          0\n        B. Umlaufvermögen\n        I. Vorräte\n        1. Roh-, Hilfs- und Betriebsstoffe                                        775.663,87       743\n        2. fertige Erzeugnisse und Waren                                           3.800,00         4\n        3. Geleistete Anzahlungen auf Bestellungen                                 2.700,00         0\n                                                                                  782.163,87       747\n        II. Forderungen und sonstige Vermögensgegenstände\n        1. Forderungen aus Lieferungen und Leistungen                            3.635.787,16     3.482\n        2. Forderungen gegen verbundene Unternehmen                                83.477,78        10\n        3. sonstige Vermögensgegenstände                                          385.767,98       490\n                                                                                 4.105.032,92     3.982\n        III. Kassenbestand, Bundesbankguthaben, Guthaben bei Kreditinstituten und Schecks 4.041.291,10 4.717\n        C. Rechnungsabgrenzungsposten                                              1.532,09         4\n                                                                                 23.921.313,98    23.437\n        PASSIVA\n                                                                                                 Vorjahr\n                                                                                                    .\n                                                                                      €            T€\n        A. Eigenkapital\n        I. Gezeichnetes Kapital                                                  3.579.044,00     3.579\n                                                      – Seite 8 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 9,
+   "groups": {
+    "balance_sheet": {
+     "score": 7.0,
+     "hits": [
+      "bilanz",
+      "kapitalruecklage",
+      "sonderposten",
+      "rueckstellungen",
+      "verbindlichkeiten gegenueber kreditinstituten"
+     ]
+    },
+    "income_statement": {
+     "score": 6.0,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "umsatzerloese",
+      "materialaufwand",
+      "sonstige betriebliche ertraege"
+     ],
+     "neighbour_of": 10
+    }
+   },
+   "text": "Vorjahr\n                                                                                                    .\n                                                                                      €            T€\n        II. Kapitalrücklage                                                      2.087.583,20     2.088\n        III. Bilanzgewinn                                                         463.389,81       463\n                                                                                 6.130.017,01     6.130\n        B. Sonderposten für Investitionszuschüsse                                2.897.769,00     2.909\n        C. Rückstellungen\n        1. Steuerrückstellungen                                                      0,00           10\n        2. Sonstige Rückstellungen                                                720.428,16       446\n                                                                                  720.428,16       456\n        D. Verbindlichkeiten\n        1. Verbindlichkeiten gegenüber Kreditinstituten                          7.088.500,00     4.953\n        2. erhaltene Anzahlungen auf Bestellungen                                2.060.420,02     2.816\n        3. Verbindlichkeiten aus Lieferungen und Leistungen                      1.119.468,90      832\n        4. Verbindlichkeiten gegenüber Gesellschaftern                           3.211.737,90     4.613\n        5. sonstige Verbindlichkeiten                                             692.972,99       728\n        davon aus Steuern: € 71.832,13 (Vj. € 37.830,80)\n        davon im Rahmen der sozialen Sicherheit: € 2.967,86 (Vj. € 3.804,00)\n                                                                                 14.173.099,81    13.942\n                                                                                 23.921.313,98    23.437\n                          Gewinn- und Verlustrechnung für die Zeit vom 01. Januar 2024 bis 31. Dezember 2024\n\n                                                                                     2024          2023\n                                                                                       .            .\n                                                                                      €             €\n        1. Umsatzerlöse                                                          27.691.687,43 30.515.104,76\n        2. andere aktivierte Eigenleistungen                                      387.861,14    289.010,08\n        3. sonstige betriebliche Erträge                                          129.470,48     60.585,67\n                                                                                 28.209.019,05 30.864.700,51\n        4. Materialaufwand\n        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren 19.142.639,93 22.269.965,87\n        b) Aufwendungen für bezogene Leistungen                                  1.392.906,60  1.235.023,83\n                                                                                 20.535.546,53 23.504.989,70\n                                                      – Seite 9 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 10,
+   "groups": {
+    "balance_sheet": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 9
+    },
+    "income_statement": {
+     "score": 7.6,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "personalaufwand",
+      "abschreibungen auf immaterielle vermoegensgegenstaende",
+      "zinsen und aehnliche aufwendungen",
+      "steuern vom einkommen",
+      "jahresueberschuss"
+     ]
+    },
+    "profit_appropriation": {
+     "score": 2.0,
+     "hits": [
+      "ergebnisabfuehrungsvertrag",
+      "bilanzgewinn"
+     ]
+    }
+   },
+   "text": "2024          2023\n                                                                                       .            .\n                                                                                      €             €\n        5. Personalaufwand\n        a) Löhne und Gehälter                                                    3.036.962,87  2.781.319,41\n        b) soziale Abgaben und Aufwendungen für Altersversorgung und für Unterstützung 779.685,64 687.166,29\n        davon für Altersversorgung: € 168.889,13 (i.V. € 143.119,25)\n                                                                                 3.816.648,51  3.468.485,70\n        6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen 1.183.973,29 1.130.605,08\n        7. sonstige betriebliche Aufwendungen                                    1.565.539,89  1.432.325,14\n        8. sonstige Zinsen und ähnliche Erträge                                    2.468,24       414,60\n        9. Zinsen und ähnliche Aufwendungen                                       139.082,95     77.838,42\n        davon an verbundene Unternehmen: € 6.073,08 (i.V. € 7.012,68)\n        10. Steuern vom Einkommen und vom Ertrag (vorläufig)                       31.252,11     40.164,94\n        11. Ergebnis nach Steuern                                                 939.444,01   1.210.706,13\n        12. sonstige Steuern                                                       7.460,51      7.123,90\n        13. Ausgleichszahlungen an Minderheitsgesellschafter (vorläufig)          167.119,89    215.744,19\n        14. Aufgrund eines Ergebnisabführungsvertrages abgeführter Gewinn         764.863,61    987.838,04\n        15. Jahresüberschuss                                                         0,00          0,00\n        16. Gewinnvortrag aus dem Vorjahr                                         463.389,81    463.389,81\n        17. Bilanzgewinn                                                          463.389,81    463.389,81\n                                                         Anhang\n\n        Allgemeine Angaben\n        Die Eichsfelder Energie- und Wasserversorgungsgesellschaft mbH hat ihren Sitz in Duderstadt und ist in das Handelsregister beim Amtsgericht Göttingen (HRB 102017) eingetragen. Die Gesellschaft ist eine mittelgroße Kapitalgesellschaft i. S. d. § 267 Abs. 2 HGB.\n        Wir haben den Jahresabschluss nach den handelsrechtlichen Vorschriften für große Kapitalgesellschaften § 264 ff HGB aufgestellt.\n        Die Erstellung des Jahresabschlusses erfolgte nach den Vorschriften des Handelsgesetzbuches gemäß § 242 ff HGB. Der Abschluss umfasst die Bilanz, die Gewinn- und Verlustrechnung und den Anhang (einschließlich Anlagespiegel und Verbindlichkeitenspiegel). Die\n        Gewinn- und Verlustrechnung wird nach dem Gesamtkostenverfahren gem. § 275 Abs. 2 HGB aufgestellt.\n        Erläuterungen zu den Posten von Bilanz und Gewinn- und Verlustrechnung bezüglich Ausweis, Bilanzierung und Bewertung\n        Die Aufstellung des Jahresabschlusses erfolgt unter der Annahme der Fortführung der Unternehmenstätigkeit.\n        Bilanz / Aktiva\n        Zur Entwicklung der immateriellen Vermögensgegenstände sowie der Sach- und Finanzanlagen wird auf den Anlagespiegel (Anlage III Blatt 10) verwiesen.\n        1. Immaterielle Vermögensgegenstände und Sachanlagen\n\n                                                      – Seite 10 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 11,
+   "groups": {
+    "balance_sheet": {
+     "score": 7.6,
+     "hits": [
+      "bilanz",
+      "passiva",
+      "anlagevermoegen",
+      "eigenkapital",
+      "kapitalruecklage",
+      "rueckstellungen",
+      "verbindlichkeiten gegenueber kreditinstituten"
+     ]
+    },
+    "liabilities_schedule": {
+     "score": 6.6,
+     "hits": [
+      "folgende restlaufzeiten",
+      "restlaufzeit",
+      "bis zu einem jahr",
+      "mehr als fuenf jahre",
+      "ueber fuenf jahre",
+      "verbindlichkeiten gegenueber kreditinstituten"
+     ]
+    }
+   },
+   "text": "Entgeltlich erworbene immaterielle Vermögensgegenstände werden bei Zugang mit ihren Anschaffungskosten aktiviert und planmäßig linear über ihre voraussichtliche Nutzungsdauer abgeschrieben. Das Sachanlagevermögen ist zu Anschaffungs- oder Herstellungskosten\n        aktiviert, bei den selbst erstellten Anlagen sind angemessene Gemeinkosten berücksichtigt. Soweit Kapitalzuschüsse Dritter gewährt wurden, wurden diese im Zugangsjahr passiviert. Die Anlagen werden linear, die geringwertigen Anlagegüter werden im Jahr der\n        Anschaffung voll abgeschrieben (Anschaffungskosten < EUR 250,00) bzw. in einem Sammelposten zusammengeführt und über fünf Jahre abgeschrieben (Anschaffungskosten > EUR 250,00 und < EUR 1.000,00).\n        Die Bewertung des Sachanlagevermögens erfolgte zu den historischen Anschaffungs-/Herstellungskosten, vermindert um die kumulierten planmäßigen und außerplanmäßigen Abschreibungen. Zinsen für Fremdkapital wurden nicht aktiviert.\n        2. Finanzanlagen\n        Finanzanlagen werden zu Anschaffungskosten bewertet. Abschreibungen auf den niedrigeren beizulegenden Wert werden vorgenommen, wenn die Wertminderung dauerhaft ist. Die Beteiligungen sind mit den Anschaffungskosten gem. § 255 Abs. 1 HGB aktiviert.\n        3. Vorräte\n        Die Roh-, Hilfs- und Betriebsstoffe und Handelswaren sind mit ihren Anschaffungskosten, die laufend nach der Methode des gewogenen Durchschnitts ermittelt werden, bewertet; das Niederstwertprinzip wurde beachtet.\n        4. Forderungen und sonstige Vermögensgegenstände\n        Forderungen sind mit den Nennbeträgen ausgewiesen. Ausfallrisiken wird mit pauschal ermittelten Wertberichtigungen Rechnung getragen. Als uneinbringlich eingeschätzte Forderungen werden abgeschrieben. Forderungen mit einer Restlaufzeit von mehr als einem Jahr\n        bestehen nicht. Die Forderungen gegen verbundene Unternehmen betreffen die Eichsfelder Blockheizkraftwerk- und Bäder GmbH.\n        Bilanz / Passiva\n        1. Eigenkapital\n        Das voll eingezahlte gezeichnete Kapital in Höhe von EUR 3.579.044,00 wird seit dem 01. Januar 2012 in Höhe von EUR 2.680.704,00 (74,9%) von der Eichsfelder Wirtschaftsbetriebe GmbH (EWB) und in Höhe von EUR 898.340,00 (25,1%) von der Harz Energie\n        GmbH & Co. KG gehalten.\n        Die Kapitalrücklage beläuft sich auf EUR 2.087.583,20. Der Saldo stellt sich im Vergleich zum Vorjahr unverändert dar.\n        Der Bilanzgewinn besteht aus dem Gewinnvortrag 2001.\n        2. Empfangene Investitionszuschüsse\n        Die empfangenen Investitionszuschüsse werden ab dem 01. Januar 2003 entsprechend der Nutzungsdauer der bezuschussten Anlagengegenstände aufgelöst.\n        3. Rückstellungen\n        Die Steuerrückstellungen und sonstigen Rückstellungen berücksichtigen alle erkennbaren Risiken sowie ungewissen Verbindlichkeiten. Der Ansatz erfolgt in Höhe des nach vernünftiger kaufmännischer Beurteilung notwendigen Erfüllungsbetrages. Grundsätzlich werden\n        bei Rückstellungen mit einer Laufzeit von mehr als einem Jahr künftige Kosten- und Preissteigerungen berücksichtigt und entsprechend ihrer Laufzeit mit dem durchschnittlichen Zinssatz der vergangenen sieben Jahre abgezinst. Die sonstigen Rückstellungen betreffen\n        im Wesentlichen ausstehende Rechnungen (TEUR 484,8), nicht genommener Urlaubsanspruch und bestehende Überstunden der Mitarbeiter und Mitarbeiterinnen (TEUR 44,8), Aufwendungen für die Erstellung des Jahresabschlusses (TEUR 30) sowie Rückstellungen\n        für Archivierungskosten (TEUR 40,0) und Rückstellungen für Erlösabschöpfungen im Netzbetrieb (Strom) (TEUR 71,3) der Gesellschaft. Darüber hinaus werden Erfüllungsrückstände nach dem Altersteilzeitgesetz (AltTZG) in Höhe von TEUR 44,5 ausgewiesen sowie\n        unterlassene Instandhaltung in Höhe von TEUR 5,0.\n        4. Verbindlichkeiten\n        Die Verbindlichkeiten sind mit ihren Erfüllungsbeträgen passiviert. Bei den erhaltenen Anzahlungen handelt es sich um die nach Verrechnung mit den Abschlagszahlungen verbliebenen Kundenguthaben aus der Jahresverbrauchsabrechnung, die im Folgejahr mit den\n        Abschlägen verrechnet werden.\n        Für die Verbindlichkeiten bestanden folgende Restlaufzeiten:\n                                                       Gesamt             davon mit einer Restlaufzeit\n                                                                 bis zu einem Jahr von mehr as einem Jahr von mehr als fünf Jahren\n                                                                         .             .            .\n                                                        TEUR          TEUR          TEUR          TEUR\n        Verbindlichkeiten gegenüber Kreditinstituten    7.088,5       458,6         1.794,4       4.835,5\n        (im Vorjahr)                                   (4.953,4)      (333,6)      (1.314,4)     (3.305,4)\n                                                      – Seite 11 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 12,
+   "groups": {
+    "balance_sheet": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 11
+    },
+    "liabilities_schedule": {
+     "score": 5.5,
+     "hits": [
+      "restlaufzeit",
+      "bis zu einem jahr",
+      "mehr als fuenf jahre",
+      "verbindlichkeiten gegenueber kreditinstituten"
+     ]
+    }
+   },
+   "text": "Gesamt             davon mit einer Restlaufzeit\n                                                                 bis zu einem Jahr von mehr as einem Jahr von mehr als fünf Jahren\n                                                                         .             .            .\n                                                        TEUR          TEUR          TEUR          TEUR\n        Erhaltene Anzahlungen                           2.060,4       2.060,4        0,0           0,0\n        (im Vorjahr)                                   (2.815,8)     (2.815,8)       (0,0)         (0,0)\n        Verbindlichkeiten aus Lieferungen und Leistungen 1.119,5      1.119,5        0,0           0,0\n        (im Vorjahr)                                    (831,9)       (831,9)        (0,0)         (0,0)\n        Verbindlichkeiten gegenüber Gesellschafter      3.211,7       2.527,5       253,0         431,3\n        (im Vorjahr)                                   (4.613,2)     (3.822,5)      (311,9)       (478,8)\n        Sonstige Verbindlichkeiten                      693,0         693,0          0,0           0,0\n        (im Vorjahr)                                    (728,9)       (728,9)        (0,0)         (0,0)\n        Gesamt                                         14.173,1       6.859,0       2.047,4       5.266,8\n        (im Vorjahr)                                   (13.942,3)    (8.531,8)     (1.626,3)     (3.784,2)\n        Verbindlichkeiten gegenüber Kreditinstituten sind in Höhe von TEUR 7.088,5 dadurch vertraglich gesichert, dass die Muttergesellschaft EWB im Falle eines Wegfalls des zwischen der EBB und der EEW bestehenden Ergebnisabführungsvertrags für die Kreditverbind-\n        lichkeiten bürgt bzw. in die bestehenden Kreditverbindlichkeiten eintritt. Weitere Verbindlichkeiten sind nicht durch Grundschulden, Pfandrechte oder ähnliche Rechte gesichert. Veränderungen in den genannten gesellschaftsrechtlichen Verbindungen sind zurzeit nicht\n        ersichtlich.\n        Die Verbindlichkeiten gegenüber Gesellschaftern bestehen gegenüber der EWB und der Harz Energie GmbH & Co. KG.\n        Gewinn- und Verlustrechnung\n        Die Umsatzerlöse gliedern sich nach Tätigkeitsbereichen gem. § 285 Nr. 4 HGB wie folgt:\n                                                                                     2024          2023\n        Umsatzerlöse nach Tätigkeitsbereichen*                                      TEUR .        TEUR .\n        Wasserversorgung                                                            6.126,2       5.868,7\n        Strom - Netzbetrieb                                                         6.970,2       6.061,8\n        Strom - Vertrieb                                                           14.571,0      18.570,8\n        giMSB                                                                        24,4          13,9\n        Gesamt                                                                     27.691,8      30.515,2\n        * ohne interne Leistungsbeziehungen\n        Unter den sonstigen betrieblichen Erträgen werden insbesondere Erträge aus bereits ausgebuchten Forderungen (TEUR 5,3), Erträge aus Versicherungsschäden (TEUR 19,3), sonstige betriebliche Erträge (TEUR 17,9) sowie Erträgen aus der Auflösung von Rückstellungen\n        (TEUR 68,7) ausgewiesen. Periodenfremde Erträge belaufen sich auf TEUR 10,4.\n        Der Materialaufwand enthält die Aufwendungen für Roh-, Hilfs- und Betriebsstoffe sowie die bezogenen Leistungen. Unter die Roh-, Hilfs- und Betriebsstoffe in Höhe von insgesamt TEUR 23.142,0 fallen im Wesentlichen der Strombezug, die Netznutzungsentgelte\n        vorgelagerter Netzbetreiber sowie die Entgelte für die Netznutzung fremder Netzgebiete. Darüber hinaus werden dort Konzessionsabgaben, Wasserentnahmegebühren und Aufwendungen für EEG-Einspeisungen ausgewiesen. Die bezogenen Leistungen betragen im\n        Berichtsjahr TEUR 1.399,4 und beinhalten insbesondere Leistungen im Zusammenhang mit der Instandhaltung, Erneuerung und Erweiterung der im Eigentum der EEW befindlichen Strom- und Wassernetze sowie der diesbezüglichen Einrichtungen. Darüber hinaus sind\n        hier Dienstleistungen für Beratungen sowie gutachterliche Tätigkeiten erfasst, die in unmittelbarem Zusammenhang mit der Umsatzerzielung stehen.\n        Die sonstigen betrieblichen Aufwendungen enthalten im Wesentlichen Mieten und Pachten (TEUR 271,6), Aufwand für EDV-Wartungen, Lizenzen, Verbrauchsmaterial, Beratungen und Prüfungen (TEUR 589,2), Beiträge, Gebühren und Versicherungen (TEUR 154,3)\n        sowie Sonstige Aufwendungen (TEUR 142,3). Der Personalaufwand erhöhte sich durch Tarifsteigerungen und einem Mitarbeiteranstieg von 4%.\n                                                      – Seite 12 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 14,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 6.45,
+     "hits": [
+      "anschaffungs- und herstellungskosten",
+      "zugaenge",
+      "abgaenge",
+      "umbuchungen",
+      "immaterielle vermoegensgegenstaende",
+      "umbuchung"
+     ]
+    }
+   },
+   "text": "- Steffen Ahrenhold, Samtgemeindebürgermeister, Bilshausen; (stellvertretender Vorsitzender)\n        - Arne Behre, Samtgemeindebürgermeister, Ebergötzen\n        - Uwe Ahrens, Bürgermeister, Kaltenburg-Lindau\n        - Albert Ballhausen, Kaufm. Angestellter, Brochthausen, (Betriebsrat) - bis 08.2024\n        - Marcus Pötzl, Informatik-Betriebswirt, Tiftlingerode, (Betriebsrat) - ab 09. 2024\n        - Holger Bernd, Rechtsanwalt, Duderstadt\n        - Klaus Deppener, Pensionär, Tiftlingerode\n        - Willi Dreimann, Postbeamter a. D., Langenhagen\n        - Thomas Gerlach, Fernmeldehandwerker, Hilkerode\n        - Frank Germeshausen, Apotheker, Duderstadt\n        - Doris Glahn, Diplom-Oekonomin, Duderstadt\n        - Katharina Kunstmann, Rechtsanwältin, Tiftlingerode\n\n        - Rainer Lentes, Techn.FOSekr., Gieboldehausen\n        - Ekkehard Loest, Geschäftsführer, Duderstadt\n        - Jessica Montag, Gewerkschaftsangestellte, Hilkerode\n        - Joachim Vetter, Fernmeldehandwerker, Duderstadt\n        - Karl-Bernd Wüstefeld, Polizeibeamter a.D., Obernfeld\n        - Dirk Schaper, Geschäftsführer, Osterode am Harz\n        - Konrad Aichner, Geschäftsführer, Osterode am Harz\n        - Andreas Grannemann, Prokurist, Osterode am Harz\n\n        Duderstadt, den 27. Mai 2025\n                                                    gez. Martin Kuhlhüser, Geschäftsführer\n\n                                             Anlagennachweis zum 31. Dezember 2024\n\n                                                        Anschaffungs- und Herstellungskosten\n                                    Stand am 01.01.2024 Zugänge    Umbuchungen     Abgänge  Stand am 31.12.2024\n        I. Immaterielle Vermögensgegenstände\n        1. Konzessionen, gewerbliche Schutzrechte 1.705.852,27 119.194,34 6.263,25 53.420,05   1.777.889,81\n        und ähnliche Werte sowie Lizenzen an sol-\n        chen Rechten und Werten\n\n                                                      – Seite 14 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 15,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 9.0,
+     "hits": [
+      "anschaffungs- und herstellungskosten",
+      "zugaenge",
+      "abgaenge",
+      "umbuchungen",
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen",
+      "umbuchung"
+     ]
+    }
+   },
+   "text": "Anschaffungs- und Herstellungskosten\n                                    Stand am 01.01.2024 Zugänge    Umbuchungen     Abgänge  Stand am 31.12.2024\n        4. Anzahlungen\n        Anlagen u. Anlagen in Bau       125.438,89    158.363,91    -100.841,39      0,00       182.961,41\n        Summe immat. Vermögensg.        1.831.291,16  277.558,25    -94.578,14     53.420,05   1.960.851,22\n        II. Sachanlagen\n        1. Grundstücke und grundstücksgleiche Rech- 2.953.440,91 0,00  0,00          0,00      2.953.440,91\n        te und Bauten einschl. der Bauten auf frem-\n        den Grundstücken\n        2. technische Anlagen und Maschinen 50.478.870,54 776.452,87 919.098,37      0,00      52.174.421,78\n        3. andere Anlagen, Betriebs- und Geschäfts- 3.917.811,91 426.816,82 98.494,64 270.848,05 4.172.275,32\n        ausstattungen\n        4. Anzahlungen\n        Anlagen u. Anlagen in Bau       1.014.458,00  707.533,33    -923.014,87      0,00       798.976,46\n        Summe Sachanlagen              58.364.581,36  1.910.803,02   94.578,14    270.848,05   60.099.114,47\n        III. Finanzanlagen\n        1. Beteiligungen                   0,00          0,00          0,00          0,00          0,00\n        2. Sonstige Ausleihungen u. Genossen- 200,00     0,00          0,00          0,00         200,00\n        schaftsanteil\n        Summe der Finanzanlagen           200,00         0,00          0,00          0,00         200,00\n        Gesamtsumme                    60.196.072,52  2.188.361,27     0,00       324.268,10   62.060.165,69\n                                                          Abschreibungen\n                          Stand am 01.01.2024 Zugänge Zuschreibungen Umbuchungen    Abgänge Stand am 31.12.2024\n        I. Immaterielle Vermögensge-\n        genstände\n        1. Konzessionen, gewerbliche 1.520.408,27 89.635,59 0,00        0,00       53.420,05   1.556.623,81\n        Schutzrechte und ähnliche Wer-\n        te sowie Lizenzen an solchen\n        Rechten und Werten\n        4. Anzahlungen\n        Anlagen u. Anlagen in Bau 0,00        0,00         0,00         0,00          0,00         0,00\n        Summe immat. Vermögensg. 1.520.408,27 89.635,59    0,00         0,00       53.420,05   1.556.623,81\n        II. Sachanlagen\n        1. Grundstücke und grund- 2.300.391,78 19.920,00   0,00         0,00          0,00     2.320.311,78\n        stücksgleiche Rechte und Bau-\n        ten einschl. der Bauten auf\n        fremden Grundstücken\n                                                      – Seite 15 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 16,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 7.9,
+     "hits": [
+      "zugaenge",
+      "abgaenge",
+      "umbuchungen",
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen",
+      "umbuchung"
+     ]
+    }
+   },
+   "text": "Abschreibungen\n                          Stand am 01.01.2024 Zugänge Zuschreibungen Umbuchungen    Abgänge Stand am 31.12.2024\n        2. technische Anlagen und Ma- 39.298.371,54 908.083,24 0,00     0,00          0,00     40.206.454,78\n        schinen\n        3. andere Anlagen, Betriebs- 3.089.320,91 166.334,46 0,00       0,00       270.174,05  2.985.481,32\n        und Geschäftsausstattungen\n        4. Anzahlungen\n        Anlagen u. Anlagen in Bau 0,00        0,00         0,00         0,00          0,00         0,00\n        Summe Sachanlagen   44.688.084,23 1.094.337,70     0,00         0,00       270.174,05  45.512.247,88\n        III. Finanzanlagen\n        1. Beteiligungen        0,00          0,00         0,00         0,00          0,00         0,00\n        2. Sonstige Ausleihungen u. 0,00      0,00         0,00         0,00          0,00         0,00\n        Genossenschaftsanteil\n        Summe der Finanzanlagen 0,00          0,00         0,00         0,00          0,00         0,00\n        Gesamtsumme         46.208.492,50 1.183.973,29     0,00         0,00       323.594,10  47.068.871,69\n                                                                                    Restbuchwerte\n                                                                              Stand am 31.12.2024 Stand am 31.12.2023\n        I. Immaterielle Vermögensgegenstände\n        1. Konzessionen, gewerbliche Schutzrechte und ähnliche Werte sowie Lizenzen an solchen Rechten und Werten 221.266,00 185.444,00\n        4. Anzahlungen\n        Anlagen u. Anlagen in Bau                                                 182.961,41    125.438,89\n        Summe immat. Vermögensg.                                                  404.227,41    310.882,89\n        II. Sachanlagen\n        1. Grundstücke und grundstücksgleiche Rechte und Bauten einschl. der Bauten auf fremden Grundstücken 633.129,13 653.049,13\n        2. technische Anlagen und Maschinen                                      11.967.967,00 11.180.499,00\n        3. andere Anlagen, Betriebs- und Geschäftsausstattungen                  1.186.794,00   828.491,00\n        4. Anzahlungen\n        Anlagen u. Anlagen in Bau                                                 798.976,46   1.014.458,00\n        Summe Sachanlagen                                                        14.586.866,59 13.676.497,13\n        III. Finanzanlagen\n        1. Beteiligungen                                                             0,00          0,00\n        2. Sonstige Ausleihungen u. Genossenschaftsanteil                           200,00        200,00\n        Summe der Finanzanlagen                                                     200,00        200,00\n        Gesamtsumme                                                              14.991.294,00 13.987.580,02\n                                                      – Seite 16 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 19,
+   "groups": {
+    "profit_appropriation": {
+     "score": 2.0,
+     "hits": [
+      "ergebnisverwendung",
+      "bilanzgewinn"
+     ]
+    }
+   },
+   "text": "Unsere Verantwortung für die Prüfung der Tätigkeitsabschlüsse entspricht der im Abschnitt \"Verantwortung des Abschlussprüfers für die Prüfung des Jahresabschlusses und des Lageberichtes\" hinsichtlich des Jahresabschlusses beschriebenen Verantwortung mit Ausnahme,\n        dass wir für den jeweiligen Tätigkeitsabschlusses keine Beurteilung der sachgerechten Gesamtdarstellung vornehmen können.\n        Bremen, den 5. Juni 2025\n                                                 Göken, Pollak und Partner Treuhandgesellschaft mbH\n                                                                       .\n                                               Wirtschaftsprüfungsgesellschaft/Steuerberatungsgesellschaft\n                                                     Tameling-Meyer, Wirtschaftsprüfer\n                                                      C. Göken, Wirtschaftsprüferin\n                                                Ergebnisverwendungsbeschluss\n\n        Der zu Buche stehende Bilanzgewinn i. H. von EUR 463.389,81 ist auf das Geschäftsjahr 2025 vorzutragen.\n                                    Tätigkeitsabschlüsse gemäß § 6b Abs. 3 EnWG und § 3 Abs. 4 MsbG\n\n                                         Eichsfelder Energie- und Wasserversorgungs GmbH\n\n                                          Bilanz Strom Netzbetrieb zum 31. Dezember 2024\n\n        Aktivseite\n                                                                                                 Vorjahr\n                                                                                                    .\n                                                                        €             €            T€\n        A. Anlagevermögen\n        I. Immaterielle Vermögensgegenstände                        230.445,61                     156\n        II. Sachanlagen                                             3.052.931,45                  2.789\n        III. Finanzanlagen                                            40,00                         0\n                                                                                 3.283.417,06     2.945\n        B. Umlaufvermögen\n        I. Vorräte\n        1. Roh-, Hilfs- und Betriebsstoffe                                        374.824,79       330\n        II. Forderungen und sonstige Vermögensgegenstände\n        1. Forderungen aus Lieferungen und Leistungen               444.049,97                     527\n        2. Forderungen gegen verbundene Unternehmen                  9.558,57                       0\n\n                                                      – Seite 19 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 20,
+   "groups": {
+    "balance_sheet": {
+     "score": 10.3,
+     "hits": [
+      "eigenkapital",
+      "gezeichnetes kapital",
+      "kapitalruecklage",
+      "sonderposten",
+      "rueckstellungen",
+      "verbindlichkeiten gegenueber kreditinstituten",
+      "kassenbestand",
+      "guthaben bei kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ]
+    }
+   },
+   "text": "Vorjahr\n                                                                                                    .\n                                                                        €             €            T€\n        3. Sonstige Vermögensgegenstände                            243.823,73                     241\n                                                                                  697.432,27       768\n        III. Kassenbestand Guthaben bei Kreditinstituten                          178.139,25       159\n        C. Rechnungsabgrenzungsposten\n        I. Aktive Rechnungsabgrenzung                                               689,44          2\n        Summe der Aktivseite                                                     4.534.502,81     4.204\n        Passivseite\n                                                                                                 Vorjahr\n                                                                                                    .\n                                                                        €             €            T€\n        A. Eigenkapital\n        I. Gezeichnetes Kapital                                     617.385,09                     617\n        II. Gewinnvortrag                                           249.572,26                     250\n        III. Kapitalrücklage                                        360.108,10                     360\n        IV. Jahresüberschuss / Jahresfehlbetrag                      11.120,21                     -35\n        V Kapitalverrechnungskonto                                   22.711,94                     562\n                                                                                 1.260.897,60     1.754\n        B. Sonderposten für Investitionszuschüsse                                 735.143,00       766\n        C. Rückstellungen\n        Sonstige Rückstellungen                                     158.599,02                     189\n                                                                                  158.599,02       189\n        D. Verbindlichkeiten\n        1. Verbindlichkeiten gegenüber Kreditinstituten             1.484.096,12                   661\n        2. Erhaltene Anzahlungen                                     41.203,84                      12\n        3. Verbindlichkeiten aus Lieferungen und Leistungen         527.589,82                     320\n        4. Verbindlichkeiten gegenüber Gesellschaftern                 0,00                        104\n        5. Sonstige Verbindlichkeiten                               326.973,41                     398\n        (davon aus Steuern € 22.687,02)                                          2.379.863,19     1.495\n        davon im Rahmen der sozialen Sicherheit € 1.882,02)\n        Summe der Passivseite                                                    4.534.502,81     4.204\n                                  Eichsfelder Energie- und Wasserversorgungsgesellschaft mbH, Duderstadt\n                                                      – Seite 20 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 21,
+   "groups": {
+    "balance_sheet": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 20
+    },
+    "income_statement": {
+     "score": 10.8,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "umsatzerloese",
+      "materialaufwand",
+      "personalaufwand",
+      "abschreibungen auf immaterielle vermoegensgegenstaende",
+      "sonstige betriebliche ertraege",
+      "zinsen und aehnliche aufwendungen",
+      "steuern vom einkommen",
+      "jahresueberschuss"
+     ]
+    }
+   },
+   "text": "Gewinn- und Verlustrechnung für die Zeit vom 01. Januar bis 31. Dezember 2024\n\n        Strom Netzbetrieb\n                                                                        2024                       2023\n                                                                       EUR           EUR          EUR\n        1. Umsatzerlöse                                             9.466.406,87               8.861.230,27\n        2. Andere aktivierte Eigenleistungen                        218.739,98                  121.643,63\n        3. Sonstige betriebliche Erträge                             38.285,44                   3.782,81\n                                                                                 9.723.432,29  8.986.656,71\n        4. Materialaufwand\n        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren 7.187.200,73 6.795.436,95\n        b) Aufwendungen für bezogene Leistungen                     367.986,93                  359.194,57\n                                                                                 7.555.187,66  7.154.631,52\n        5. Personalaufwand\n        a) Löhne und Gehälter                                       1.066.788,87                922.544,60\n        b) Soziale Abgaben und Aufwendungen für Altersversorgung und für Unterstützung 282.785,64 237.093,67\n                                                                                 1.349.574,51  1.159.638,27\n        6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen 281.568,99 264.164,27\n        7. Sonstige betriebliche Aufwendungen                                     493.482,22    425.643,66\n        8. Sonstige Zinsen und ähnliche Erträge                                     751,62         0,88\n        9. Zinsen und ähnliche Aufwendungen                                        29.251,97     15.400,41\n        10. Steuern vom Einkommen und vom Ertrag                                     0,00          0,00\n        11. Ergebnis nach Steuern                                                  15.118,56    -32.820,54\n        12. Sonstige Steuern                                                       2.768,46      2.563,50\n        13. Betriebsergebnis vor Verwendung                                        12.350,10    -35.384,04\n        14. Ausgleichszahlung an Minderheitsgesellschafter                         1.036,85        0,00\n        15. Steuern vom Einkommen und vom Ertrag auf Ausgleichszahlung              193,03         0,00\n        16. Jahresüberschuss /-fehlbetrag vor Ergebnisabführung                    11.120,21    -35.384,04\n                                 Tätigkeitsabschluss der Eichsfelder Energie- und Wasserversorgungs GmbH\n\n                   Bilanz für den Tätigkeitsbereich - grundzuständiger intelligenter Messstellenbetrieb (giMSB) zum 31. Dezember 2024\n\n                                                      – Seite 21 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 22,
+   "groups": {
+    "income_statement": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 21
+    }
+   },
+   "text": "Aktivseite\n                                                                                                 Vorjahr\n                                                                                                    .\n                                                                        €             €            T€\n        A. Anlagevermögen\n        I. Sachanlagen                                              215.715,00                     233\n                                                                                  215.715,00       233\n        Umlaufvermögen\n        B.\n        I. Vorräte\n        1. Roh-, Hilfs- und Betriebsstoffe                                         32.754,52        29\n        II. Forderungen und sonstige Vermögensgegenstände\n        1. Forderungen aus Lieferungen und Leistungen                21.494,13                      15\n        2. Sonstige Vermögensgegenstände                              248,63                        1\n                                                                                   21.742,76        16\n        III. Kassenbestand Guthaben bei Kreditinstituten                           70.606,26        65\n        Summe der Aktivseite                                                      340.818,54       343\n        Passivseite\n                                                                                                 Vorjahr\n                                                                                                    .\n                                                                        €             €            T€\n        A. Eigenkapital\n        I. Jahresfehlbetrag                                         -33.614,22                     -21\n        II Kapitalverrechnungskonto                                 345.474,94                     342\n                                                                                  311.860,72       321\n        D. Rückstellungen\n        1. Steuerrückstellungen                                                      0,00           0\n        E. Verbindlichkeiten\n        1. Verbindlichkeiten aus Lieferungen und Leistungen          3.969,29                       0\n        2. Verbindlichkeiten gegenüber Gesellschaftern               24.794,63                      19\n        3. Sonstige Verbindlichkeiten\n        (davon aus Steuern € 0,00)\n        davon im Rahmen der sozialen Sicherheit € 0,00)\n                                                                      193,90                        3\n                                                                                   28.957,82        22\n        Summe der Passivseite                                                     340.818,54       343\n                                                      – Seite 22 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 23,
+   "groups": {
+    "income_statement": {
+     "score": 10.35,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "umsatzerloese",
+      "materialaufwand",
+      "personalaufwand",
+      "abschreibungen auf immaterielle vermoegensgegenstaende",
+      "sonstige betriebliche ertraege",
+      "zinsen und aehnliche aufwendungen",
+      "steuern vom einkommen",
+      "jahresfehlbetrag"
+     ]
+    }
+   },
+   "text": "Eichsfelder Energie- und Wasserversorgungsgesellschaft mbH, Duderstadt\n\n                            Gewinn- und Verlustrechnung für den Tätigkeitsbereich des grundzuständigen intelligenten\n                                Messstellenbetriebes (giMSB) für die Zeit vom 01. Januar bis 31. Dezember 2024\n\n                                                                        2024                       2023\n                                                                       EUR           EUR          EUR\n        1. Umsatzerlöse                                              95.723,68                   79.060,43\n        2. Andere aktivierte Eigenleistungen                         3.883,52                    7.212,35\n        3. Sonstige betriebliche Erträge                               0,00                        0,00\n                                                                                   99.607,20     86.272,78\n        4. Materialaufwand\n        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren -0,08          -384,41\n        b) Aufwendungen für bezogene Leistungen                      5.872,80                    5.872,80\n                                                                                   5.872,72      5.488,39\n        5. Personalaufwand\n        a) Löhne und Gehälter                                        33.455,00                   26.625,00\n        b) Soziale Abgaben und Aufwendungen für Altersversorgung und für Unterstützung 6.796,00  5.442,00\n                                                                                   40.251,00     32.067,00\n        6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen 66.596,86 57.500,79\n        7. Sonstige betriebliche Aufwendungen                                      20.500,84     12.593,35\n        8. Sonstige Zinsen und ähnliche Erträge                                      0,00          0,00\n        9. Zinsen und ähnliche Aufwendungen                                          0,00          0,00\n        10. Steuern vom Einkommen und vom Ertrag                                     0,00          0,00\n        11. Ergebnis der gewöhnlichen Geschäftstätigkeit                          -33.614,22    -21.376,75\n        12. Sonstige Steuern                                                         0,00          0,00\n        13. Betriebsergebnis vor Ergebnisabführung                                -33.614,22    -21.376,75\n        14. Ausgleichszahlung an Minderheitsgesellschafter                           0,00          0,00\n        15. Steuern vom Einkommen und vom Ertrag auf Ausgleichszahlung               0,00          0,00\n        16. Jahresfehlbetrag vor Ergebnisabführung                                -33.614,22    -21.376,75\n\n                                                      – Seite 23 von 23 –\n                                                   Tag der Erstellung: 06.10.2025\n                                                 Auszug aus dem Unternehmensregister"
+  }
+ ]
+}

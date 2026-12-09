@@ -1,0 +1,4 @@
+timestamp_utc,model,utility_id,prompt_sha12,status,prompt_tokens,completion_tokens,cost_usd,seconds,note
+2026-12-07T21:51:39+00:00,anthropic/claude-haiku-5.5,r02,4520ae22020e,ok,47920,15605,0.0125945,56.7,
+2026-12-07T21:52:26+00:00,anthropic/claude-haiku-5.5,r05,4520ae22020e,ok,41183,13408,0.0108223,47.0,
+2026-12-07T21:53:02+00:00,anthropic/claude-haiku-5.5,r37,4520ae22020e,ok,15257,10527,0.0067892,36.5,

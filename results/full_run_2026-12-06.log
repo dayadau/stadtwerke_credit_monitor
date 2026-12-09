@@ -1,0 +1,69 @@
+r02: exists, skipped (use --overwrite)
+r05: exists, skipped (use --overwrite)
+r06: sending to anthropic/claude-haiku-5.5 (63,445 characters) - can take several minutes ...
+r06: ok (38 s, cost 0.0079771)
+r08: sending to anthropic/claude-haiku-5.5 (106,938 characters) - can take several minutes ...
+r08: ok (42 s, cost 0.0103645)
+r11: sending to anthropic/claude-haiku-5.5 (109,795 characters) - can take several minutes ...
+r11: ok (44 s, cost 0.0103606)
+r12: sending to anthropic/claude-haiku-5.5 (116,930 characters) - can take several minutes ...
+r12: ok (39 s, cost 0.0098627)
+r14: sending to anthropic/claude-haiku-5.5 (96,798 characters) - can take several minutes ...
+r14: truncated (60 s, cost 0.0119421)
+r15: sending to anthropic/claude-haiku-5.5 (75,958 characters) - can take several minutes ...
+r15: ok (41 s, cost 0.0085221)
+r16: sending to anthropic/claude-haiku-5.5 (116,010 characters) - can take several minutes ...
+r16: ok (53 s, cost 0.0113825)
+r17: sending to anthropic/claude-haiku-5.5 (97,610 characters) - can take several minutes ...
+r17: ok (42 s, cost 0.0099141)
+r22: sending to anthropic/claude-haiku-5.5 (90,434 characters) - can take several minutes ...
+r22: ok (45 s, cost 0.0098086)
+r31: sending to anthropic/claude-haiku-5.5 (81,505 characters) - can take several minutes ...
+r31: ok (47 s, cost 0.0096191)
+r37: exists, skipped (use --overwrite)
+r50: sending to anthropic/claude-haiku-5.5 (72,913 characters) - can take several minutes ...
+r50: ok (35 s, cost 0.0078179)
+r02: FY2025 group | found 15, calculated 1, not_found 9 | 2 flag(s)
+    net_profit: review: profit-transfer line in GROUP accounts - check who receives it (city holding = transfer to city; minority of a subsidiary = not). Not added back.
+    owner_equity_injection: unit_suspect: 'T€' but the number has cents - probably € (check the page)
+r05: FY2025 group | found 18, calculated 3, not_found 3 | 0 flag(s)
+r06: FY2025 single | found 15, calculated 4, not_found 5 | 0 flag(s)
+r08: FY2025 single | found 15, calculated 4, not_found 5 | 1 flag(s)
+    interest_unwinding: unknown unit 'None'
+r11: FY2025 single | found 14, calculated 4, not_found 6 | 0 flag(s)
+r12: FY2025 single | found 14, calculated 7, not_found 3 | 0 flag(s)
+r14: FY2025 single | found 13, calculated 2, not_found 10 | 0 flag(s)
+r15: FY2025 single | found 12, calculated 4, not_found 8 | 0 flag(s)
+r16: FY2024 single | found 15, calculated 4, not_found 5 | 0 flag(s)
+r17: FY2024 single | found 11, calculated 7, not_found 6 | 0 flag(s)
+r22: FY2024 group | found 18, calculated 2, not_found 4 | 0 flag(s)
+r31: FY2024 group | found 16, calculated 1, not_found 7 | 0 flag(s)
+r37: FY2025 single | found 11, calculated 3, not_found 10 | 0 flag(s)
+r50: FY2024 single | found 12, calculated 4, not_found 8 | 0 flag(s)
+Wrote data/clean/inputs/<utility_id>.csv (one per utility), inputs.csv, inputs_long.csv, derive_log.json
+r02: pass 6, stop 1, review 2, accepted 0, skip 1 -> model_ready: no
+    [review] derive_flag net_profit: review: profit-transfer line in GROUP accounts - check who receives it (city holding = transfer to city; minority of a subsidiary = not). Not added back. (PDF p. 8)
+    [stop] derive_flag owner_equity_injection: unit_suspect: 'T€' but the number has cents - probably € (check the page) (PDF p. 19)
+    [review] derive_review : profit_transfer_in_group_accounts
+r05: pass 8, stop 0, review 0, accepted 0, skip 0 -> model_ready: yes
+r06: pass 8, stop 0, review 0, accepted 0, skip 0 -> model_ready: yes
+r08: pass 8, stop 1, review 0, accepted 0, skip 0 -> model_ready: no
+    [stop] derive_flag interest_unwinding: unknown unit 'None' (PDF p. 11)
+r11: pass 8, stop 0, review 0, accepted 0, skip 0 -> model_ready: yes
+r12: pass 8, stop 0, review 0, accepted 0, skip 0 -> model_ready: yes
+r14: pass 5, stop 1, review 0, accepted 0, skip 1 -> model_ready: no
+    [stop] core_fields capex_ppe: core field(s) not found -> utility cannot be modelled; replace by the first cluster reserve (sampling_method.md section 3) or enter the value in corrections.csv
+r15: pass 5, stop 1, review 2, accepted 0, skip 0 -> model_ready: no
+    [stop] core_fields interest_expense capex_ppe: core field(s) not found -> utility cannot be modelled; replace by the first cluster reserve (sampling_method.md section 3) or enter the value in corrections.csv
+    [review] 1b_balance_sheet_parts total_assets equity special_item_grants h_provisions h_liabilities_total: parts do not add up to total assets - a main group missing or misread (rest should only be RAP / deferred taxes) (PDF p. 7)
+    [review] 3_equity_rollforward equity equity_prior net_profit owner_equity_injection transfer_to_city: equity does not roll forward - other equity movements, timing of the payout (dividend from last year's profit), minority payouts, or a wrong value (PDF p. 7)
+r16: pass 6, stop 1, review 1, accepted 0, skip 0 -> model_ready: no
+    [stop] core_fields capex_ppe: core field(s) not found -> utility cannot be modelled; replace by the first cluster reserve (sampling_method.md section 3) or enter the value in corrections.csv
+    [review] 1b_balance_sheet_parts total_assets equity special_item_grants h_provisions h_liabilities_total: parts do not add up to total assets - a main group missing or misread (rest should only be RAP / deferred taxes) (PDF p. 11)
+r17: pass 7, stop 0, review 0, accepted 0, skip 1 -> model_ready: yes
+r22: pass 8, stop 0, review 0, accepted 0, skip 0 -> model_ready: yes
+r31: pass 8, stop 0, review 0, accepted 0, skip 0 -> model_ready: yes
+r37: pass 6, stop 1, review 0, accepted 0, skip 1 -> model_ready: no
+    [stop] core_fields capex_ppe: core field(s) not found -> utility cannot be modelled; replace by the first cluster reserve (sampling_method.md section 3) or enter the value in corrections.csv
+r50: pass 6, stop 0, review 0, accepted 0, skip 1 -> model_ready: yes
+Wrote data/clean/checks.csv, review_list.csv, check_status.csv

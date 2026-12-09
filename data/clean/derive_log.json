@@ -1,0 +1,133 @@
+{
+ "script": "code/2_extraction/derive_fields.py",
+ "version": "1.2",
+ "run_at": "2026-12-09T11:24:37",
+ "corrections_file": "data/extracted/corrections.csv",
+ "n_corrections": 7,
+ "utilities": [
+  {
+   "utility_id": "r02",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r02.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [
+    "core.planned_capex_next_year"
+   ],
+   "review": [
+    "profit_transfer_in_group_accounts"
+   ],
+   "n_flags": 3
+  },
+  {
+   "utility_id": "r05",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r05.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [],
+   "review": [],
+   "n_flags": 0
+  },
+  {
+   "utility_id": "r06",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r06.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [],
+   "review": [],
+   "n_flags": 0
+  },
+  {
+   "utility_id": "r08",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r08.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [],
+   "review": [],
+   "n_flags": 1
+  },
+  {
+   "utility_id": "r11",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r11.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [],
+   "review": [],
+   "n_flags": 0
+  },
+  {
+   "utility_id": "r12",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r12.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [],
+   "review": [],
+   "n_flags": 0
+  },
+  {
+   "utility_id": "r14",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r14.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [],
+   "review": [],
+   "n_flags": 0
+  },
+  {
+   "utility_id": "r15",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r15.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [
+    "core.net_profit",
+    "core.interest_expense",
+    "core.capex_ppe",
+    "core.depreciation"
+   ],
+   "review": [],
+   "n_flags": 4
+  },
+  {
+   "utility_id": "r16",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r16.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [
+    "helpers.h_additions_ppe",
+    "helpers.h_additions_intangible"
+   ],
+   "review": [],
+   "n_flags": 2
+  },
+  {
+   "utility_id": "r17",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r17.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [],
+   "review": [],
+   "n_flags": 0
+  },
+  {
+   "utility_id": "r22",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r22.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [],
+   "review": [],
+   "n_flags": 0
+  },
+  {
+   "utility_id": "r31",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r31.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [],
+   "review": [],
+   "n_flags": 0
+  },
+  {
+   "utility_id": "r37",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r37.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [],
+   "review": [],
+   "n_flags": 0
+  },
+  {
+   "utility_id": "r50",
+   "raw_file": "data/extracted/raw/anthropic_claude-haiku-5.5/r50.json",
+   "prompt_version": "v2.1",
+   "corrections_applied": [],
+   "review": [],
+   "n_flags": 0
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+timestamp_utc,model,utility_id,prompt_sha12,status,prompt_tokens,completion_tokens,cost_usd,seconds,note
+2026-12-06T14:44:49+00:00,nvidia/nemotron-3-ultra-550b-a55b:free,r02,8d5eae6b8a8f,error,,,,30.1,HTTP 0: network error / timeout: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1002)>
+2026-12-06T14:45:19+00:00,nvidia/nemotron-3-ultra-550b-a55b:free,r05,8d5eae6b8a8f,error,,,,30.3,HTTP 0: network error / timeout: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1002)>

@@ -1,0 +1,18 @@
+# One keyword per line (case-insensitive). A grid operator whose name contains
+# a keyword is excluded BEFORE the draw and logged in excluded.csv with the keyword.
+# Purpose: drop operators that are clearly not municipal utilities
+# (closed distribution grids at airports, industrial parks, railways, transmission grids).
+# Fix this list before running the draw; do not edit it after seeing the results.
+Flughafen
+Airport
+Chemiepark
+Industriepark
+Chempark
+Infraserv
+DB Energie
+Deutsche Bahn
+Amprion
+TenneT
+TransnetBW
+50Hertz
+Open Grid Europe

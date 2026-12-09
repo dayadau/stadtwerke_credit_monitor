@@ -1,0 +1,95 @@
+{
+ "script": "code/3_model/run_model.py",
+ "model_version": "2.1 (model_spec v6)",
+ "run_at": "2026-12-09T11:24:38",
+ "assumptions": {
+  "X_warning": {
+   "value": 0.25,
+   "source": "PwC (2025, p. 22, fn. 8): 20% covenant + 5% buffer"
+  },
+  "X_covenant": {
+   "value": 0.2,
+   "source": "PwC (2025, p. 22, fn. 8; p. 30): typical minimum in loan contracts"
+  },
+  "i_new": {
+   "value": 0.0395,
+   "source": "Deutsche Bundesbank (2026), series SUD154, October 2026 (provisional)"
+  },
+  "useful_life": {
+   "value": 35,
+   "source": "StromNEV / GasNEV Anlage 1, one blended life (model_spec section 3.1)"
+  },
+  "e_new_factor": {
+   "value": 1.0,
+   "source": "e_new = e, today's EBITDA per euro of assets (own report)"
+  },
+  "m_central": {
+   "value": 2.0,
+   "source": "KfW/PwC path rises ~3x to 2033-34 (PwC, 2025, p. 2; p. 15); central case 2x"
+  },
+  "horizon_end": {
+   "value": 2035,
+   "source": "About 85% of the equity need falls by 2035 (PwC, 2025, p. 22)"
+  },
+  "tax_shield_querverbund": {
+   "value": 0.3,
+   "source": "Weichel & Welling (2025): tax saving ~30% of the losses"
+  },
+  "tau_default": {
+   "value": 0.9,
+   "source": "PwC (n.d., pp. 27-28); PwC (2017, pp. 28-29): median payout 89-100%"
+  },
+  "g_default": {
+   "value": 0.05,
+   "source": "PwC (2025, p. 18): grid share of grants"
+  }
+ },
+ "sensitivity": {
+  "tau": [
+   0.0,
+   1.0
+  ],
+  "e_new_factor": [
+   0.5,
+   1.5
+  ],
+  "m": [
+   1.5,
+   3.0
+  ],
+  "i": [
+   0.03,
+   0.05
+  ],
+  "L": [
+   20,
+   45
+  ],
+  "g_if_assumed": [
+   0.05,
+   0.2
+  ]
+ },
+ "option_injection_step_share_of_assets": 0.01,
+ "utilities_run": [
+  "r02",
+  "r05",
+  "r06",
+  "r08",
+  "r11",
+  "r12",
+  "r14",
+  "r15",
+  "r16",
+  "r17",
+  "r22",
+  "r31",
+  "r50"
+ ],
+ "skipped": [
+  {
+   "utility_id": "r37",
+   "reason": "EEV Energie-Ems-Vechte: one gas pipeline, no employees, capex EUR 8 thousand; a multiple of almost zero capex says nothing about the energy transition (D3)"
+  }
+ ]
+}

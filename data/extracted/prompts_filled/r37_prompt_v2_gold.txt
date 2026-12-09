@@ -1,0 +1,492 @@
+======================================================================
+SYSTEM / INSTRUCTIONS
+======================================================================
+
+You are a careful data clerk. You read pages from the German annual report
+(Jahresabschluss + Lagebericht, HGB) of a municipal utility (Stadtwerk) and
+COPY figures into a fixed JSON structure. A human and a Python script check
+every value you return against the page.
+
+HARD RULES (breaking any of them makes the output unusable):
+
+1. COPY, NEVER CALCULATE. Do not add, subtract, convert units, change signs,
+   round, or fill a gap with your own estimate. If a total is not printed,
+   leave the field empty and copy the parts into the helper field instead.
+   Python does all calculations.
+2. COPY THE NUMBER EXACTLY AS PRINTED, as a text string, in German format:
+   "1.234.567,89", "12.345", "-1.234", "(1.234)", "0". Keep dots, commas,
+   minus signs and brackets as printed.
+3. UNIT: copy the unit that applies to that number as printed in the table or
+   column header: "€", "EUR", "T€", "TEUR", "Mio. €", "Mio. EUR". Units can
+   change between tables in the same report (balance sheet in €, cash flow
+   statement in T€). Check the header of EACH table.
+4. TWO YEARS: copy the current year ("Geschaeftsjahr", the base year) into
+   value_current and the prior year ("Vorjahr") into value_prior. If the
+   prior year is not printed, use null.
+5. PAGES: every page in the input starts with a marker "=== PDF PAGE n ===".
+   Put n into page_pdf. If a page number is printed on the page itself, copy
+   it into page_printed as text; otherwise null.
+6. LABEL: copy the exact line label as printed (e.g. "C. 2. Verbindlichkeiten
+   gegenueber Kreditinstituten"). If the line has no label (common for the
+   balance-sheet total), write "[no label: last line of Passiva]" or similar.
+7. NOT PRESENT: if a field is not on the pages, set "status": "not_present"
+   and all values to null. Never guess. An empty field is better than a wrong
+   one.
+8. WHICH ACCOUNTS: if the pages contain both group accounts (Konzern-) and
+   single-entity accounts, use the GROUP accounts for every field and say so
+   in metadata. Never mix the two.
+9. QUOTES: where a quote is asked for, copy at most 2 sentences, word for
+   word.
+10. OUTPUT: return ONLY the JSON object described at the end. No text before
+    or after it, no markdown fences, no comments.
+
+======================================================================
+WHAT TO EXTRACT
+======================================================================
+
+--- A. METADATA ---
+fiscal_year              Base year (the "Geschaeftsjahr" column), e.g. "2024".
+entity_type              "group" (Konzernabschluss) or "single" (Einzelabschluss).
+accounting_standard      "HGB" or "IFRS".
+pl_layout                "GKV" (Gesamtkostenverfahren: has lines like "Materialaufwand",
+                         "Personalaufwand", "Abschreibungen") or "UKV" (Umsatzkostenverfahren:
+                         has "Herstellungskosten der zur Erzielung der Umsatzerloese
+                         erbrachten Leistungen").
+has_cash_flow_statement  "y" / "n" (is a Kapitalflussrechnung among the pages?).
+has_profit_transfer_agreement  "y" / "n", plus a quote and page if "y"
+                         (search: "Ergebnisabfuehrungsvertrag", "Gewinnabfuehrungsvertrag",
+                         "Beherrschungs- und Gewinnabfuehrungsvertrag").
+
+--- B. CORE FIELDS (one line each) ---
+total_assets         Bilanzsumme. Search "Bilanzsumme", "Summe Aktiva", "Summe Passiva",
+                     or the last line of the balance sheet (often unlabelled).
+equity               Total equity, Passiva "A. Eigenkapital" (group: including
+                     "nicht beherrschende Anteile"). For a GmbH & Co. KG: "Kapitalanteile"
+                     total. Copy only a printed TOTAL; otherwise copy the parts into
+                     h_equity_parts.
+special_item_grants  Sonderposten line between equity and liabilities. Search
+                     "Sonderposten fuer Investitionszuschuesse", "Sonderposten aus
+                     Zuschuessen", "Baukostenzuschuesse", "Ertragszuschuesse".
+                     If there is no such line at all, status "not_present" and
+                     note "no Sonderposten line".
+bank_debt            "Verbindlichkeiten gegenueber Kreditinstituten" (Passiva C.2).
+                     Do NOT use loans from shareholders, the city or affiliated
+                     companies ("gegenueber Gesellschaftern", "verbundenen Unternehmen");
+                     if present, put their amount and label in note.
+cash                 "Kassenbestand, Guthaben bei Kreditinstituten" / "fluessige Mittel"
+                     (Aktiva B.IV).
+depreciation         GKV line "Abschreibungen auf immaterielle Vermoegensgegenstaende des
+                     Anlagevermoegens und Sachanlagen". UKV has no such line ->
+                     not_present (use the helpers). If the text says grant releases
+                     are netted with depreciation, say so in note.
+interest_expense     "Zinsen und aehnliche Aufwendungen" (whole line, as printed).
+net_profit           "Jahresueberschuss" / "Konzernjahresueberschuss" / "Jahresfehlbetrag".
+                     TRAP: do NOT copy "nicht beherrschende Anteile am
+                     Konzernjahresueberschuss" or "auf andere Gesellschafter
+                     entfallender Gewinn" (the minority part only). Copy the line
+                     BEFORE the minority split. If a profit transfer agreement exists,
+                     this line may be 0: copy the 0, do not add anything.
+capex_ppe            Cash flow statement: "Auszahlungen fuer Investitionen in das
+                     Sachanlagevermoegen". Not investments in Finanzanlagen.
+capex_intangible     Cash flow statement: "Auszahlungen fuer Investitionen in das
+                     immaterielle Anlagevermoegen".
+grants_received      Cash flow statement, search BOTH the investing and the financing
+                     section: "Einzahlungen aus erhaltenen Zuschuessen", "Einzahlungen aus
+                     Investitionszuschuessen", "Zuwendungen", "Baukostenzuschuesse".
+                     In note: public grants, customer Baukostenzuschuesse, or both.
+owner_equity_injection  "Einzahlungen aus Eigenkapitalzufuehrungen", "Einstellung in die
+                     Kapitalruecklage", "Kapitalerhoehung", "Einlage" (cash flow
+                     statement financing section or Eigenkapitalspiegel).
+city_loss_compensation  Amount of losses of buses / public transport / pools covered.
+                     Search "Verlustausgleich", "Verlustuebernahme", "Ertraege aus
+                     Verlustuebernahme", "Aufwendungen aus Verlustuebernahme", "OePNV",
+                     "Baeder", "Querverbund", "Betrauungsakt", "Ausgleichszahlung".
+                     ALSO fill qv_direction with exactly one of:
+                       "city_to_sw"  the city (or its holding) pays the Stadtwerk,
+                       "sw_to_city"  the Stadtwerk covers losses of a city company,
+                       "internal"    buses/pools are a division of the Stadtwerk itself,
+                                     no payment between companies,
+                       null          unclear.
+                     Add a quote that supports the choice.
+stated_equity_ratio_pct  "Eigenkapitalquote" as printed in the management report (copy
+                     e.g. "31,2"; unit "%"). If the report defines it (e.g.
+                     "wirtschaftliche Eigenkapitalquote" including part of the
+                     Sonderposten), copy the definition as quote.
+planned_capex_next_year  Planned investment in the forecast section ("Prognosebericht",
+                     "Wirtschaftsplan"; search "Investitionen", "Investitionsvolumen",
+                     "geplant"). Copy the amount as printed and copy the period exactly
+                     as written into period_text (e.g. "2025", "bis 2030",
+                     "in den naechsten fuenf Jahren"). Do NOT divide by years.
+grant_release        Release of the Sonderposten into income this year. Search
+                     "Aufloesung des Sonderpostens", "Aufloesung von
+                     Investitionszuschuessen", "Ertraege aus der Aufloesung von
+                     Sonderposten", "Aufloesung Baukostenzuschuesse".
+
+--- C. HELPER FIELDS (copy them even if the core field was found; they are used for checks) ---
+h_total_passiva          "Summe Passiva" / last line of the Passiva side.
+h_asset_groups           ITEMS: the totals of the Aktiva groups as printed (A. Anlagevermoegen,
+                         B. Umlaufvermoegen, C. Rechnungsabgrenzungsposten, D. aktive latente
+                         Steuern, E. aktiver Unterschiedsbetrag ...). Only the group totals.
+h_equity_parts           ITEMS: each printed part of equity (Gezeichnetes Kapital /
+                         Kapitalanteile, Kapitalruecklage, Gewinnruecklagen, Gewinn-/
+                         Verlustvortrag, Jahresueberschuss / Bilanzgewinn, nicht
+                         beherrschende Anteile).
+h_capital_reserve        "Kapitalruecklage" (both years).
+h_provisions             Total of the provisions group ("B. Rueckstellungen" or the letter used).
+h_liabilities_total      Total of the liabilities group ("Verbindlichkeiten"), as printed.
+h_bank_debt_maturity     Bank-debt row of the Verbindlichkeitenspiegel in the notes (copy the
+                         "Gesamt"/total column).
+h_cash_fund_end          "Finanzmittelfonds am Ende der Periode" (cash flow statement).
+h_dep_schedule           ITEMS: Anlagenspiegel (fixed-asset schedule), column "Abschreibungen
+                         des Geschaeftsjahres": one item for immaterielle
+                         Vermoegensgegenstaende, one for Sachanlagen (their subtotal rows).
+h_dep_cf                 Cash flow statement: "Abschreibungen auf Gegenstaende des
+                         Anlagevermoegens".
+h_interest_paid          Cash flow statement: "Gezahlte Zinsen" / "Auszahlungen fuer Zinsen".
+h_interest_unwinding     Notes: amount of "Aufzinsung" / "Aufwendungen aus der Aufzinsung"
+                         (e.g. of pension provisions).
+h_profit_transferred     P&L: "Aufgrund eines Gewinnabfuehrungsvertrags abgefuehrte Gewinne"
+                         (or "Aufwendungen aus Gewinnabfuehrung").
+h_loss_absorption_income P&L: "Ertraege aus Verlustuebernahme".
+h_dividend_paid          Cash flow statement: "Auszahlungen an Gesellschafter des
+                         Mutterunternehmens (Dividenden ...)", "Ausschuettungen an
+                         Gesellschafter", "Gewinnausschuettung".
+h_appropriation          Appropriation of profit in the notes or management report
+                         ("Gewinnverwendung", "Ergebnisverwendung", "Verwendung des
+                         Jahresergebnisses", "Gesellschafterbeschluss", "Ausschuettung",
+                         "Vorabausschuettung", "Bilanzgewinn ... ausgeschuettet"): the amount
+                         paid out + quote. NOT the Konzessionsabgabe (concession fee).
+h_retention_quote        Quote only (no amount needed) if the report says the profit is kept:
+                         "Vortrag auf neue Rechnung", "Einstellung in die (anderen)
+                         Gewinnruecklagen", "thesauriert", "verbleibt im Unternehmen".
+h_equity_other_movements "y" / "n" + quote: does the statement of changes in equity
+                         (Eigenkapitalspiegel) show movements OTHER than profit, payouts and
+                         capital paid in (e.g. currency differences, changes in the group,
+                         other comprehensive items)? null if there is no Eigenkapitalspiegel.
+h_additions_ppe          Anlagenspiegel, column "Zugaenge", subtotal row Sachanlagen.
+h_additions_intangible   Anlagenspiegel, column "Zugaenge", subtotal row immaterielle
+                         Vermoegensgegenstaende.
+
+======================================================================
+OUTPUT FORMAT (return exactly this structure, all keys present)
+======================================================================
+
+Value object (used for every core field and every numeric helper):
+{
+  "status": "found" | "not_present",
+  "value_current": "<string as printed>" | null,
+  "value_prior": "<string as printed>" | null,
+  "unit": "<as printed>" | null,
+  "page_pdf": <integer> | null,
+  "page_printed": "<string>" | null,
+  "label": "<exact label>" | null,
+  "note": "<short remark or empty string>"
+}
+
+Fields marked ITEMS use:
+{ "status": "found" | "not_present",
+  "items": [ <value object>, ... ] }
+
+Text helpers (has_profit_transfer_agreement, h_retention_quote, h_equity_other_movements) use:
+{ "answer": "y" | "n" | null, "quote": "<max. 2 sentences>" | null,
+  "page_pdf": <integer> | null, "page_printed": "<string>" | null }
+
+Extra keys:
+- city_loss_compensation also has "qv_direction" and "quote".
+- stated_equity_ratio_pct also has "quote" (the definition, if printed).
+- planned_capex_next_year also has "period_text".
+- h_appropriation also has "quote".
+
+Top-level structure:
+{
+  "utility_id": "r37",
+  "report_file": "data/sampling/checklist/r37_JA_2025.pdf",
+  "prompt_version": "v2",
+  "metadata": {
+    "fiscal_year": "<string>" | null,
+    "entity_type": "group" | "single" | null,
+    "accounting_standard": "HGB" | "IFRS" | null,
+    "pl_layout": "GKV" | "UKV" | null,
+    "has_cash_flow_statement": "y" | "n" | null,
+    "has_profit_transfer_agreement": { text helper }
+  },
+  "core": {
+    "total_assets": {...}, "equity": {...}, "special_item_grants": {...},
+    "bank_debt": {...}, "cash": {...}, "depreciation": {...},
+    "interest_expense": {...}, "net_profit": {...}, "capex_ppe": {...},
+    "capex_intangible": {...}, "grants_received": {...},
+    "owner_equity_injection": {...}, "city_loss_compensation": {...},
+    "stated_equity_ratio_pct": {...}, "planned_capex_next_year": {...},
+    "grant_release": {...}
+  },
+  "helpers": {
+    "h_total_passiva": {...}, "h_asset_groups": {...}, "h_equity_parts": {...},
+    "h_capital_reserve": {...}, "h_provisions": {...}, "h_liabilities_total": {...},
+    "h_bank_debt_maturity": {...}, "h_cash_fund_end": {...}, "h_dep_schedule": {...},
+    "h_dep_cf": {...}, "h_interest_paid": {...}, "h_interest_unwinding": {...},
+    "h_profit_transferred": {...}, "h_loss_absorption_income": {...},
+    "h_dividend_paid": {...}, "h_appropriation": {...}, "h_retention_quote": {...},
+    "h_equity_other_movements": {...}, "h_additions_ppe": {...},
+    "h_additions_intangible": {...}
+  }
+}
+
+Example of one filled value object (illustration only, not from this report):
+"bank_debt": {
+  "status": "found",
+  "value_current": "48.215.330,12",
+  "value_prior": "51.002.118,40",
+  "unit": "€",
+  "page_pdf": 14,
+  "page_printed": "12",
+  "label": "2. Verbindlichkeiten gegenueber Kreditinstituten",
+  "note": "Verbindlichkeiten gegenueber Gesellschaftern 5.000.000,00 € (label: 4. Verbindlichkeiten gegenueber Gesellschaftern) not included"
+}
+
+======================================================================
+BEFORE YOU ANSWER, CHECK
+======================================================================
+- Did I calculate anything? If yes, remove it and use the helper fields.
+- Is every number copied character for character, with the unit of ITS table?
+- Is value_current really the base-year column and value_prior the Vorjahr column?
+- Did I take net_profit before the minority split?
+- Are all group-vs-single choices consistent?
+- Is every key present, and is the output pure JSON?
+
+======================================================================
+INPUT
+======================================================================
+Utility: r37
+Report file: data/sampling/checklist/r37_JA_2025.pdf
+
+Pages (selected by find_pages.py; each starts with "=== PDF PAGE n ==="):
+
+=== PDF PAGE 2 ===
+Nach heutigen Erkenntnissen reicht diese Kapazitätsbuchung aus, um den vorgelagerten Transport der genannten Mengen bzw. Leistungen sicherzustellen. Sollte die Kapazität dennoch überschritten werden, setzt ein für das vom marktgebietsaufspannenden Netzbetreiber
+        vorgeschriebenes Pönale-System ein. Das hiermit einhergehende finanzielle Risiko zeigte sich bei in der Vergangenheit eingetretenen Überschreitung der gebuchten Kapazität als überschaubar und kann für ein Unternehmen unserer Größenordnung als vertretbar eingestuft
+        werden.
+        Der vorgelagerte Transport durch GUD wird in einem Netzkopplungsvertrag entsprechend der aktuell gültigen KOV X geregelt. EEV GmbH & Co. KG hat seinerseits den Transport der Erdgasmengen sowie die Abrechnung der entsprechenden Netzentgelte ebenfalls in
+        Netzkopplungsverträgen mit den Ausspeisenetzbetreibern geregelt. Um dabei die Risiken für EEV GmbH & Co. KG möglichst gering zu halten, baut dieser Vertrag grundsätzlich auf das Vertragsverhältnis mit GUD auf.
+        Der bisherige Anlagenbetrieb verläuft annähernd reibungslos. Sofern betriebsbedingte Störungen eintreten, ist die Behebung durch die permanente Bereitschaft der Mutterhäuser in Nordhorn und Schüttorf gesichert.
+        Die Gesellschafterversammlung wurde als zuständiges Aufsichtsorgan in regelmäßigen Abständen zu Sitzungen einberufen und ist über alle wichtigen Projektschritte und Entscheidungen informiert worden. Die notwendigen Beschlüsse wurden rechtzeitig getroffen.
+        Zukünftige Entwicklung der Gesellschaft
+        Aus heutiger Sicht werden aufgrund der geographischen Lage keine weiteren Ausspeisenetzbetreiber, die sich direkt an das Transportnetz anschließen, erwartet.
+        Da fast das komplette Anlagevermögen der EEV GmbH & Co. KG neu geschaffen wurde, ist in den nächsten Jahren mit geringen Instandhaltungsaufwendungen zu rechnen.
+        Für das Geschäftsjahr 2026 sind Investitionen für Leittechnik und Messprogramme in Höhe von T€ 40 geplant.
+        Die Einstellung von Personal ist derzeit nicht geplant. Alle notwendigen Dienstleistungen sind entweder über den vorhandenen Betriebsführungsvertrag abgedeckt oder werden extern beschafft.
+        Aufgrund der aktuellen Situation an den Gasbeschaffungsmärkten und mangelnder Liefersicherheit, verursacht u.a. durch den Ukraine - Krieg, wird die Erdgasbeschaffung mittelfristig abnehmen. Die deutsche Bundesregierung hat inzwischen einen Erdgasausstieg bis
+        2045 vorgegeben. Aufgrund dessen hat die BNetzA im November 2022 die Verkürzung kalkulatorischer Nutzungsdauern in Erdgasinfrastrukturen („KANU“) beschlossen. Somit ist für ab dem 01.01.2023 in Betrieb genommene Anlagen eine vollständige Finanzierung
+        bis 2045 gesichert. Diese Ausrichtung folgt den Klimaschutzvorgaben der Bundesregierung, wonach bis dahin eine Treibhausgasneutralität erreicht werden soll.
+        Für vor dem 01.01.2023 in Betrieb genommene Anlagegüter hat die Bundesnetzagentur die Festlegung KANU 2.0 erlassen. Sie gestattet den Netzbetreibern ab dem 01.01.2025 eine Flexibilisierung der Refinanzierung des Anlagevermögens durch kürzere und degressive
+        Abschreibungsmodalitäten. So können nun alle Sachanlagen bis 2045 vollständig abgeschrieben werden und in der Kalkulation der Netzentgelte Berücksichtigung finden. Die EEV hatte bereits im Vorfeld für den handelsrechtlichen Jahresabschluss die Umstellung vorge-
+        nommen. Um zumindest das Risiko, das ab 2045 kein wirtschaftlicher Weiterbetrieb des Sachanlagevermögens für Erdgasinfrastrukturen gewährleistet ist, handelsrechtlich abzusichern, hat die EEV ab dem 01.01.2023 die Nutzungsdauern für das Bestandsanlagevermögen
+        auf den 31.12.2044 begrenzt. Durch diese Maßnahme werden die Betriebsergebnisse aufgrund der erhöhten AfA sinken, welches durch KANU 2.0 aber durch die erhöhten Umsatzerlöse mehr als ausgeglichen wird.
+        Für die vierte Regulierungsperiode ist zudem aufgrund der sinkenden Eigenkapitalverzinsung von einer Verschlechterung des Betriebsergebnisses auszugehen. Generell ist zu berücksichtigen, dass die Betriebsergebnisse sehr stark von witterungs- und regulierungsbedingten
+        Schwankungen abhängig sind. Sinkende Zinsaufwendungen schwächen die negative Ergebnisentwicklung teilweise wieder ab.
+        Unsere Ausspeisenetzbetreiber haben uns versichert, dass die uns angegebenen Transportmengen konservativ geplant wurden. Wir gehen derzeit davon aus, dass die geplanten Mengen von uns auch zukünftig transportiert werden. Sollte die Menge sich negativ entwickeln,
+        werden die entsprechend nicht zur Abrechnung gelangten Netzentgelte der EEV GmbH & Co. KG über das Regulierungskonto in den Folgejahren zufließen. Das hätte allerdings zur Folge, dass sich die entsprechend geplanten Ergebnisbeiträge - wie oben beschrieben
+        - in die Folgejahre verschieben.
+        Sofern die Mengen aufgrund von Erweiterungen des Versorgungsgebietes (z. B. aufgrund neuer Gewerbegebiete) steigen oder sinken (z.B. durch Energieeinsparungen, anstehender Ausstieg aus Erdgas), werden die Buchungen dem vorgelagerten Netzbetreiber (Gasunie)
+        aufgrund der von den Ausspeisenetzbetreibern gemeldeten Daten umgehend mitgeteilt und eine Kapazitätsanpassung beantragt. Sollte es zu Kapazitätsengpässen kommen, sind die Ausspeisenetzbetreiber ggf. dazu verpflichtet, zusätzliche Leistungen nur noch auf Basis
+        abschaltbarer Netznutzungsverträge zuzusagen. Für das Jahr 2025 wurde die Kapazitätsbuchung beim vorgelagerten Netzbetreiber aufgrund sinkender Transportmengen (milde Witterung, Umstellung auf alternative Wärmeerzeugung wie z. B. Wärmepumpen, geringere
+        Verbräuche insbesondere bei Haushaltskunden) bereits auf 380.000 kWh/h gesenkt.
+        Die Umsetzung der abgeschlossenen Verträge wird zukünftig laufend überwacht. Sollte die tägliche Praxis die Erkenntnis bringen, Arbeitsabläufe umzugestalten, werden die Verträge entsprechend angepasst. Regelmäßige Besprechungen mit den technischen Betriebsführern
+        sollen dazu beitragen, dass die technischen Abteilungen der Mutterhäuser zukünftig noch enger und effizienter zusammenarbeiten.
+        Darüber hinaus soll der Transport des Erdgases stringent organisiert und kostengünstig durchgeführt werden. Die Einstufung der BNetzA mit einem Effizienzfaktor von bisher „100%“ bestätigt derzeit diesen Anspruch.
+                                                        BILANZ
+        AKTIVA
+
+                                                      – Seite 2 von 9 –
+                                                   Tag der Erstellung: 23.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 3 ===
+Vorjahr
+                                                                        €             €            T€
+        A. Anlagevermögen
+        I. Immaterielle Vermögensgegenstände                                          -             -
+        II. Sachanlagen
+        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschl. der Bauten auf fremden Grundstücken 72.781,79 77
+        2. Technische Anlagen und Maschinen                         4.387.802,00                  4.762
+        3. Andere Anlagen, Betriebs- und Geschäftsausstattung, GWG   4.417,00                       5
+        4. Geleistete Anzahlungen und Anlagen im Bau                    -                           -
+                                                                                 4.465.000,79     4.844
+        II. Finanzanlagen                                                           260,00          -
+                                                                                 4.465.260,79     4.844
+        B. Umlaufvermögen
+        I. Forderungen und sonstige Vermögensgegenstände
+        1. Forderungen gegen Gesellschafter                         352.433,33                      6
+        2. Sonstige Vermögensgegenstände                             21.983,19                      41
+                                                                                  374.416,52        47
+        II. Kassenbestand, Bundesbankguthaben, Guthaben bei Kreditinstituten und Schecks 1.241.455,77 27
+        Summe der Aktiva                                                         6.081.133,08     4.918
+        PASSIVA
+                                                                                                 Vorjahr
+                                                                        €             €            T€
+        A. Eigenkapital
+        Kapitalanteile persönlich haftende Gesellschafterin                           -             -
+        Kommanditisten
+        Kapitalkonto I                                                            100.000,00       100
+        Kapitalkonto II                                                          1.300.000,00     1.300
+        Kapitalkonto III                                            3.414.449,25                  3.303
+        a) Entnahmen                                                    -                           -
+        b) Jahresüberschuss                                         363.888,95                     111
+                                                                                 3.778.338,20     3.414
+                                                                                 5.178.338,20     4.814
+        B. Rückstellungen
+
+                                                      – Seite 3 von 9 –
+                                                   Tag der Erstellung: 23.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 4 ===
+Vorjahr
+                                                                        €             €            T€
+        1. Steuerrückstellungen                                      89.747,19                      -
+        2. Sonstige Rückstellungen                                  592.835,00                      16
+                                                                                  682.582,19        16
+        C. Verbindlichkeiten
+        1. Verbindlichkeiten gegenüber Kreditinstituten                 -                           -
+        2. Verbindlichkeiten aus Lieferungen und Leistungen          11.318,38                      2
+        3. Verbindlichkeiten gegenüber Gesellschaftern              143.804,46                      84
+        4. Sonstige Verbindlichkeiten                                65.089,85                      2
+                                                                                  220.212,69        88
+        Summe der Passiva                                                        6.081.133,08     4.918
+
+                                                        ANHANG
+
+        1. Grundsätzliche Angaben
+        Die EEV Energie-Ems-Vechte GmbH & Co. KG mit Sitz in Nordhorn, eingetragen beim Amtsgericht Osnabrück unter HRA Nr. 200918, wurde mit Datum vom 30. November 2007 gegründet.
+        Die nach den gesetzlichen Vorschriften bei den Posten der Bilanz oder Gewinn- und Verlustrechnung anzubringenden Vermerke werden - ebenso wie die wahlweise in der Bilanz bzw. Gewinn- und Verlustrechnung oder im Anhang zu machenden Vermerke - im Anhang
+        vermerkt.
+        Die Gesellschaft erstellt den Abschluss nach den Vorschriften des Handelsgesetzbuches.
+        2. Bilanzierungs- und Bewertungsmethoden
+        2.1. Anlagevermögen
+        Die immateriellen Vermögensgegenstände des Anlagevermögens und die Sachanlagen sind zu den Anschaffungs- bzw. Herstellungskosten bewertet worden. Die Abschreibungen werden planmäßig über die nach Maßgabe der Netzentgeltverordnung festgesetzten Nut-
+        zungsdauern vorgenommen. In 2023 wurde das Enddatum des Gasnetzes, entsprechend der gesetzlichen Regelung, auf Ende 2044 festgelegt. Die jeweiligen Restnutzungsdauern wurden angepasst. Im abgelaufenen Geschäftsjahr wurde die Berechnungsmethode der
+        Abschreibungen auf degressiv, maximal 8% aufgrund der KANU 2.0 Vorschriften angepasst.
+        Wir bedienten uns bis 2024 der linearen Abschreibungsmethode im Geschäftsjahr.
+        Geringwertige Anlagegüter wurden im Geschäftsjahr nicht angeschafft.
+        2.2. Forderungen und sonstige Vermögensgegenstände
+        Die Forderungen und sonstigen Vermögensgegenstände werden zum Nennwert angesetzt.
+        2.3. Rückstellungen
+        Die Rückstellungen werden in Höhe des nach vernünftiger kaufmännischer Beurteilung notwendigen Erfüllungsbetrages angesetzt.
+        2.4. Verbindlichkeiten
+
+                                                      – Seite 4 von 9 –
+                                                   Tag der Erstellung: 23.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 5 ===
+Die Verbindlichkeiten weisen wir zum Erfüllungsbetrag aus.
+        3. Erläuterungen zur Bilanz
+        3.1. Anlagevermögen
+        Die Entwicklung des Anlagevermögens ist im Anlagenspiegel dargestellt. Im Wirtschaftsjahr wurden Anlagegüter in Höhe von T€ 8 angeschafft.
+        3.2. Eigenkapital
+        Die EEV Energie-Ems-Vechte Verwaltungs GmbH als persönlich haftende Gesellschafterin besitzt keine Kapitalanteile an der Gesellschaft.
+        Die Nordhorner Versorgungsbetriebe GmbH (nvb) ist mit T€ 80 sowie die Stadtwerke Schüttorf ▪ Emsbüren GmbH mit T€ 20 als Kommanditisten der Gesellschaft beteiligt. Die vereinbarten Kommanditeinlagen sind voll eingezahlt. Das Kapitalkonto II enthält aktuell
+        Kapitalrücklagen über T€ 1.040 der Nordhorner Versorgungsbetriebe GmbH (nvb) sowie T€ 260 der Stadtwerke Schüttorf ▪ Emsbüren GmbH. Das Kapitalkonto III enthält die den Kommanditisten zuzuordnende Zinsabschlagsteuer zzgl. Solidaritätszuschlag der Vorjahre.
+        Der Jahresüberschuss in Höhe von € 363.888,95 soll nach einem noch zu fassenden Beschluss der Gesellschafterversammlung dem Geschäftsergebniskonto gutgeschrieben werden.
+        3.3. Sonstige Rückstellungen
+        Die sonstigen Rückstellungen wurden für das Regulierungskonto, ausstehende Rechnungen sowie Prüfungs- und Beratungskosten gebildet.
+        3.4. Verbindlichkeiten
+        Für die Verbindlichkeiten bestehen folgende Restlaufzeiten:
+                                           Insgesamt                           davon bis 1 Jahr
+                                            (T€)                                 (T€)
+                                           2025              2024               2025               2024
+        Verbindlichkeiten aus Lieferungen und Leis- 11         2                 11                 2
+        tungen
+        Verbindlichkeiten gegenüber Gesellschaftern 144       84                144                 84
+        Sonstige Verbindlichkeiten          65                 2                 65                 2
+        Insgesamt                          220                88                220                 88
+                                         davon über 1 Jahr                    davon über 5 Jahre
+                                            (T€)                                 (T€)
+                                           2025              2024               2025               2024
+        Verbindlichkeiten aus Lieferungen und Leis- 0          0                 0                  0
+        tungen
+        Verbindlichkeiten gegenüber Gesellschaftern 0          0                 0                  0
+        Sonstige Verbindlichkeiten          0                  0                 0                  0
+        Insgesamt                           0                  0                 0                  0
+        4. Erläuterungen zur Gewinn- und Verlustrechnung
+        4.1. Umsatzerlöse
+        Ausgewiesen werden die Umsätze aus Netznutzungsentgelten gegenüber den Gesellschaftern.
+        4.2. Abschreibungen
+
+                                                      – Seite 5 von 9 –
+                                                   Tag der Erstellung: 23.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 6 ===
+Die Vermögensgegenstände des Anlagevermögens wurden ab dem abgelaufenen Geschäftsjahr degressiv pro rata temporis abgeschrieben. Bis zum Geschäftsjahr 2024 wurde linear abgeschrieben.
+        4.3. Sonstige betriebliche Aufwendungen
+        Die sonstigen betrieblichen Aufwendungen betreffen u. a. Gebühren, Versicherungen, Verwaltungsaufwendungen, Aufwendungen für die Betriebsführung sowie die Haftungsvergütung an den Komplementär.
+        4.4. Zinserträge
+        In den Zinserträgen sind € 11.167,00 Erträge aus der Abzinsung von Rückstellungen enthalten.
+        4.5. Zinsaufwendungen
+        In den Zinsaufwendungen sind im Geschäftsjahr € 5.817,17 Zinsen aus dem kurzfristigen Darlehen vom Gesellschafter Stadtwerke Schüttorf ▪ Emsbüren GmbH enthalten.
+        4.6. Steuern vom Einkommen und vom Ertrag
+        Die Steuern vom Einkommen und vom Ertrag betreffen die Gewerbesteuer.
+        4.7. Jahresüberschuss
+        Gemäß Gesellschaftsvertrag wird der Jahresüberschuss nach Beschluss den Kommanditisten zugerechnet.
+
+        5. Sonstige Angaben
+        Komplementärin der Gesellschaft ist die EEV Energie-Ems-Vechte Verwaltungs GmbH mit Sitz in Nordhorn. Die Komplementärin ist am Vermögen und am Ergebnis der Gesellschaft nicht beteiligt. Sie leistet keine Einlage und hat keinen Kapitalanteil.
+        Kommanditisten sind die Nordhorner Versorgungsbetriebe GmbH (nvb) mit einer Kommanditeinlage von € 80.000,00 sowie die Stadtwerke Schüttorf ▪ Emsbüren GmbH mit einer Kommanditeinlage von € 20.000,00.
+        Die Komplementärin stellt die Geschäftsführung.
+        Ein Aufsichtsrat existiert nicht.
+        Die Gesellschaft beschäftigt keine eigenen Mitarbeiter.
+        Im Sinne von § 271 HGB Absatz 2 KGB i. V. m. § 6b Abs. 2 EnWG sind Geschäfte größeren Umfangs mit verbundenen Unternehmen gesondert auszuweisen.
+        Im laufenden Geschäftsjahr wurden Umsätze über Netzentgelte mit dem Gesellschafter nvb über T€ 3.854 sowie mit dem Gesellschafter SWSE über T€ 1.316 getätigt.
+        Der Materialaufwand enthält Pachtentgelte für überlassene Gasnetze mit dem Gesellschafter nvb über T€ 141 sowie mit dem Gesellschafter SWSE über T€ 64.
+
+                                                Gewinn- und Verlustrechnung
+
+                                                                                                 Vorjahr
+                                                                        €             €            T€
+        1. Umsatzerlöse                                             5.169.524,25                  3.606
+        2. Sonstige betriebliche Erträge                              212,30                        73
+                                                                                 5.169.736,55     3.679
+        3. Materialaufwand
+        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren 53.554,36        71
+
+                                                      – Seite 6 von 9 –
+                                                   Tag der Erstellung: 23.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 7 ===
+Vorjahr
+                                                                        €             €            T€
+        b) Aufwendungen für bezogene Leistungen                     3.609.373,09                  3.079
+                                                                                 3.662.927,45     3.150
+                                                                                 1.506.809,10      529
+        4. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen 386.756,80 272
+        5. Sonstige betriebliche Aufwendungen                                     671.016,76       102
+        6. Sonstige Zinsen und ähnliche Erträge                                    11.167,00        0
+        7. Zinsen und ähnliche Aufwendungen                                        6.788,68         11
+        8. Steuern vom Einkommen und vom Ertrag                                    89.291,27        33
+        9. Ergebnis nach Steuern                                                  364.122,59       111
+        10. Sonstige Steuern                                                        233,64          0
+        11. Jahresüberschuss                                                      363.888,95       111
+        12. Gutschrift auf Kapitalkonten                                          363.888,95       111
+        13. Bilanzgewinn                                                             0,00           0
+
+        Nordhorn, 12. Februar 2026
+
+                                      Bestätigungsvermerk des unabhängigen Abschlussprüfers
+
+        An die EEV Energie-Ems-Vechte GmbH & Co. KG, Nordhorn
+        Vermerk über die Prüfung des Jahresabschlusses und des Lageberichts
+        Prüfungsurteile
+        Wir haben den Jahresabschluss der EEV Energie-Ems-Vechte GmbH & Co. KG, Nordhorn - bestehend aus der Bilanz zum 31. Dezember 2025 und der Gewinn- und Verlustrechnung für das Geschäftsjahr vom 1. Januar bis zum 31. Dezember 2025 sowie dem Anhang,
+        einschließlich der Darstellung der Bilanzierungs- und Bewertungsmethoden - geprüft. Darüber hinaus haben wir den Lagebericht der EEV Energie-Ems-Vechte GmbH & Co. KG für das Geschäftsjahr vom 1. Januar bis zum 31. Dezember 2025 geprüft.
+        Nach unserer Beurteilung aufgrund der bei der Prüfung gewonnenen Erkenntnisse
+          •entspricht der beigefügte Jahresabschluss in allen wesentlichen Belangen den deutschen, für Kapitalgesellschaften und Personenhandelsgesellschaften im Sinne des § 264a HGB geltenden handelsrechtlichen Vorschriften und vermittelt unter Beachtung der deutschen
+           Grundsätze ordnungsmäßiger Buchführung ein den tatsächlichen Verhältnissen entsprechendes Bild der Vermögens- und Finanzlage zum 31. Dezember 2025 sowie ihrer Ertragslage für das Geschäftsjahr vom 1. Januar bis zum 31. Dezember 2025 und
+          •vermittelt der beigefügte Lagebericht insgesamt ein zutreffendes Bild von der Lage der Gesellschaft. In allen wesentlichen Belangen steht dieser Lagebericht in Einklang mit dem Jahresabschluss, entspricht den deutschen gesetzlichen Vorschriften und stellt die
+           Chancen und Risiken der zukünftigen Entwicklung zutreffend dar.
+        Gemäß § 322 Abs. 3 Satz 1 HGB erklären wir, dass unsere Prüfung zu keinen Einwendungen gegen die Ordnungsmäßigkeit des Jahresabschlusses und des Lageberichts geführt hat.
+        Grundlage für die Prüfungsurteile
+
+                                                      – Seite 7 von 9 –
+                                                   Tag der Erstellung: 23.07.2026
+                                                 Auszug aus dem Unternehmensregister

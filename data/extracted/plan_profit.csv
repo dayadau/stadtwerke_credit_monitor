@@ -1,0 +1,2 @@
+utility_id,plan_year,value,unit,page_pdf,page_printed,label,note,checked_by,date
+r05,2026,2.968,TEUR,29,29,"positive Konzernergebnisse (Plan 2026: TEUR 2.968; Mittelfristplan 2027: TEUR 2.537)","group result, same level as net_profit; plan 2027 is lower still (TEUR 2.537)","checked by hand in the PDF; found by Claude (page text; found again by script 2026-12-08)",2026-12-07

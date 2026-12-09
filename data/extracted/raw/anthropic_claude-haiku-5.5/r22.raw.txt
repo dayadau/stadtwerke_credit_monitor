@@ -1,0 +1,442 @@
+{
+  "utility_id": "r22",
+  "report_file": "data/sampling/checklist/r22_JA_2024.pdf",
+  "prompt_version": "v2.1",
+  "metadata": {
+    "fiscal_year": "2024",
+    "entity_type": "group",
+    "accounting_standard": "HGB",
+    "pl_layout": "GKV",
+    "has_cash_flow_statement": "y",
+    "has_profit_transfer_agreement": {
+      "answer": "n",
+      "quote": null,
+      "page_pdf": null,
+      "page_printed": null
+    }
+  },
+  "core": {
+    "total_assets": {
+      "status": "found",
+      "value_current": "86.832.928,82",
+      "value_prior": "85.864.646,32",
+      "unit": "EUR",
+      "page_pdf": 9,
+      "page_printed": "9",
+      "label": "[no label: last line of Passiva]",
+      "note": "Konzernbilanz, Bilanzsumme (unlabelled total line)"
+    },
+    "equity": {
+      "status": "found",
+      "value_current": "22.585.990,66",
+      "value_prior": "21.610.837,27",
+      "unit": "EUR",
+      "page_pdf": 9,
+      "page_printed": "9",
+      "label": "A. Eigenkapital",
+      "note": "Group equity including nicht beherrschende Anteile (12.893,82 EUR current year)"
+    },
+    "special_item_grants": {
+      "status": "found",
+      "value_current": "4.850.861,00",
+      "value_prior": "4.178.310,00",
+      "unit": "EUR",
+      "page_pdf": 9,
+      "page_printed": "9",
+      "label": "B. Sonderposten für Investitionszuschüsse zum Anlagevermögen",
+      "note": "No Sonderposten für unentgeltlich zugeteilte Emissionsberechtigungen line present"
+    },
+    "bank_debt": {
+      "status": "found",
+      "value_current": "41.973.304,12",
+      "value_prior": "40.790.402,39",
+      "unit": "EUR",
+      "page_pdf": 9,
+      "page_printed": "9",
+      "label": "1. Verbindlichkeiten gegenüber Kreditinstituten",
+      "note": ""
+    },
+    "cash": {
+      "status": "found",
+      "value_current": "3.841.812,01",
+      "value_prior": "5.153.010,15",
+      "unit": "EUR",
+      "page_pdf": 9,
+      "page_printed": "9",
+      "label": "III. Kassenbestand, Guthaben bei Kreditinstituten",
+      "note": ""
+    },
+    "depreciation": {
+      "status": "found",
+      "value_current": "3.184.211,63",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 10,
+      "page_printed": "10",
+      "label": "7. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen",
+      "note": "Prior year not printed in the group P&L. Grant releases netting not stated."
+    },
+    "interest_expense": {
+      "status": "found",
+      "value_current": "950.288,48",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 10,
+      "page_printed": "10",
+      "label": "14. Zinsen und ähnliche Aufwendungen",
+      "note": "Prior year not printed in the group P&L"
+    },
+    "net_profit": {
+      "status": "found",
+      "value_current": "1.609.505,07",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "18. Konzernjahresüberschuss",
+      "note": "Line before the minority split (lines 21/22). Prior year not printed."
+    },
+    "capex_ppe": {
+      "status": "found",
+      "value_current": "-5.799.667,80",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "Auszahlungen (-) für Investitionen in das Sachanlagevermögen",
+      "note": "Prior year not printed in the group cash flow statement"
+    },
+    "capex_intangible": {
+      "status": "found",
+      "value_current": "-132.066,51",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "Auszahlungen (-) für Investitionen in Immat. VG",
+      "note": "Prior year not printed in the group cash flow statement"
+    },
+    "grants_received": {
+      "status": "found",
+      "value_current": "885.105,46",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "Einzahlungen (+) aus erhaltenen Zuschüssen/Zuwendungen",
+      "note": "Investing section. Public grants vs. customer Baukostenzuschüsse not separated. No grant line in the financing section."
+    },
+    "owner_equity_injection": {
+      "status": "found",
+      "value_current": "145.648,32",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "Einzahlungen (+) aus Eigenkapitalzuführungen von Gesellschaftern des Mutterunternehmens",
+      "note": "Separate line 'Einzahlungen (+) aus Eigenkapitalzuführungen von anderen Gesellschaftern' 20.000,00 EUR (minority shareholders) not included. No Cashpooling line."
+    },
+    "city_loss_compensation": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No amount of a transport, pool or loss compensation printed on the pages",
+      "qv_direction": null,
+      "quote": null
+    },
+    "stated_equity_ratio_pct": {
+      "status": "found",
+      "value_current": "26,0",
+      "value_prior": null,
+      "unit": "%",
+      "page_pdf": 4,
+      "page_printed": "4",
+      "label": "Die handelsrechtliche Eigenkapitalquote laut Konzernbilanz",
+      "note": "No wirtschaftliche Eigenkapitalquote printed",
+      "quote": "Die handelsrechtliche Eigenkapitalquote laut Konzernbilanz beträgt 26,0%."
+    },
+    "planned_capex_next_year": {
+      "status": "found",
+      "value_current": "14.482",
+      "value_prior": null,
+      "unit": "TEUR",
+      "page_pdf": 6,
+      "page_printed": "6",
+      "label": "Im Geschäftsjahr 2025 sind Investitionen mit einem Gesamtvolumen von rund TEUR 14.482 vorgesehen",
+      "note": "Investitionen 2025 (Prognosebericht). Excludes Finanzanlagen of TEUR 1.648 mentioned on the same page.",
+      "period_text": "Geschäftsjahr 2025"
+    },
+    "grant_release": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "No amount of the Sonderposten release printed (page 14 describes the method only)"
+    }
+  },
+  "helpers": {
+    "h_total_passiva": {
+      "status": "found",
+      "value_current": "86.832.928,82",
+      "value_prior": "85.864.646,32",
+      "unit": "EUR",
+      "page_pdf": 9,
+      "page_printed": "9",
+      "label": "[no label: last line of Passiva]",
+      "note": ""
+    },
+    "h_asset_groups": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "13.202.777,54",
+          "value_prior": "13.848.041,42",
+          "unit": "EUR",
+          "page_pdf": 9,
+          "page_printed": "9",
+          "label": null,
+          "note": "Total of B. Umlaufvermögen; group label not printed on page 9"
+        },
+        {
+          "status": "found",
+          "value_current": "172.059,83",
+          "value_prior": "1.625.882,26",
+          "unit": "EUR",
+          "page_pdf": 9,
+          "page_printed": "9",
+          "label": "C. Rechnungsabgrenzungsposten",
+          "note": ""
+        }
+      ]
+    },
+    "h_equity_parts": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "7.000.000,00",
+          "value_prior": "7.000.000,00",
+          "unit": "EUR",
+          "page_pdf": 9,
+          "page_printed": "9",
+          "label": "I. Gezeichnetes Kapital",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "9.522.604,06",
+          "value_prior": "9.376.955,74",
+          "unit": "EUR",
+          "page_pdf": 9,
+          "page_printed": "9",
+          "label": "II. Kapitalrücklage",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "5.598.959,30",
+          "value_prior": "4.292.971,03",
+          "unit": "EUR",
+          "page_pdf": 9,
+          "page_printed": "9",
+          "label": "Andere Gewinnrücklagen",
+          "note": "Under III. Gewinnrücklagen"
+        },
+        {
+          "status": "found",
+          "value_current": "451.533,48",
+          "value_prior": "940.910,50",
+          "unit": "EUR",
+          "page_pdf": 9,
+          "page_printed": "9",
+          "label": "IV. Konzernbilanzgewinn",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "12.893,82",
+          "value_prior": "0,00",
+          "unit": "EUR",
+          "page_pdf": 9,
+          "page_printed": "9",
+          "label": "V. Nicht beherrschende Anteile",
+          "note": ""
+        }
+      ]
+    },
+    "h_capital_reserve": {
+      "status": "found",
+      "value_current": "9.522.604,06",
+      "value_prior": "9.376.955,74",
+      "unit": "EUR",
+      "page_pdf": 9,
+      "page_printed": "9",
+      "label": "II. Kapitalrücklage",
+      "note": ""
+    },
+    "h_provisions": {
+      "status": "found",
+      "value_current": "7.401.908,00",
+      "value_prior": "5.027.843,00",
+      "unit": "EUR",
+      "page_pdf": 9,
+      "page_printed": "9",
+      "label": "C. Rückstellungen",
+      "note": ""
+    },
+    "h_liabilities_total": {
+      "status": "found",
+      "value_current": "51.838.285,16",
+      "value_prior": "54.659.619,05",
+      "unit": "EUR",
+      "page_pdf": 9,
+      "page_printed": "9",
+      "label": "D. Verbindlichkeiten",
+      "note": ""
+    },
+    "h_bank_debt_maturity": {
+      "status": "found",
+      "value_current": "41.973",
+      "value_prior": null,
+      "unit": "TEUR",
+      "page_pdf": 16,
+      "page_printed": "16",
+      "label": "Verbindlichkeiten gegenüber Kreditinstituten",
+      "note": "Column 'Summe' of the Verbindlichkeitenspiegel"
+    },
+    "h_cash_fund_end": {
+      "status": "found",
+      "value_current": "3.820.205,81",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "Finanzmittelfonds am Ende der Periode",
+      "note": "Prior year not printed"
+    },
+    "h_dep_schedule": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "142.184,51",
+          "value_prior": null,
+          "unit": "EUR",
+          "page_pdf": 21,
+          "page_printed": "21",
+          "label": "Summe immaterieller Vermögensgegenstände",
+          "note": "Anlagenspiegel, column 'Zugang, d.h. Abschreibungen im Geschäftsjahr'"
+        },
+        {
+          "status": "found",
+          "value_current": "3.042.027,12",
+          "value_prior": null,
+          "unit": "EUR",
+          "page_pdf": 21,
+          "page_printed": "21",
+          "label": "Summe Sachanlagen",
+          "note": "Anlagenspiegel, column 'Zugang, d.h. Abschreibungen im Geschäftsjahr'"
+        }
+      ]
+    },
+    "h_dep_cf": {
+      "status": "found",
+      "value_current": "3.184.211,63",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "Abschreibungen (+)/Zuschreibungen (-) auf Gegenstände des Anlagevermögens",
+      "note": "Financing of Finanzanlagen depreciation (33.059,48 EUR) is a separate line on the same page"
+    },
+    "h_interest_paid": {
+      "status": "found",
+      "value_current": "-948.839,48",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "Gezahlte Zinsen (-)",
+      "note": ""
+    },
+    "h_interest_unwinding": {
+      "status": "found",
+      "value_current": "1.449,00",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 10,
+      "page_printed": "10",
+      "label": "davon aus der Aufzinsung von Rückstellungen",
+      "note": "Davon-Vermerk below P&L line 14"
+    },
+    "h_profit_transferred": {
+      "status": "not_present",
+      "items": []
+    },
+    "h_loss_absorption_income": {
+      "status": "not_present",
+      "items": []
+    },
+    "h_dividend_paid": {
+      "status": "found",
+      "value_current": "-800.000,00",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "Gezahlte Dividenden (-) an Gesellschafter des Mutterunternehmens",
+      "note": ""
+    },
+    "h_appropriation": {
+      "status": "found",
+      "value_current": "-800.000,00",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "20. Ausschüttungen",
+      "note": "Value from the group P&L line 20. The notes (page 19) describe the parent's proposal: full payout of EUR 1.576.434,94 if the planned capital increase takes place in 2025, otherwise EUR 800.000,00 paid out.",
+      "quote": "Die Geschäftsführung schlägt vor, den Jahresüberschuss über EUR 1.576.434,94 in voller Höhe an die Gesellschafterin auszuschütten, falls die geplante Eigenkapitalerhöhung durch die Gesellschafterin noch 2025 erfolgt."
+    },
+    "h_retention_quote": {
+      "answer": "y",
+      "quote": "23. Einstellung in die Gewinnrücklagen -1.305.988,27",
+      "page_pdf": 11,
+      "page_printed": "11"
+    },
+    "h_equity_other_movements": {
+      "answer": "n",
+      "quote": "Einstellungen in die Gewinnrücklagen / 0,00 0,00 1.305.988,27 -1.305.988,27 0,00 (Eigenkapitalspiegel; the only other rows are Konzernergebnis, Einlage in Kapitalrücklage, Ausschüttungen an Gesellschafter and Einstellung Gez. Kapital of the minorities)",
+      "page_pdf": 13,
+      "page_printed": "13"
+    },
+    "h_additions_ppe": {
+      "status": "found",
+      "value_current": "5.799.667,80",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 20,
+      "page_printed": "20",
+      "label": "Summe Sachanlagen",
+      "note": "Anlagenspiegel, column 'Zugang 2024'"
+    },
+    "h_additions_intangible": {
+      "status": "found",
+      "value_current": "132.066,51",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 19,
+      "page_printed": "19",
+      "label": "Summe immaterieller Vermögensgegenstände",
+      "note": "Anlagenspiegel, column 'Zugang 2024'"
+    }
+  }
+}

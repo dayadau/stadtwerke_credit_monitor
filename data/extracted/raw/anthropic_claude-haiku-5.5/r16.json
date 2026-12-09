@@ -1,0 +1,444 @@
+{
+  "utility_id": "r16",
+  "report_file": "data/sampling/checklist/r16_JA_2024.pdf",
+  "prompt_version": "v2.1",
+  "metadata": {
+    "fiscal_year": "2024",
+    "entity_type": "single",
+    "accounting_standard": "HGB",
+    "pl_layout": "GKV",
+    "has_cash_flow_statement": "n",
+    "has_profit_transfer_agreement": {
+      "answer": "y",
+      "quote": "Der Gewinn des Geschäftsjahres 2024 in Höhe von 4.532.945,15 EUR wird gemäß dem bestehenden Beherrschungs- und Gewinnabführungsvertrag an die Klever Versorgungsbetriebe GmbH abgeführt.",
+      "page_pdf": 18,
+      "page_printed": "18"
+    }
+  },
+  "core": {
+    "total_assets": {
+      "status": "found",
+      "value_current": "79.621.638,82",
+      "value_prior": "75.938.322,27",
+      "unit": "EUR",
+      "page_pdf": 10,
+      "page_printed": "10",
+      "label": "[no label: last line of Aktiva]",
+      "note": "Single-entity Jahresabschluss Stadtwerke Kleve GmbH (not group accounts)."
+    },
+    "equity": {
+      "status": "found",
+      "value_current": "31.025.376,51",
+      "value_prior": "30.525.376,51",
+      "unit": "EUR",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "[no label: subtotal of A. Eigenkapital]",
+      "note": ""
+    },
+    "special_item_grants": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no Sonderposten line. Passive D. Rechnungsabgrenzungsposten (6.826.998,00 EUR; prior 6.552.607,00 EUR, PDF p.11) relates to Ertragszuschüsse according to notes (PDF p.16), not copied as Sonderposten."
+    },
+    "bank_debt": {
+      "status": "found",
+      "value_current": "14.492.318,89",
+      "value_prior": "11.780.792,21",
+      "unit": "EUR",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "1. Verbindlichkeiten gegenüber Kreditinstituten",
+      "note": "Verbindlichkeiten gegenüber Gesellschafter 2.427.195,15 EUR (C.3; prior 416.128,44 EUR) not included."
+    },
+    "cash": {
+      "status": "found",
+      "value_current": "1.591.261,77",
+      "value_prior": "5.653.607,70",
+      "unit": "EUR",
+      "page_pdf": 10,
+      "page_printed": "10",
+      "label": "III. Kassenbestand, Guthaben bei Kreditinstituten",
+      "note": ""
+    },
+    "depreciation": {
+      "status": "found",
+      "value_current": "3.666.579,79",
+      "value_prior": "3.279.412,77",
+      "unit": "EUR",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen",
+      "note": "Prior year value is printed on PDF page 13. Single line in GKV P&L, no grant netting stated."
+    },
+    "interest_expense": {
+      "status": "found",
+      "value_current": "388.444,41",
+      "value_prior": "309.129,33",
+      "unit": "EUR",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "9. Zinsen und ähnliche Aufwendungen",
+      "note": ""
+    },
+    "net_profit": {
+      "status": "found",
+      "value_current": "0,00",
+      "value_prior": "0,00",
+      "unit": "EUR",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "14. Jahresüberschuss",
+      "note": "Profit transfer agreement in place; Ergebnis nach Steuern 4.742.640,37 EUR is before the transfer and not used."
+    },
+    "capex_ppe": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no Kapitalflussrechnung in the pages"
+    },
+    "capex_intangible": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no Kapitalflussrechnung in the pages"
+    },
+    "grants_received": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no Kapitalflussrechnung in the pages"
+    },
+    "owner_equity_injection": {
+      "status": "found",
+      "value_current": "500",
+      "value_prior": null,
+      "unit": "TEUR",
+      "page_pdf": 5,
+      "page_printed": "5",
+      "label": "Zuführung Kapitalrücklage",
+      "note": "From Lagebericht Finanzlage table (Mittelherkunft, Innenfinanzierung), no cash flow statement. Prior year not printed. Balance sheet Kapitalrücklage (PDF p.11) is a balance, copied in h_capital_reserve."
+    },
+    "city_loss_compensation": {
+      "status": "found",
+      "value_current": "1.781.732,42",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 47,
+      "page_printed": "47",
+      "label": "Der Verlust der Bäderbetriebe Kleve GmbH",
+      "note": "Loss of Bäderbetriebe Kleve GmbH covered by the parent Klever Versorgungsbetriebe GmbH, not by this entity. Prior year not printed.",
+      "qv_direction": null,
+      "quote": "Der Verlust der Bäderbetriebe Kleve GmbH in Höhe von 1.781.732,42 EUR wird auf Grund des bestehenden Beherrschungs- und Gewinnabführungsvertrages von der Klever Versorgungsbetriebe GmbH ausgeglichen."
+    },
+    "stated_equity_ratio_pct": {
+      "status": "found",
+      "value_current": "39,0",
+      "value_prior": null,
+      "unit": "%",
+      "page_pdf": 4,
+      "page_printed": "4",
+      "label": "Eigenkapitalquote",
+      "note": "Sentence: 'die Eigenkapitalquote verringerte sich auf 39,0%'. Prior-year value not printed in this sentence.",
+      "quote": null
+    },
+    "planned_capex_next_year": {
+      "status": "found",
+      "value_current": "13,5",
+      "value_prior": null,
+      "unit": "Mio. EUR",
+      "page_pdf": 2,
+      "page_printed": "2",
+      "label": null,
+      "note": "Lagebericht section D. Investitionen und Finanzierung",
+      "period_text": "2025"
+    },
+    "grant_release": {
+      "status": "found",
+      "value_current": "269",
+      "value_prior": "250",
+      "unit": "TEUR",
+      "page_pdf": 17,
+      "page_printed": "17",
+      "label": "Auflösung empfangener Ertragszuschüsse",
+      "note": "Within Verkaufserlöse (Umsatzerlöse). Lagebericht Finanzlage table (PDF p.5) shows 'Auflösung Rechnungsabgrenzungsposten (Ertragszuschüsse)' 331 TEUR in Mittelbedarf; not used here."
+    }
+  },
+  "helpers": {
+    "h_total_passiva": {
+      "status": "found",
+      "value_current": "79.621.638,82",
+      "value_prior": "75.938.322,27",
+      "unit": "EUR",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "[no label: last line of Passiva]",
+      "note": ""
+    },
+    "h_asset_groups": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "52.302.614,58",
+          "value_prior": "48.810.398,06",
+          "unit": "EUR",
+          "page_pdf": 10,
+          "page_printed": "10",
+          "label": "[no label: subtotal of A. Anlagevermögen]",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "27.239.038,34",
+          "value_prior": "27.109.908,55",
+          "unit": "EUR",
+          "page_pdf": 10,
+          "page_printed": "10",
+          "label": "[no label: subtotal of B. Umlaufvermögen]",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "79.985,90",
+          "value_prior": "18.015,66",
+          "unit": "EUR",
+          "page_pdf": 10,
+          "page_printed": "10",
+          "label": "C. Rechnungsabgrenzungsposten",
+          "note": ""
+        }
+      ]
+    },
+    "h_equity_parts": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "12.000.000,00",
+          "value_prior": "12.000.000,00",
+          "unit": "EUR",
+          "page_pdf": 11,
+          "page_printed": "11",
+          "label": "I. Gezeichnetes Kapital",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "18.884.005,49",
+          "value_prior": "18.384.005,49",
+          "unit": "EUR",
+          "page_pdf": 11,
+          "page_printed": "11",
+          "label": "II. Kapitalrücklage",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "141.371,02",
+          "value_prior": "141.371,02",
+          "unit": "EUR",
+          "page_pdf": 11,
+          "page_printed": "11",
+          "label": "III. Andere Gewinnrücklagen",
+          "note": ""
+        }
+      ]
+    },
+    "h_capital_reserve": {
+      "status": "found",
+      "value_current": "18.884.005,49",
+      "value_prior": "18.384.005,49",
+      "unit": "EUR",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "II. Kapitalrücklage",
+      "note": ""
+    },
+    "h_provisions": {
+      "status": "found",
+      "value_current": "13.597.194,40",
+      "value_prior": "13.642.693,04",
+      "unit": "EUR",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "B. Rückstellungen",
+      "note": ""
+    },
+    "h_liabilities_total": {
+      "status": "found",
+      "value_current": "28.172.069,91",
+      "value_prior": "25.217.645,72",
+      "unit": "EUR",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "[no label: subtotal of C. Verbindlichkeiten]",
+      "note": ""
+    },
+    "h_bank_debt_maturity": {
+      "status": "found",
+      "value_current": "14.492",
+      "value_prior": "11.780",
+      "unit": "TEUR",
+      "page_pdf": 16,
+      "page_printed": "16",
+      "label": "1. Verbindlichkeiten gegenüber Kreditinstituten",
+      "note": "Gesamt column of Verbindlichkeitenspiegel"
+    },
+    "h_cash_fund_end": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no Kapitalflussrechnung in the pages"
+    },
+    "h_dep_schedule": {
+      "status": "not_present",
+      "items": [
+        {
+          "status": "not_present",
+          "value_current": null,
+          "value_prior": null,
+          "unit": null,
+          "page_pdf": null,
+          "page_printed": null,
+          "label": null,
+          "note": "No Anlagenspiegel for the whole entity in the pages. Only segment schedules (Strom-Verteilung PDF p.26: Zugänge immaterielle 39.752,76 / Sachanlagen subtotal 1.993.829,25 under Kumulierte Abschreibungen; Gas-Verteilung PDF p.31: 19.928,99 / 395.734,21; Messstellenbetrieb PDF p.36: 6.794,29 / 112.449,19). Not entity totals."
+        }
+      ]
+    },
+    "h_dep_cf": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no Kapitalflussrechnung in the pages"
+    },
+    "h_interest_paid": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no Kapitalflussrechnung in the pages"
+    },
+    "h_interest_unwinding": {
+      "status": "found",
+      "value_current": "39.878,00",
+      "value_prior": "111.907,00",
+      "unit": "EUR",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "davon Aufwendungen aus der Aufzinsung",
+      "note": "Also in notes PDF p.17 (same amounts)."
+    },
+    "h_profit_transferred": {
+      "status": "found",
+      "value_current": "-4.532.945,15",
+      "value_prior": "-3.883.941,94",
+      "unit": "EUR",
+      "page_pdf": 12,
+      "page_printed": "12",
+      "label": "13. Aufgrund eines Gewinnabführungsvertrages abgeführter Gewinn",
+      "note": "Prior year value on PDF p.13."
+    },
+    "h_loss_absorption_income": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no Ertraege aus Verlustuebernahme line in the P&L"
+    },
+    "h_dividend_paid": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no Kapitalflussrechnung; profit is transferred under the profit transfer agreement, not paid as dividend"
+    },
+    "h_appropriation": {
+      "status": "found",
+      "value_current": "4.532.945,15",
+      "value_prior": null,
+      "unit": "EUR",
+      "page_pdf": 18,
+      "page_printed": "18",
+      "label": "Angaben zum Jahresergebnis/Gewinnverwendungsvorschlag",
+      "note": "Profit transferred under Beherrschungs- und Gewinnabführungsvertrag to Klever Versorgungsbetriebe GmbH, not a dividend.",
+      "quote": "Der Gewinn des Geschäftsjahres 2024 in Höhe von 4.532.945,15 EUR wird gemäß dem bestehenden Beherrschungs- und Gewinnabführungsvertrag an die Klever Versorgungsbetriebe GmbH abgeführt."
+    },
+    "h_retention_quote": {
+      "answer": "n",
+      "quote": null,
+      "page_pdf": null,
+      "page_printed": null
+    },
+    "h_equity_other_movements": {
+      "answer": null,
+      "quote": null,
+      "page_pdf": null,
+      "page_printed": null
+    },
+    "h_additions_ppe": {
+      "status": "not_present",
+      "items": [
+        {
+          "status": "not_present",
+          "value_current": null,
+          "value_prior": null,
+          "unit": null,
+          "page_pdf": null,
+          "page_printed": null,
+          "label": null,
+          "note": "No entity-level Anlagenspiegel in the pages; only segment schedules (Strom-Verteilung Sachanlagen Zugänge 2.040.491,70 EUR, PDF p.26; Gas-Verteilung 326.490,31 EUR, PDF p.31)."
+        }
+      ]
+    },
+    "h_additions_intangible": {
+      "status": "not_present",
+      "items": [
+        {
+          "status": "not_present",
+          "value_current": null,
+          "value_prior": null,
+          "unit": null,
+          "page_pdf": null,
+          "page_printed": null,
+          "label": null,
+          "note": "No entity-level Anlagenspiegel in the pages; only segment schedules (Strom-Verteilung immaterielle Zugänge 57.613,32 EUR, PDF p.26; Gas-Verteilung 17.055,93 EUR, PDF p.31)."
+        }
+      ]
+    }
+  }
+}

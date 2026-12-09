@@ -1,0 +1,210 @@
+{
+ "utility_id": "r37",
+ "report_file": "data/sampling/checklist/r37_JA_2025.pdf",
+ "pdf_sha256": "7b39d2db1532b62d44e64e72d0e66b94e7e7fd42031700481b634fdb7422577b",
+ "extractor": "pdfplumber 0.11.10",
+ "n_pages_total": 9,
+ "n_pages_empty": 0,
+ "warning": "",
+ "n_pages_selected": 6,
+ "groups": {
+  "balance_sheet": {
+   "pages": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "best_score": 10.25,
+   "candidates": 4
+  },
+  "income_statement": {
+   "pages": [
+    6,
+    7
+   ],
+   "best_score": 6.6,
+   "candidates": 2
+  },
+  "cash_flow": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "fixed_asset_schedule": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "liabilities_schedule": {
+   "pages": [
+    5
+   ],
+   "best_score": 4.15,
+   "candidates": 1
+  },
+  "equity_statement": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "profit_appropriation": {
+   "pages": [
+    7
+   ],
+   "best_score": 1.0,
+   "candidates": 1
+  },
+  "querverbund": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "grant_notes": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "interest_notes": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "equity_ratio": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "forecast": {
+   "pages": [
+    2
+   ],
+   "best_score": 1.0,
+   "candidates": 1
+  }
+ },
+ "pages": [
+  {
+   "page_pdf": 2,
+   "groups": {
+    "balance_sheet": {
+     "score": 4.35,
+     "hits": [
+      "bilanz",
+      "aktiva",
+      "anlagevermoegen",
+      "eigenkapital"
+     ]
+    },
+    "forecast": {
+     "score": 1.0,
+     "hits": [
+      "investitionen"
+     ]
+    }
+   },
+   "text": "Nach heutigen Erkenntnissen reicht diese Kapazitätsbuchung aus, um den vorgelagerten Transport der genannten Mengen bzw. Leistungen sicherzustellen. Sollte die Kapazität dennoch überschritten werden, setzt ein für das vom marktgebietsaufspannenden Netzbetreiber\n        vorgeschriebenes Pönale-System ein. Das hiermit einhergehende finanzielle Risiko zeigte sich bei in der Vergangenheit eingetretenen Überschreitung der gebuchten Kapazität als überschaubar und kann für ein Unternehmen unserer Größenordnung als vertretbar eingestuft\n        werden.\n        Der vorgelagerte Transport durch GUD wird in einem Netzkopplungsvertrag entsprechend der aktuell gültigen KOV X geregelt. EEV GmbH & Co. KG hat seinerseits den Transport der Erdgasmengen sowie die Abrechnung der entsprechenden Netzentgelte ebenfalls in\n        Netzkopplungsverträgen mit den Ausspeisenetzbetreibern geregelt. Um dabei die Risiken für EEV GmbH & Co. KG möglichst gering zu halten, baut dieser Vertrag grundsätzlich auf das Vertragsverhältnis mit GUD auf.\n        Der bisherige Anlagenbetrieb verläuft annähernd reibungslos. Sofern betriebsbedingte Störungen eintreten, ist die Behebung durch die permanente Bereitschaft der Mutterhäuser in Nordhorn und Schüttorf gesichert.\n        Die Gesellschafterversammlung wurde als zuständiges Aufsichtsorgan in regelmäßigen Abständen zu Sitzungen einberufen und ist über alle wichtigen Projektschritte und Entscheidungen informiert worden. Die notwendigen Beschlüsse wurden rechtzeitig getroffen.\n        Zukünftige Entwicklung der Gesellschaft\n        Aus heutiger Sicht werden aufgrund der geographischen Lage keine weiteren Ausspeisenetzbetreiber, die sich direkt an das Transportnetz anschließen, erwartet.\n        Da fast das komplette Anlagevermögen der EEV GmbH & Co. KG neu geschaffen wurde, ist in den nächsten Jahren mit geringen Instandhaltungsaufwendungen zu rechnen.\n        Für das Geschäftsjahr 2026 sind Investitionen für Leittechnik und Messprogramme in Höhe von T€ 40 geplant.\n        Die Einstellung von Personal ist derzeit nicht geplant. Alle notwendigen Dienstleistungen sind entweder über den vorhandenen Betriebsführungsvertrag abgedeckt oder werden extern beschafft.\n        Aufgrund der aktuellen Situation an den Gasbeschaffungsmärkten und mangelnder Liefersicherheit, verursacht u.a. durch den Ukraine - Krieg, wird die Erdgasbeschaffung mittelfristig abnehmen. Die deutsche Bundesregierung hat inzwischen einen Erdgasausstieg bis\n        2045 vorgegeben. Aufgrund dessen hat die BNetzA im November 2022 die Verkürzung kalkulatorischer Nutzungsdauern in Erdgasinfrastrukturen („KANU“) beschlossen. Somit ist für ab dem 01.01.2023 in Betrieb genommene Anlagen eine vollständige Finanzierung\n        bis 2045 gesichert. Diese Ausrichtung folgt den Klimaschutzvorgaben der Bundesregierung, wonach bis dahin eine Treibhausgasneutralität erreicht werden soll.\n        Für vor dem 01.01.2023 in Betrieb genommene Anlagegüter hat die Bundesnetzagentur die Festlegung KANU 2.0 erlassen. Sie gestattet den Netzbetreibern ab dem 01.01.2025 eine Flexibilisierung der Refinanzierung des Anlagevermögens durch kürzere und degressive\n        Abschreibungsmodalitäten. So können nun alle Sachanlagen bis 2045 vollständig abgeschrieben werden und in der Kalkulation der Netzentgelte Berücksichtigung finden. Die EEV hatte bereits im Vorfeld für den handelsrechtlichen Jahresabschluss die Umstellung vorge-\n        nommen. Um zumindest das Risiko, das ab 2045 kein wirtschaftlicher Weiterbetrieb des Sachanlagevermögens für Erdgasinfrastrukturen gewährleistet ist, handelsrechtlich abzusichern, hat die EEV ab dem 01.01.2023 die Nutzungsdauern für das Bestandsanlagevermögen\n        auf den 31.12.2044 begrenzt. Durch diese Maßnahme werden die Betriebsergebnisse aufgrund der erhöhten AfA sinken, welches durch KANU 2.0 aber durch die erhöhten Umsatzerlöse mehr als ausgeglichen wird.\n        Für die vierte Regulierungsperiode ist zudem aufgrund der sinkenden Eigenkapitalverzinsung von einer Verschlechterung des Betriebsergebnisses auszugehen. Generell ist zu berücksichtigen, dass die Betriebsergebnisse sehr stark von witterungs- und regulierungsbedingten\n        Schwankungen abhängig sind. Sinkende Zinsaufwendungen schwächen die negative Ergebnisentwicklung teilweise wieder ab.\n        Unsere Ausspeisenetzbetreiber haben uns versichert, dass die uns angegebenen Transportmengen konservativ geplant wurden. Wir gehen derzeit davon aus, dass die geplanten Mengen von uns auch zukünftig transportiert werden. Sollte die Menge sich negativ entwickeln,\n        werden die entsprechend nicht zur Abrechnung gelangten Netzentgelte der EEV GmbH & Co. KG über das Regulierungskonto in den Folgejahren zufließen. Das hätte allerdings zur Folge, dass sich die entsprechend geplanten Ergebnisbeiträge - wie oben beschrieben\n        - in die Folgejahre verschieben.\n        Sofern die Mengen aufgrund von Erweiterungen des Versorgungsgebietes (z. B. aufgrund neuer Gewerbegebiete) steigen oder sinken (z.B. durch Energieeinsparungen, anstehender Ausstieg aus Erdgas), werden die Buchungen dem vorgelagerten Netzbetreiber (Gasunie)\n        aufgrund der von den Ausspeisenetzbetreibern gemeldeten Daten umgehend mitgeteilt und eine Kapazitätsanpassung beantragt. Sollte es zu Kapazitätsengpässen kommen, sind die Ausspeisenetzbetreiber ggf. dazu verpflichtet, zusätzliche Leistungen nur noch auf Basis\n        abschaltbarer Netznutzungsverträge zuzusagen. Für das Jahr 2025 wurde die Kapazitätsbuchung beim vorgelagerten Netzbetreiber aufgrund sinkender Transportmengen (milde Witterung, Umstellung auf alternative Wärmeerzeugung wie z. B. Wärmepumpen, geringere\n        Verbräuche insbesondere bei Haushaltskunden) bereits auf 380.000 kWh/h gesenkt.\n        Die Umsetzung der abgeschlossenen Verträge wird zukünftig laufend überwacht. Sollte die tägliche Praxis die Erkenntnis bringen, Arbeitsabläufe umzugestalten, werden die Verträge entsprechend angepasst. Regelmäßige Besprechungen mit den technischen Betriebsführern\n        sollen dazu beitragen, dass die technischen Abteilungen der Mutterhäuser zukünftig noch enger und effizienter zusammenarbeiten.\n        Darüber hinaus soll der Transport des Erdgases stringent organisiert und kostengünstig durchgeführt werden. Die Einstufung der BNetzA mit einem Effizienzfaktor von bisher „100%“ bestätigt derzeit diesen Anspruch.\n                                                        BILANZ\n        AKTIVA\n\n                                                      – Seite 2 von 9 –\n                                                   Tag der Erstellung: 23.07.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 3,
+   "groups": {
+    "balance_sheet": {
+     "score": 10.25,
+     "hits": [
+      "aktiva",
+      "passiva",
+      "anlagevermoegen",
+      "umlaufvermoegen",
+      "eigenkapital",
+      "kapitalanteile",
+      "rueckstellungen",
+      "kassenbestand",
+      "guthaben bei kreditinstituten"
+     ]
+    }
+   },
+   "text": "Vorjahr\n                                                                        €             €            T€\n        A. Anlagevermögen\n        I. Immaterielle Vermögensgegenstände                                          -             -\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschl. der Bauten auf fremden Grundstücken 72.781,79 77\n        2. Technische Anlagen und Maschinen                         4.387.802,00                  4.762\n        3. Andere Anlagen, Betriebs- und Geschäftsausstattung, GWG   4.417,00                       5\n        4. Geleistete Anzahlungen und Anlagen im Bau                    -                           -\n                                                                                 4.465.000,79     4.844\n        II. Finanzanlagen                                                           260,00          -\n                                                                                 4.465.260,79     4.844\n        B. Umlaufvermögen\n        I. Forderungen und sonstige Vermögensgegenstände\n        1. Forderungen gegen Gesellschafter                         352.433,33                      6\n        2. Sonstige Vermögensgegenstände                             21.983,19                      41\n                                                                                  374.416,52        47\n        II. Kassenbestand, Bundesbankguthaben, Guthaben bei Kreditinstituten und Schecks 1.241.455,77 27\n        Summe der Aktiva                                                         6.081.133,08     4.918\n        PASSIVA\n                                                                                                 Vorjahr\n                                                                        €             €            T€\n        A. Eigenkapital\n        Kapitalanteile persönlich haftende Gesellschafterin                           -             -\n        Kommanditisten\n        Kapitalkonto I                                                            100.000,00       100\n        Kapitalkonto II                                                          1.300.000,00     1.300\n        Kapitalkonto III                                            3.414.449,25                  3.303\n        a) Entnahmen                                                    -                           -\n        b) Jahresüberschuss                                         363.888,95                     111\n                                                                                 3.778.338,20     3.414\n                                                                                 5.178.338,20     4.814\n        B. Rückstellungen\n\n                                                      – Seite 3 von 9 –\n                                                   Tag der Erstellung: 23.07.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 4,
+   "groups": {
+    "balance_sheet": {
+     "score": 5.5,
+     "hits": [
+      "bilanz",
+      "passiva",
+      "anlagevermoegen",
+      "rueckstellungen",
+      "verbindlichkeiten gegenueber kreditinstituten"
+     ]
+    }
+   },
+   "text": "Vorjahr\n                                                                        €             €            T€\n        1. Steuerrückstellungen                                      89.747,19                      -\n        2. Sonstige Rückstellungen                                  592.835,00                      16\n                                                                                  682.582,19        16\n        C. Verbindlichkeiten\n        1. Verbindlichkeiten gegenüber Kreditinstituten                 -                           -\n        2. Verbindlichkeiten aus Lieferungen und Leistungen          11.318,38                      2\n        3. Verbindlichkeiten gegenüber Gesellschaftern              143.804,46                      84\n        4. Sonstige Verbindlichkeiten                                65.089,85                      2\n                                                                                  220.212,69        88\n        Summe der Passiva                                                        6.081.133,08     4.918\n\n                                                        ANHANG\n\n        1. Grundsätzliche Angaben\n        Die EEV Energie-Ems-Vechte GmbH & Co. KG mit Sitz in Nordhorn, eingetragen beim Amtsgericht Osnabrück unter HRA Nr. 200918, wurde mit Datum vom 30. November 2007 gegründet.\n        Die nach den gesetzlichen Vorschriften bei den Posten der Bilanz oder Gewinn- und Verlustrechnung anzubringenden Vermerke werden - ebenso wie die wahlweise in der Bilanz bzw. Gewinn- und Verlustrechnung oder im Anhang zu machenden Vermerke - im Anhang\n        vermerkt.\n        Die Gesellschaft erstellt den Abschluss nach den Vorschriften des Handelsgesetzbuches.\n        2. Bilanzierungs- und Bewertungsmethoden\n        2.1. Anlagevermögen\n        Die immateriellen Vermögensgegenstände des Anlagevermögens und die Sachanlagen sind zu den Anschaffungs- bzw. Herstellungskosten bewertet worden. Die Abschreibungen werden planmäßig über die nach Maßgabe der Netzentgeltverordnung festgesetzten Nut-\n        zungsdauern vorgenommen. In 2023 wurde das Enddatum des Gasnetzes, entsprechend der gesetzlichen Regelung, auf Ende 2044 festgelegt. Die jeweiligen Restnutzungsdauern wurden angepasst. Im abgelaufenen Geschäftsjahr wurde die Berechnungsmethode der\n        Abschreibungen auf degressiv, maximal 8% aufgrund der KANU 2.0 Vorschriften angepasst.\n        Wir bedienten uns bis 2024 der linearen Abschreibungsmethode im Geschäftsjahr.\n        Geringwertige Anlagegüter wurden im Geschäftsjahr nicht angeschafft.\n        2.2. Forderungen und sonstige Vermögensgegenstände\n        Die Forderungen und sonstigen Vermögensgegenstände werden zum Nennwert angesetzt.\n        2.3. Rückstellungen\n        Die Rückstellungen werden in Höhe des nach vernünftiger kaufmännischer Beurteilung notwendigen Erfüllungsbetrages angesetzt.\n        2.4. Verbindlichkeiten\n\n                                                      – Seite 4 von 9 –\n                                                   Tag der Erstellung: 23.07.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 5,
+   "groups": {
+    "balance_sheet": {
+     "score": 6.15,
+     "hits": [
+      "bilanz",
+      "anlagevermoegen",
+      "eigenkapital",
+      "kapitalruecklage",
+      "kapitalanteile",
+      "rueckstellungen"
+     ]
+    },
+    "liabilities_schedule": {
+     "score": 4.15,
+     "hits": [
+      "folgende restlaufzeiten",
+      "restlaufzeit",
+      "bis 1 jahr",
+      "ueber 5 jahre"
+     ]
+    }
+   },
+   "text": "Die Verbindlichkeiten weisen wir zum Erfüllungsbetrag aus.\n        3. Erläuterungen zur Bilanz\n        3.1. Anlagevermögen\n        Die Entwicklung des Anlagevermögens ist im Anlagenspiegel dargestellt. Im Wirtschaftsjahr wurden Anlagegüter in Höhe von T€ 8 angeschafft.\n        3.2. Eigenkapital\n        Die EEV Energie-Ems-Vechte Verwaltungs GmbH als persönlich haftende Gesellschafterin besitzt keine Kapitalanteile an der Gesellschaft.\n        Die Nordhorner Versorgungsbetriebe GmbH (nvb) ist mit T€ 80 sowie die Stadtwerke Schüttorf ▪ Emsbüren GmbH mit T€ 20 als Kommanditisten der Gesellschaft beteiligt. Die vereinbarten Kommanditeinlagen sind voll eingezahlt. Das Kapitalkonto II enthält aktuell\n        Kapitalrücklagen über T€ 1.040 der Nordhorner Versorgungsbetriebe GmbH (nvb) sowie T€ 260 der Stadtwerke Schüttorf ▪ Emsbüren GmbH. Das Kapitalkonto III enthält die den Kommanditisten zuzuordnende Zinsabschlagsteuer zzgl. Solidaritätszuschlag der Vorjahre.\n        Der Jahresüberschuss in Höhe von € 363.888,95 soll nach einem noch zu fassenden Beschluss der Gesellschafterversammlung dem Geschäftsergebniskonto gutgeschrieben werden.\n        3.3. Sonstige Rückstellungen\n        Die sonstigen Rückstellungen wurden für das Regulierungskonto, ausstehende Rechnungen sowie Prüfungs- und Beratungskosten gebildet.\n        3.4. Verbindlichkeiten\n        Für die Verbindlichkeiten bestehen folgende Restlaufzeiten:\n                                           Insgesamt                           davon bis 1 Jahr\n                                            (T€)                                 (T€)\n                                           2025              2024               2025               2024\n        Verbindlichkeiten aus Lieferungen und Leis- 11         2                 11                 2\n        tungen\n        Verbindlichkeiten gegenüber Gesellschaftern 144       84                144                 84\n        Sonstige Verbindlichkeiten          65                 2                 65                 2\n        Insgesamt                          220                88                220                 88\n                                         davon über 1 Jahr                    davon über 5 Jahre\n                                            (T€)                                 (T€)\n                                           2025              2024               2025               2024\n        Verbindlichkeiten aus Lieferungen und Leis- 0          0                 0                  0\n        tungen\n        Verbindlichkeiten gegenüber Gesellschaftern 0          0                 0                  0\n        Sonstige Verbindlichkeiten          0                  0                 0                  0\n        Insgesamt                           0                  0                 0                  0\n        4. Erläuterungen zur Gewinn- und Verlustrechnung\n        4.1. Umsatzerlöse\n        Ausgewiesen werden die Umsätze aus Netznutzungsentgelten gegenüber den Gesellschaftern.\n        4.2. Abschreibungen\n\n                                                      – Seite 5 von 9 –\n                                                   Tag der Erstellung: 23.07.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 6,
+   "groups": {
+    "income_statement": {
+     "score": 6.6,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "umsatzerloese",
+      "materialaufwand",
+      "sonstige betriebliche ertraege",
+      "steuern vom einkommen",
+      "jahresueberschuss"
+     ]
+    }
+   },
+   "text": "Die Vermögensgegenstände des Anlagevermögens wurden ab dem abgelaufenen Geschäftsjahr degressiv pro rata temporis abgeschrieben. Bis zum Geschäftsjahr 2024 wurde linear abgeschrieben.\n        4.3. Sonstige betriebliche Aufwendungen\n        Die sonstigen betrieblichen Aufwendungen betreffen u. a. Gebühren, Versicherungen, Verwaltungsaufwendungen, Aufwendungen für die Betriebsführung sowie die Haftungsvergütung an den Komplementär.\n        4.4. Zinserträge\n        In den Zinserträgen sind € 11.167,00 Erträge aus der Abzinsung von Rückstellungen enthalten.\n        4.5. Zinsaufwendungen\n        In den Zinsaufwendungen sind im Geschäftsjahr € 5.817,17 Zinsen aus dem kurzfristigen Darlehen vom Gesellschafter Stadtwerke Schüttorf ▪ Emsbüren GmbH enthalten.\n        4.6. Steuern vom Einkommen und vom Ertrag\n        Die Steuern vom Einkommen und vom Ertrag betreffen die Gewerbesteuer.\n        4.7. Jahresüberschuss\n        Gemäß Gesellschaftsvertrag wird der Jahresüberschuss nach Beschluss den Kommanditisten zugerechnet.\n\n        5. Sonstige Angaben\n        Komplementärin der Gesellschaft ist die EEV Energie-Ems-Vechte Verwaltungs GmbH mit Sitz in Nordhorn. Die Komplementärin ist am Vermögen und am Ergebnis der Gesellschaft nicht beteiligt. Sie leistet keine Einlage und hat keinen Kapitalanteil.\n        Kommanditisten sind die Nordhorner Versorgungsbetriebe GmbH (nvb) mit einer Kommanditeinlage von € 80.000,00 sowie die Stadtwerke Schüttorf ▪ Emsbüren GmbH mit einer Kommanditeinlage von € 20.000,00.\n        Die Komplementärin stellt die Geschäftsführung.\n        Ein Aufsichtsrat existiert nicht.\n        Die Gesellschaft beschäftigt keine eigenen Mitarbeiter.\n        Im Sinne von § 271 HGB Absatz 2 KGB i. V. m. § 6b Abs. 2 EnWG sind Geschäfte größeren Umfangs mit verbundenen Unternehmen gesondert auszuweisen.\n        Im laufenden Geschäftsjahr wurden Umsätze über Netzentgelte mit dem Gesellschafter nvb über T€ 3.854 sowie mit dem Gesellschafter SWSE über T€ 1.316 getätigt.\n        Der Materialaufwand enthält Pachtentgelte für überlassene Gasnetze mit dem Gesellschafter nvb über T€ 141 sowie mit dem Gesellschafter SWSE über T€ 64.\n\n                                                Gewinn- und Verlustrechnung\n\n                                                                                                 Vorjahr\n                                                                        €             €            T€\n        1. Umsatzerlöse                                             5.169.524,25                  3.606\n        2. Sonstige betriebliche Erträge                              212,30                        73\n                                                                                 5.169.736,55     3.679\n        3. Materialaufwand\n        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren 53.554,36        71\n\n                                                      – Seite 6 von 9 –\n                                                   Tag der Erstellung: 23.07.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 7,
+   "groups": {
+    "income_statement": {
+     "score": 5.7,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "abschreibungen auf immaterielle vermoegensgegenstaende",
+      "zinsen und aehnliche aufwendungen",
+      "steuern vom einkommen",
+      "jahresueberschuss"
+     ]
+    },
+    "profit_appropriation": {
+     "score": 1.0,
+     "hits": [
+      "bilanzgewinn"
+     ]
+    }
+   },
+   "text": "Vorjahr\n                                                                        €             €            T€\n        b) Aufwendungen für bezogene Leistungen                     3.609.373,09                  3.079\n                                                                                 3.662.927,45     3.150\n                                                                                 1.506.809,10      529\n        4. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen 386.756,80 272\n        5. Sonstige betriebliche Aufwendungen                                     671.016,76       102\n        6. Sonstige Zinsen und ähnliche Erträge                                    11.167,00        0\n        7. Zinsen und ähnliche Aufwendungen                                        6.788,68         11\n        8. Steuern vom Einkommen und vom Ertrag                                    89.291,27        33\n        9. Ergebnis nach Steuern                                                  364.122,59       111\n        10. Sonstige Steuern                                                        233,64          0\n        11. Jahresüberschuss                                                      363.888,95       111\n        12. Gutschrift auf Kapitalkonten                                          363.888,95       111\n        13. Bilanzgewinn                                                             0,00           0\n\n        Nordhorn, 12. Februar 2026\n\n                                      Bestätigungsvermerk des unabhängigen Abschlussprüfers\n\n        An die EEV Energie-Ems-Vechte GmbH & Co. KG, Nordhorn\n        Vermerk über die Prüfung des Jahresabschlusses und des Lageberichts\n        Prüfungsurteile\n        Wir haben den Jahresabschluss der EEV Energie-Ems-Vechte GmbH & Co. KG, Nordhorn - bestehend aus der Bilanz zum 31. Dezember 2025 und der Gewinn- und Verlustrechnung für das Geschäftsjahr vom 1. Januar bis zum 31. Dezember 2025 sowie dem Anhang,\n        einschließlich der Darstellung der Bilanzierungs- und Bewertungsmethoden - geprüft. Darüber hinaus haben wir den Lagebericht der EEV Energie-Ems-Vechte GmbH & Co. KG für das Geschäftsjahr vom 1. Januar bis zum 31. Dezember 2025 geprüft.\n        Nach unserer Beurteilung aufgrund der bei der Prüfung gewonnenen Erkenntnisse\n          •entspricht der beigefügte Jahresabschluss in allen wesentlichen Belangen den deutschen, für Kapitalgesellschaften und Personenhandelsgesellschaften im Sinne des § 264a HGB geltenden handelsrechtlichen Vorschriften und vermittelt unter Beachtung der deutschen\n           Grundsätze ordnungsmäßiger Buchführung ein den tatsächlichen Verhältnissen entsprechendes Bild der Vermögens- und Finanzlage zum 31. Dezember 2025 sowie ihrer Ertragslage für das Geschäftsjahr vom 1. Januar bis zum 31. Dezember 2025 und\n          •vermittelt der beigefügte Lagebericht insgesamt ein zutreffendes Bild von der Lage der Gesellschaft. In allen wesentlichen Belangen steht dieser Lagebericht in Einklang mit dem Jahresabschluss, entspricht den deutschen gesetzlichen Vorschriften und stellt die\n           Chancen und Risiken der zukünftigen Entwicklung zutreffend dar.\n        Gemäß § 322 Abs. 3 Satz 1 HGB erklären wir, dass unsere Prüfung zu keinen Einwendungen gegen die Ordnungsmäßigkeit des Jahresabschlusses und des Lageberichts geführt hat.\n        Grundlage für die Prüfungsurteile\n\n                                                      – Seite 7 von 9 –\n                                                   Tag der Erstellung: 23.07.2026\n                                                 Auszug aus dem Unternehmensregister"
+  }
+ ]
+}

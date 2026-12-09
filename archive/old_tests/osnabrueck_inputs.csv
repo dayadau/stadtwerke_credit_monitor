@@ -1,0 +1,18 @@
+field,fy2024,fy2025,unit,page_fy2024,page_fy2025,label_in_report,note
+total_assets,970.186,1006.076,EUR m,3,3,Bilanzsumme (total line Aktiva/Passiva),group (Konzern) accounts HGB
+equity,195.287,231.732,EUR m,3,3,A. Eigenkapital,incl. non-controlling interests
+special_item_grants,113.764,122.023,EUR m,3,3,B. Sonderposten aus Investitionszuschuessen,not counted as equity in base ratio
+bank_debt,232.305,232.415,EUR m,3,3,Verbindlichkeiten gegenueber Kreditinstituten,
+cash,12.445,17.625,EUR m,3,3,"Kassenbestand, Guthaben bei Kreditinstituten",
+depreciation,36.684,38.536,EUR m,4,4,7. Abschreibungen auf immaterielle VG und Sachanlagen,
+interest_expense,14.714,13.214,EUR m,4,4,16. Zinsen und aehnliche Aufwendungen,shown negative in report
+net_profit,14.056,21.494,EUR m,4,4,22. Konzernjahresueberschuss,
+operating_cf,74.945,75.928,EUR m,23,21,Cashflow aus der laufenden Geschaeftstaetigkeit,TEUR in report
+capex_ppe,86.187,109.147,EUR m,23,21,Auszahlungen fuer Investitionen in das Sachanlagevermoegen,TEUR in report
+capex_intangible,3.341,1.401,EUR m,23,21,Auszahlungen fuer Investitionen in das immaterielle Anlagevermoegen,TEUR in report
+grants_received,11.289,11.629,EUR m,23,21,Einzahlungen aus erhaltenen Zuschuessen / Zuwendungen,TEUR in report
+owner_equity_injection,4.400,15.000,EUR m,23,21,Einzahlungen aus Eigenkapitalzufuehrungen von Gesellschaftern des Mutterunternehmens,TEUR in report
+transfer_to_city,0.000,0.000,EUR m,47,,no profit transfer: 2024 profit fully retained (other revenue reserves),2025 equity roll-forward confirms no payout
+city_loss_compensation,,23.200,EUR m,,30-31,Verlustausgleich Stadt: Busverkehr 16.8 + Baeder 6.4,booked in other operating income (inside profit)
+stated_equity_ratio_pct,20.1,23.0,%,36,34,Eigenkapitalquote (management report),
+planned_capex_next_year,127.0,137.8,EUR m,40,36,Investitionen Plan (2025 resp. 2026),heat transition not or barely included (p.40 / p.37)

@@ -1,0 +1,548 @@
+{
+ "utility_id": "r08",
+ "report_file": "data/sampling/checklist/r08_JA_2025.pdf",
+ "pdf_sha256": "8604deacda2744df4ebade4a8251c1de2094ffdb6879453c28ed986b362bc0c7",
+ "extractor": "pdfplumber 0.11.10",
+ "n_pages_total": 38,
+ "n_pages_empty": 0,
+ "warning": "",
+ "n_pages_selected": 22,
+ "groups": {
+  "balance_sheet": {
+   "pages": [
+    7,
+    8,
+    9,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "best_score": 15.0,
+   "candidates": 14
+  },
+  "income_statement": {
+   "pages": [
+    9,
+    10,
+    31,
+    32,
+    33,
+    34
+   ],
+   "best_score": 10.0,
+   "candidates": 8
+  },
+  "cash_flow": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "fixed_asset_schedule": {
+   "pages": [
+    14,
+    15,
+    33,
+    34,
+    35
+   ],
+   "best_score": 8.0,
+   "candidates": 6
+  },
+  "liabilities_schedule": {
+   "pages": [
+    8,
+    9,
+    11,
+    12
+   ],
+   "best_score": 6.0,
+   "candidates": 8
+  },
+  "equity_statement": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "profit_appropriation": {
+   "pages": [
+    13
+   ],
+   "best_score": 2.0,
+   "candidates": 1
+  },
+  "querverbund": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "grant_notes": {
+   "pages": [
+    8,
+    10
+   ],
+   "best_score": 2.0,
+   "candidates": 9
+  },
+  "interest_notes": {
+   "pages": [
+    11
+   ],
+   "best_score": 1.0,
+   "candidates": 1
+  },
+  "equity_ratio": {
+   "pages": [],
+   "best_score": 0.0,
+   "candidates": 0
+  },
+  "forecast": {
+   "pages": [
+    4,
+    5,
+    6
+   ],
+   "best_score": 1.0,
+   "candidates": 4
+  }
+ },
+ "pages": [
+  {
+   "page_pdf": 4,
+   "groups": {
+    "forecast": {
+     "score": 1.0,
+     "hits": [
+      "wirtschaftsplan"
+     ]
+    }
+   },
+   "text": "Insgesamt zeigt sich, dass die angestoßenen Maßnahmen zur Personalgewinnung und -entwicklung im Berichtsjahr weiter konsolidiert und in wesentlichen Bereichen erfolgreich umgesetzt wurden. Damit sind wichtige Voraussetzungen geschaffen, um den gestiegenen\n        Anforderungen an das Unternehmen auch künftig leistungsfähig begegnen zu können.\n        Als unverändert beständig stellte sich die Weiterentwicklung der branchenbezogenen Rahmenbedingungen dar - getrieben von den klimapolitischen Zielstellungen der Bundesregierung. Vor allem Umfang und Geschwindigkeit, die mit der relevante Gesetzesänderungen\n        aus dem Bereich der Energiewirtschaft einhergehen, stellt die Organisation weiter vor Herausforderungen. Steigende Komplexität und Zunahme, der sich ständig verändernden Anforderungen und Geschäftsprozesse fordern die Mitarbeitenden anhaltend zur stetigen\n        Weiterentwicklung und verlangen zunehmend eine individuelle Anpassungsfähigkeit ab. Dies gilt übergreifend für alle Bereiche des Unternehmens.\n        Die Beschäftigten werden kontinuierlich durch Schulungen und Webinare qualifiziert, insbesondere im Hinblick auf die steigenden regulatorischen und energiewirtschaftlichen Anforderungen. Insbesondere in diesem Kontext fördert das Unternehmen verstärkt die\n        Entwicklung von spezialisierten Qualifikationsprofilen.\n        In den kommenden Jahren werden erneut Nachbesetzungen notwendig, da weitere Beschäftigte altersbedingt aus dem Unternehmen ausscheiden. Für eine Nachbesetzung, aber auch für eine allgemeine Weiterentwicklung der Organisation muss es gelingen, die Attraktivität\n        des Unternehmens weiter zu steigern, um auf dem Fachkräftemarkt stärker in Konkurrenz treten zu können. Hilfreich hierbei waren zuletzt die Anpassungen im Tarifvertrag des öffentlichen Dienstes.\n        Im Bereich der technischen Dokumentation besteht seit Anfang Februar 2025 eine krankheitsbedingte Vertretungssituation. Die anfallenden Aufgaben wurden durch andere Mitarbeitende vollständig übernommen und dauerhaft in die bestehenden Arbeitsstrukturen integriert.\n        Vor dem Hintergrund steigender Anforderungen an Datenhaltung, Auswertung und Planung wurden mit dem Wirtschaftsplan für das Geschäftsjahr 2026 die Voraussetzungen für die Einführung eines Geografischen Informationssystems (GIS) geschaffen. Mit der geplanten\n        Systemeinführung wird ein wesentlicher Schritt zur Modernisierung und Effizienzsteigerung der technischen Prozesse angestrebt, wenngleich eine entsprechende Entwicklungs- und Implementierungsphase erforderlich sein wird.\n        Im kaufmännischen Bereich ergaben sich im Berichtsjahr temporäre Veränderungen in der Leitungsfunktion. Seit dem 10. November 2025 erfolgt eine Vertretung der kaufmännischen Leitung, um bestehende Arbeitszeitguthaben abzubauen. Diese Phase wird durch externe\n        Unterstützung begleitet, um die bestehenden Prozesse kontinuierlich zu entwickeln und die Wahrnehmung der Aufgaben sicherzustellen.\n        D. Vermögens -, Finanz - und Ertragslage\n        Die Bilanzsumme der Gesellschaft beträgt TEUR 18.274 (Vj. TEUR 17.971). Das Anlagevermögen (TEUR 11.833, Vj. TEUR 10.324) macht 64,76% (Vj. 57,5%) der Bilanzsumme aus und ist vollständig durch wirtschaftliches Eigen- sowie lang- und mittelfristiges\n        Fremdkapital (TEUR 14.155 Vj. TEUR 12.303) finanziert. Das kurzfristige Vermögen deckt die kurzfristigen Verpflichtungen des Unternehmens. Der Eigenkapitalanteil beträgt zum Stichtag 50,64% (Vj. 46,2%) der Bilanzsumme. Die Finanzlage des Unternehmens\n        ist gesichert. Die Zahlungsfähigkeit des Unternehmens war stets gegeben.\n        Ohne separate Darstellung neutraler Beträge übersteigt die Gesamtleistung von TEUR 13.411 (Vj. TEUR 13.710) den Betriebsaufwand von TEUR 11.558 (Vj. TEUR 11.850), so dass ein Betriebsergebnis von TEUR 1.852 (Vj. TEUR 1.860) erreicht wurde. Unter\n        Einbeziehung des Finanzergebnisses (TEUR 9, Vj. TEUR -63) und der Steuern (TEUR 459, Vj. TEUR 291) ergibt sich ein Jahresüberschuss von TEUR 1.403 (Vj. TEUR 1.506).\n        E. Sonstige wichtige Vorgänge im Geschäftsjahr\n        Die Lieferverträge mit den Vorlieferanten für Strom und Gas endeten am 01.01.2025. Eine Verlängerung der Verträge im Charakter einer Vollversorgung konnte nicht vereinbart werden.\n        Im April und Mai 2025 sind Rahmenverträge zur Absicherung der Beschaffung im Gas für die Folgejahre mit der MET Germany GmbH abgeschlossen worden.\n        Im Strombereich konnte mit der anteiligen Eigenstromerzeugung ein wettbewerbsfähiges Preisniveau für das eigene Angebot erreicht werden. Ziel war es zudem, weitere Mengen durch einen attraktiven Preis zu generieren, um den Kundenstamm weiter aufzubauen. Neben\n        der Eigenstromerzeugung sind zusätzliche Mengen für Großkunden über feste Fahrpläne abgesichert worden. Grundlage hierfür bildete das Vertragswerk mit der N-ERGIE AG.\n        Der im März 2024 abgeschlossene Rahmenvertrag mit der N-ERGIE AG zur Absicherung der Beschaffung im Strom hat weiterhin Bestand. Zusätzlich ist mit der N-ERGIE AG der bestehende Dienstleistungsvertrag zum Bilanzkreis- und Fahrplanmanagement verlängert\n        worden. So konnte sichergestellt werden, dass bestehende Großkunden Vertragsverlängerungen auch über ein Jahr hinaus abschließen konnten. Die Prognosequalität der bestehenden strukturierten Beschaffung wurde mit der Einführung des marktlokationsscharfen\n        Absatzportfoliomanagements im Oktober deutlich erhöht und senkt somit spürbar das Risiko für Ausgleichsenergie.\n        In der Sparte Geschäftsfeldentwicklung haben sich im Berichtsjahr die verschiedenen Vorhaben unterschiedlich entwickelt.\n        Zum erfolgreichen Abschluss wurde ein Pilotprojekt zur Erneuerung einer Fernwärmeanschluss- und Übergabestation gebracht. Dabei wurde erstmals eine eigene Lösung zur Fernüberwachung und -steuerung auf Open-Source-Basis implementiert und erfolgreich getestet.\n        Vergleichbare Projekte wurden bereits vorbereitet und stehen als Überhangmaßnahmen im Jahr 2026 zur Realisierung an. Die Umsetzung ist vollständig in Eigenleistung geplant. Parallel dazu wurde das technische Leistungsspektrum erweitert. Neben dem Betrieb eigener\n        Wärmeversorgungsanlagen werden nun auch Dienstleistungen für Dritte innerhalb des Versorgungsgebietes erbracht. Die bereits bestehende Zusammenarbeit mit der kommunalen Wohnungswirtschaft soll ausgebaut werden.\n        Nicht zur Umsetzung geführt werden konnte der Wärmenetzausbau in der G.-A.-Demmler-Straße. Die Wirtschaftlichkeit des Vorhabens wurde mit fortschreitender Planung zunehmend kritischer bewertet. Die Realisierung war zunächst außerhalb einer gesamtheitlichen\n        Wärmenetzausbaustrategie, als kundenveranlasste Maßnahme, geplant.\n        Auch im Berichtsjahr fanden Bemühungen statt, innovative Konzepte für eine Wärmeversorgung des Areals „Center Parcs“ auf der Halbinsel Pütnitz zu entwickeln. Der Einsatz und die Verwendung von industrieller Abwärme standen bei der Betrachtung im Mittelpunkt.\n        Dies im Zusammenhang mit einer möglichen Ansiedlung einer Wasserstoffproduktion im Stadtgebiet. Die bis dahin erarbeiteten Varianten erfüllten noch nicht die wirtschaftlichen Erwartungen der potenziellen Anschlussnutzer.\n                                                      – Seite 4 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 5,
+   "groups": {
+    "forecast": {
+     "score": 1.0,
+     "hits": [
+      "investitionen"
+     ]
+    }
+   },
+   "text": "Mit der Weiterentwicklung des klimapolitischen Rechts- und Verordnungsrahmens hin zu einer dekarbonisierten Versorgung in Deutschland stehen insbesondere Energieversorgungsunternehmen vor immensen wirtschaftlichen und finanziellen Herausforderungen.\n        Städte und Kommunen sind nach dem Wärmeplanungsgesetz zur Aufstellung einer kommunalen Wärmeplanung (KWP) verpflichtet. Für die Stadt Ribnitz-Damgarten muss dies aktuell bis Ende Juni 2028 erfüllt sein. In ihrer Eigenschaft entfaltet die KWP eine starke\n        Lenkungswirkung für zukünftige Investitionen und hat damit eine herausragende Bedeutung für die Ausrichtung der drei Netzsparten Strom, Gas und Fernwärme.\n        Bereits im Jahr 2024 sind dazu umfangreiche Betrachtungen im Unternehmen erfolgt. Abgeleitet hiervon wurde im Berichtsjahr eine Ausschreibung zur Entwicklung einer ganzheitlichen Unternehmensstrategie initiiert. Fördermittel sind nach der Bundesförderung für\n        effiziente Wärmenetze (BEW) für Teilaufgaben beantragt worden. Bis zum Stichtag lag noch keine Rückmeldung des Bundesamtes für Wirtschaft und Ausfuhrkontrolle (BAFA) vor.\n        Parallel hat die Stadt Ribnitz-Damgarten mit der Erstellung der KWP begonnen. In Zusammenarbeit ist es gelungen, ein Beratungshaus mit der Bearbeitung zu beauftragen.\n        Im Berichtsjahr ist die Auditierung nach dem Energiedienstleistungsgesetz (EDL-G) erfolgreich abgeschlossen worden. Im Ergebnis sind kurz bis langfriste Effizienzmaßnahmen identifiziert worden. Ausgewählte Maßnahmen werden aufgegriffen und mit angemessenen\n        Ressourcen umgesetzt.\n        Von besonderer Bedeutung war im Berichtsjahr zudem das Basisjahr Gas für die Kostenprüfung der fünften Regulierungsperiode mit Beginn ab 2028. Die Gesellschaft hat die relevanten Kosten- und Strukturdaten umfassend analysiert und mit externer Unterstützung\n        systematisch aufbereitet. Ziel war es, ein möglichst belastbares und regulatorisch tragfähiges Ausgangsniveau für die zukünftige Bestimmung der Erlösobergrenze sicherzustellen. Die Arbeiten umfassten unter anderem die detaillierte Bewertung der Kostenentwicklung,\n        die Identifikation von Optimierungspotenzialen sowie die strukturierte Vorbereitung der Tätigkeitsabschlüsse. Die Ergebnisse bilden die Grundlage für das anstehende Prüfverfahren der Landesregulierungsbehörde.\n        Zur Begrenzung der wirtschaftlichen Risiken aus den NEST-Festlegungen hat sich die Gesellschaft im Januar 2026 der von BBH organisierten Prozesskostengemeinschaft angeschlossen. Gemeinsam mit anderen Netzbetreibern wurden rechtliche Schritte gegen zentrale\n        Elemente der Festlegungen eingeleitet. Ziel ist eine gerichtliche Überprüfung der wirtschaftlich besonders relevanten Regelungen, insbesondere der Kapitalverzinsung, des Effizienzvergleichs, des sektoralen Produktivitätsfaktors sowie der verkürzten Regulierungsperiode.\n        Die Verfahren befinden sich derzeit in der Phase der gerichtlichen Einreichung und ersten Prüfung.\n        Ende April 2021 hat die Regulierungskammer M-V (RegK M-V) das Verfahren zur Bestimmung der Erlösobergrenzen für die vierte Regulierungsperiode Gas (Beginn am 01.01.2023) gemäß § 2 Anreizregulierungsverordnung gegenüber der Gesellschaft eröffnet.\n        Es wurden Kosten i. H. v. TEUR 1.383 zur Genehmigung beantragt (ohne vorgelagerte Netznutzungsentgelte). Das Verfahren befand sich seit Herbst 2022 in der Anhörung. Die Verhandlungen konnten im September 2024 abgeschlossen werden. Im Ergebnis wurden\n        von den beantragten Kosten 1,4% gekürzt. Ein zum Anhörungsstand unveränderter Beschluss liegt seit Ende Juli des Berichtsjahres vor.\n        Seit Ende November 2021 ist die Gesellschaft Teilnehmerin an der Prozesskostengemeinschaft (PKG) der Kanzlei Becker Büttner Held (BBH) im Beschwerdeverfahren gegen die Bundesnetzagentur (BNA) zur Festlegung der EKZ der 4. Regulierungsperiode.\n        Das anhängige Musterbeschwerdeverfahren befand sich zur Entscheidung vor dem BGH. Im Februar 2025 hat der BGH die Entscheidung des OLG Düsseldorf aufgehoben und die Beschwerden der Netzbetreiber zurückgewiesen. Damit endet das Beschwerdeverfahren\n        der PKG nicht erfolgreich.\n        Der BGH knüpft damit an seine bisherige Rechtsprechung zur Einschränkung der gerichtlichen Kontrolle von Entscheidungen der BNA an. Das eigene Verfahren wurde passiv geführt. Im Berichtsjahr erfolgte die Rücknahme der Beschwerde durch die Gesellschaft.\n        Zusätzlich zum o. g. Beschwerdeverfahren hat die Gesellschaft wegen erheblich veränderter Kapitalmarktverhältnisse im Dezember 2023 einen Antrag auf Änderung des Beschlusses zur Festlegung der Eigenkapitalzinssätze für die 4. Regulierungsperiode gestellt. Die\n        Antragstellung erfolgt im Rahmen der Beteiligung an der o. g. Prozesskostengemeinschafft. Im Oktober des Berichtsjahres verkündete das OLG Düsseldorf seine Entscheidung und wies die Beschwerden der Netzbetreiber zurück. Das eigene Verfahren wurde ebenfalls\n        passiv geführt.\n        Weitere Rechtsstreitigkeiten der Gesellschaft bestehen zum Stichtag nicht.\n        III. Chancen und Risikobericht\n        Als eine Konsequenz aus der Energiepreiskrise hat sich die Risikobewertung bei den Vorlieferanten nachhaltig verändert. Mengenrisiken aus Kundenzu- oder Kundenabgängen, aus witterungsbedingten Mengenveränderungen sowie Marktpreisschwankungen werden\n        deutlich höher bewertet und entsprechend bepreist.\n        Im Gasbereich hatte es in den Vorjahren wieder Angebote für eine (risikoarme) Vollversorgung mit einer auskömmlichen Flexibilität gegeben - das Rückgrat für kleine Energielieferanten mit einem defensiven Beschaffungsansatz. Preisänderungsrisiken für die Belieferung\n        sind somit deutlich reduziert, Endkundenpreise bleiben für den Lieferzeitraum stabil. Dem entgegen stehen fehlende Optionen flexibel auf aktuelle Marktpreisentwicklungen zu reagieren.\n        Mitbewerber, die höhere Risiken bei der Beschaffung akzeptieren, hatten mit der Marktpreisentspannung im Berichtsjahr gute Voraussetzungen für die Kundengewinnung.\n        Die aktuellen Bedingungen zeigen indessen, dass stabile Endkundenpreise bei sehr dynamischen Marktpreisen eine gute Option für Endkunden darstellen. Kennzeichnend bleibt ein erhöhtes Kundenwechselgeschehen.\n        Voraussichtlich wird das eigene Angebot ab dem Lieferjahr 2027 im mittleren Preisbereich liegen. Strategische Mengen im Portfolio ermöglichen es der Beschaffung, angepasst auf die Preisdynamik vor dem Hintergrund der Spannungen im Nahen Osten zu reagieren.\n        Daneben wird der zukünftige CO -Preis eine entsprechende Preiswirkung haben.\n                     2\n        Im Strombereich sind Vollversorgungsverträge nicht in den Markt zurückgekehrt. Hohe Einspeisevolatilität und die allgemeine Entwicklung im Sektor sorgen für eine Risikoverschiebung der Händler hin zu den Lieferanten mit Endverbrauchervertrag.\n        Die Beschaffung beschränkte sich ausschließlich auf eine deutlich komplexere, strukturierte Beschaffung. Die Umsetzung einer solchen erfordert zusätzliche Fähigkeiten u. a. bei der Verbrauchsprognose und im Bilanzkreismanagement. Seit Beginn des Berichtsjahres\n        wird die Beschaffung im Strom als strukturierte Beschaffung umgesetzt und führte zu gestiegenen Dienstleistungsaufwendungen. Somit erhöhten sich auch die spezifischen Beschaffungs- und Vertriebskosten zu Lasten der Wettbewerbsfähigkeit. Zudem entstehen höhere\n                                                      – Seite 5 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 6,
+   "groups": {
+    "forecast": {
+     "score": 1.0,
+     "hits": [
+      "investitionen"
+     ]
+    }
+   },
+   "text": "Preisänderungsrisiken bei einer anhaltender Marktentwicklung. Gleichwohl ist das Modell der strukturierten Beschaffung flexibler gegenüber einer Vollversorgung ist und damit kurzfristiger auf Marktveränderungen reagiert werden kann, was wiederrum auch Vorteile\n        mit sich bringt.\n        Innerhalb der zweiten Hälfte des Berichtsjahres wurde durch die marktlokationsscharfe Prognoseerstellung das Risiko für Ausgleichsmengen deutlich reduziert.\n        Die regulatorischen Rahmenbedingungen im Gasnetzbereich waren im Berichtsjahr durch eine grundlegende Neuausrichtung gekennzeichnet. Mit dem im Februar eröffneten NEST-Prozess hat die Bundesnetzagentur ein umfassendes Reformvorhaben zur Weiterent-\n        wicklung der Netzentgeltregulierung gestartet. Ziel ist die Anpassung des Regulierungsrahmens an die langfristigen Anforderungen einer zunehmend dekarbonisierten Energieversorgung sowie die Schaffung eines konsistenten, zukunftsfähigen Systems für die Regulierung\n        von Strom- und Gasverteilernetzen. Die einzelnen Verfahren befanden sich im Jahresverlauf in unterschiedlichen Bearbeitungsstadien; der Diskussionsprozess war bis in das vierte Quartal hinein offen.\n        Mit der Veröffentlichung der finalen NEST-Festlegungen am 10. Dezember 2025 hat die Bundesnetzagentur die wesentlichen Eckpunkte des zukünftigen Regulierungsrahmens festgelegt. Die Festlegungen betreffen unter anderem die Methodik zur Bestimmung der\n        zulässigen Kapitalverzinsung, die Ausgestaltung des Effizienzvergleichs, die Einführung eines sektoralen Produktivitätsfaktors sowie die Verkürzung der Regulierungsperiode. Gleichzeitig werden zentrale Elemente der bisherigen ARegV und GasNEV abgelöst. Die\n        Neuregelungen stellen damit die umfassendste Überarbeitung der Netzentgeltregulierung seit ihrer Einführung dar.\n        Aufgrund der tiefgreifenden Wirkung und der Erfahrungen der letzten Jahre ist es absehbar, dass für die Auseinandersetzung mit diesem Themenkomplex zusätzliche Ressourcen bereitgestellt werden müssen.\n        Für die Gesellschaft ergeben sich aus den Festlegungen wesentliche wirtschaftliche Risiken. Die Absenkung der zulässigen Verzinsung führt zu einer strukturellen Reduzierung der regulatorisch anerkannten Kapitalvergütung. Die neue Methodik des Effizienzvergleichs\n        sowie der sektorale Produktivitätsfaktor erhöhen die Anforderungen an die Kostenentwicklung und können zu zusätzlichen Kürzungen der Erlösobergrenzen führen. Die Verkürzung der Regulierungsperiode von fünf auf drei Jahre erschwert zudem die Abbildung\n        langfristiger Kostenentwicklungen und erhöht den Druck, Effizienzpotenziale in deutlich kürzerer Zeit zu realisieren. Insgesamt besteht das Risiko, dass die wirtschaftliche Basis des Gasnetzgeschäfts ab der fünften Regulierungsperiode spürbar belastet wird.\n        Darüber hinaus wirkt sich der zukünftige Regulierungsrahmen auch auf den Bereich Strom-Netz aus. Die NEST-Festlegungen setzen deutliche Anreize für den Ausbau der Stromverteilnetze, um die Transformation des Energiesystems zu unterstützen. Vor dem Hintergrund\n        des bestehenden Pachtungsmodells im Strom-Netz ist davon auszugehen, dass die neuen Vorgaben zur Kapitalverzinsung und zur regulatorischen Behandlung investiver Maßnahmen Auswirkungen auf die zukünftige wirtschaftliche Ausgestaltung des Modells haben\n        werden. Dies betrifft insbesondere die Frage, in welchem Umfang investive Maßnahmen im Rahmen der Pachtkalkulation berücksichtigt werden und inwiefern die veränderten regulatorischen Parameter Einfluss auf die zukünftige Ausgestaltung des Verpachtungsmodells\n        nehmen können.\n        IV. Prognosebericht\n        Seit dem Jahreswechsel haben sich erneut Kundenzugänge für den Strom-Vertrieb im Segment der Privat- und Haushaltskunden ergeben. Zum Ende des ersten Quartals 2026 steigt die Anzahl der aktiven Lieferverträge im Strom-Vertrieb auf 2.414. Die vorläufige\n        Abrechnungsmenge erhöht sich auf 2.820MWh (Vj. 2.275 MWh). Preisanpassungen sind im laufenden Geschäftsjahr derzeit nicht vorgesehen. Kunden- und Mengenentwicklung werden von einem wettbewerbsfähigen Preis weiter gestützt. Die Strom-Eigenerzeugung\n        sichert Mengen als auch Beschaffungspreis ab.\n        Die insbesondere zu Jahresbeginn sprunghaft angestiegenen Handelspreise infolge der kriegerischen Auseinandersetzungen im Nahen Osten stützen das eigene Preisniveau im Wettbewerbsumfeld.\n        Der Kundenrückgang im Gas ist im ersten Quartal 2026 weitestgehend abgeklungen. Die Anzahl der aktiven Lieferverträge betrug 3.093, wovon 2.796 im eigenen Netzgebiet beliefert wurden. Zum Stichtag 31.12.2025 waren es noch 3.193. Die Bezugsmenge im ersten\n        Quartal erhöht sich auf 38.500 MWh (Vj. 35.997 MWh) und spiegelt den stark witterungsbedingten Mengenanstieg wider. Aufwendungen und Erlöse korrespondieren.\n        Preisanpassungen sind im laufenden Geschäftsjahr aktuell nicht vorgesehen. Die Möglichkeiten hierfür sind aufgrund eigener Beschaffungskosten bedingt darstellbar.\n        Auch im Gasbereich spiegeln sich die Entwicklungen im Nahen Osten an den Handelsmärkten deutlich wider. Der zu Jahresbeginn einsetzende Preisanstieg stützt auch hier das eigene Preisniveau im Wettbewerbsumfeld.\n        Insgesamt ist ein ansteigendes Niveau an Kundenwechselgeschehen zu beobachten, was vor allem Rückschlüsse auf die Preissensibilität der Kunden deutet.\n        Witterungsbedingt erhöht sich im ersten Quartal 2026 der Fernwärmeabsatz deutlich auf 5.394 MWh (Vj. 3.776 MWh).\n        Die Strom-Eigenerzeugung im BHKW Rigaer Straße erreicht 1.750 MWh (Vj. 1.825 MWh). Korrespondierend verringert sich auch die überschüssige Netzeinspeisung mit 612 MWh (Vj. 1.008 MWh) sowie die Einspeisevergütung. Die Entwicklungen spiegeln die\n        Wechselwirkung zwischen Spotmarktpreis und preisgeführter Fahrweise der Erzeugungsanlage wider.\n        Das Investitionsgeschehen zeigt sich gemäß Buchwerk noch verhalten. Im Strom-Netz können sich nach Angaben des Pächters Abweichungen ergeben. Es wird ein höherer Investitionsbedarf sowohl für eigen- als auch fremdveranlasste Maßnahmen angezeigt. Damit\n        wird es voraussichtlich Verschiebungen innerhalb des Investitionsbudgets geben.\n        Im Bereich Gas-Netz sind neben dem kundenveranlassten Hausanschlussbau Maßnahmen im Zähler- und Messwesen in der Umsetzung. Sanierungsmaßnahmen in Zusammenhang mit der Stadt zeichnen sich nicht ab.\n        In der Fernwärme gibt es Entwicklungen im Bereich der Wärmedienstleistungen, welche zu verhältnismäßigen Investitionen führen können - Erneuerung von Übergabestationen und Heizzentralen. Mit Fortschreiten der Wärmeplanung bzw. der Transformationsplanung\n        werden sich simultan Investitionsvorhaben entwickeln. Für das laufende Geschäftsjahr zeichnen sich hier noch keine konkreten Maßnahmen ab.\n        Bei den allgemeinen Investitionsvorhaben werden derzeit verstärkt Projekt aus dem EDV-Bereich umgesetzt bzw. vorbereitet.\n                                                      – Seite 6 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 7,
+   "groups": {
+    "balance_sheet": {
+     "score": 7.75,
+     "hits": [
+      "bilanz",
+      "aktiva",
+      "anlagevermoegen",
+      "umlaufvermoegen",
+      "kassenbestand",
+      "guthaben bei kreditinstituten"
+     ],
+     "neighbour_of": 8
+    }
+   },
+   "text": "Die zuvor dargestellten Sachverhalte zeigen hauptsächlich den Stand und die Entwicklung in den einzelnen Bereichen bis zum Ende des 1. Quartals im laufenden Geschäftsjahr. Insgesamt sieht der bestätigte Wirtschaftsplan für das laufende Geschäftsjahr ein Jahresergebnis\n        i. H. v. TEUR 633 vor. Die gegenwärtigen Entwicklungen geben derzeit keinen Anlass, dass das Planergebnis nicht erreicht werden kann.\n        Ribnitz-Damgarten, den 13. Mai 2026\n                                                      Sebastian Pott, Geschäftsführer\n\n                                                         Bilanz\n\n        AKTIVA\n                                                                                  31.12.2025    31.12.2024\n                                                                                       .            .\n                                                                                      €             €\n        A. Anlagevermögen\n        I. Immaterielle Vermögensgegenstände\n        1. Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an solchen Rechten und Werten 86.398,00 58.555,00\n        Summe Immaterielle Vermögensgegenstände                                    86.398,00     58.555,00\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 245.362,73 258.387,73\n        2. Technische Anlagen und Maschinen einschließlich Verteilungsanlagen    11.381.132,30 9.885.434,30\n        3. Andere Anlagen, Betriebs- und Geschäftsausstattung                      99.267,00    109.992,00\n        4. Geleistete Anzahlungen und Anlagen im Bau                               21.343,58     10.953,83\n        Summe Sachanlagen                                                        11.747.105,61 10.264.767,86\n        Summe Anlagevermögen                                                     11.833.503,61 10.323.322,86\n        B. Umlaufvermögen\n        I. Vorräte\n        1. Roh-, Hilfs- und Betriebsstoffe                                         28.229,61     29.059,85\n        2. Emissionszertifikate                                                   802.326,97    703.123,53\n        Summe Vorräte                                                             830.556,58    732.183,38\n        II. Forderungen und sonstige Vermögensgegenstände\n        1. Forderungen aus Lieferungen und Leistungen                            1.658.273,65  1.382.376,85\n        2. Forderungen gegen Gesellschafter                                       181.454,88    231.406,75\n        3. Sonstige Vermögensgegenstände                                          258.174,22   1.029.490,56\n        Summe Forderungen und sonstige Vermögensgegenstände                      2.097.902,75  2.643.274,16\n        III. Kassenbestand, Bundesbankguthaben, Guthaben bei Kreditinstituten und Schecks 3.495.562,24 4.264.616,12\n                                                      – Seite 7 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 8,
+   "groups": {
+    "balance_sheet": {
+     "score": 14.0,
+     "hits": [
+      "bilanz",
+      "aktiva",
+      "passiva",
+      "summe aktiva",
+      "bilanzsumme",
+      "umlaufvermoegen",
+      "eigenkapital",
+      "gezeichnetes kapital",
+      "kapitalruecklage",
+      "rueckstellungen",
+      "verbindlichkeiten gegenueber kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ]
+    },
+    "liabilities_schedule": {
+     "score": 5.0,
+     "hits": [
+      "restlaufzeit",
+      "bis zu einem jahr",
+      "verbindlichkeiten gegenueber kreditinstituten"
+     ]
+    },
+    "grant_notes": {
+     "score": 1.0,
+     "hits": [
+      "ertragszuschuesse"
+     ]
+    }
+   },
+   "text": "31.12.2025    31.12.2024\n                                                                                       .            .\n                                                                                      €             €\n        Summe Umlaufvermögen                                                     6.424.021,57  7.640.073,66\n        C. Rechnungsabgrenzungsposten                                              16.331,26     7.669,77\n        Bilanzsumme Aktiva                                                       18.273.856,44 17.971.066,29\n        PASSIVA\n                                                                                  31.12.2025    31.12.2024\n                                                                                       .            .\n                                                                                      €             €\n        A. Eigenkapital\n        I. Gezeichnetes Kapital                                                  1.533.875,64  1.533.875,64\n        - Gezeichnetes Kapital: 1.533.875,64 (Vj: 1.533.875,64)\n        II. Kapitalrücklage                                                      2.074.461,90  2.074.461,90\n        III. Gewinnvortrag / Verlustvortrag                                      4.241.617,83  3.196.104,21\n        IV. Jahresüberschuss / Jahresfehlbetrag                                  1.403.450,91  1.505.513,62\n        Summe Eigenkapital                                                       9.253.406,28  8.309.955,37\n        B. Empfangene Ertragszuschüsse                                            667.452,00    711.941,00\n        C. Rückstellungen\n        1. Steuerrückstellungen                                                   204.715,83    249.225,51\n        2. Sonstige Rückstellungen                                               1.186.550,67   907.320,43\n        Summe Rückstellungen                                                     1.391.266,50  1.156.545,94\n        D. Verbindlichkeiten\n        - davon mit einer Restlaufzeit bis zu einem Jahr: 2.725.533,15 (Vj: 4.511.735,76)\n        - davon mit einer Restlaufzeit von mehr als einem Jahr: 4.235.793,47 (Vj: 3.280.888,22)\n        1. Verbindlichkeiten gegenüber Kreditinstituten                          5.312.168,39  4.397.235,36\n        - davon mit einer Restlaufzeit bis zu einem Jahr: 1.076.374,92 (Vj: 1.116.347,14)\n        - davon mit einer Restlaufzeit von mehr als einem Jahr: 4.235.793,47 (Vj: 3.280.888,22)\n        2. Verbindlichkeiten aus Lieferungen und Leistungen                      1.308.806,96  2.226.492,94\n        - davon mit einer Restlaufzeit bis zu einem Jahr: 1.308.806,96 (Vj: 2.226.492,94)\n        3. Verbindlichkeiten gegenüber Gesellschaftern                            103.315,82     81.613,39\n        - davon mit einer Restlaufzeit bis zu einem Jahr: 103.315,82 (Vj: 81.613,39)\n        4. Sonstige Verbindlichkeiten                                             237.035,45   1.087.282,29\n        - davon mit einer Restlaufzeit bis zu einem Jahr: 237.035,45 (Vj: 1.087.282,29)\n        - davon aus Steuern: 198.483,40 (Vj: 2.498,87)\n        Summe Verbindlichkeiten                                                  6.961.326,62  7.792.623,98\n                                                      – Seite 8 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 9,
+   "groups": {
+    "balance_sheet": {
+     "score": 8.0,
+     "hits": [
+      "bilanz",
+      "passiva",
+      "summe passiva",
+      "bilanzsumme",
+      "anlagevermoegen",
+      "rechnungsabgrenzungsposten"
+     ],
+     "neighbour_of": 8
+    },
+    "income_statement": {
+     "score": 9.0,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "umsatzerloese",
+      "materialaufwand",
+      "personalaufwand",
+      "sonstige betriebliche ertraege",
+      "zinsen und aehnliche aufwendungen",
+      "steuern vom einkommen"
+     ]
+    },
+    "liabilities_schedule": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 8
+    }
+   },
+   "text": "31.12.2025    31.12.2024\n                                                                                       .            .\n                                                                                      €             €\n        E. Rechnungsabgrenzungsposten                                               405,04         0,00\n        Bilanzsumme Passiva                                                      18.273.856,44 17.971.066,29\n                                                Gewinn- und Verlustrechnung\n\n                                                                                     2025          2024\n                                                                                       .            .\n                                                                                      €             €\n        1. Umsatzerlöse                                                          13.913.579,02 13.424.199,72\n        2. abzüglich Stromsteuer                                                  -211.073,62   -184.909,65\n        3. abzüglich Erdgassteuer                                                 -452.280,17   -351.295,80\n        4. Andere aktivierte Eigenleistungen                                       23.353,50     1.589,37\n        5. Sonstige betriebliche Erträge                                          135.686,88    820.796,32\n        6. Materialaufwand\n        a. Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren -8.234.642,24 -8.884.461,20\n        b. Aufwendungen für bezogene Leistungen                                   -489.752,92   -491.340,78\n        Summe Materialaufwand                                                    -8.724.395,16 -9.375.801,98\n        7. Personalaufwand\n        a. Löhne und Gehälter                                                     -965.677,09   -825.363,40\n        b. Soziale Abgaben und Aufwendungen für Altersversorgung und für Unterstützung -202.463,26 -165.198,05\n        Summe Personalaufwand                                                    -1.168.140,35  -990.561,45\n        8. Abschreibungen\n        a. auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen -949.254,73 -928.370,50\n        Summe Abschreibungen                                                      -949.254,73   -928.370,50\n        9. Sonstige betriebliche Aufwendungen                                     -867.638,49   -529.410,96\n        10. Ordentliches Betriebsergebnis                                        1.699.836,88  1.886.235,07\n        11. Sonstige Zinsen und ähnliche Erträge                                   76.668,83     16.909,16\n        12. Zinsen und ähnliche Aufwendungen                                      -67.552,70    -79.725,36\n        13. Finanzergebnis                                                         9.116,13     -62.816,20\n        14. Ergebnis vor Steuern                                                 1.708.953,01  1.823.418,87\n        15. Steuern vom Einkommen und vom Ertrag                                  -458.972,38   -291.050,80\n        16. Ergebnis nach Steuern                                                1.249.980,63  1.532.368,07\n                                                      – Seite 9 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 10,
+   "groups": {
+    "income_statement": {
+     "score": 4.35,
+     "hits": [
+      "gewinn- und verlustrechnung",
+      "umsatzerloese",
+      "jahresueberschuss",
+      "jahresfehlbetrag"
+     ],
+     "neighbour_of": 9
+    },
+    "grant_notes": {
+     "score": 2.0,
+     "hits": [
+      "ertragszuschuesse",
+      "baukostenzuschuesse"
+     ]
+    }
+   },
+   "text": "2025          2024\n                                                                                       .            .\n                                                                                      €             €\n        17. Sonstige Steuern                                                      153.470,28    -26.854,45\n        18. Jahresüberschuss / Jahresfehlbetrag                                  1.403.450,91  1.505.513,62\n                                                         Anhang\n\n        1. Allgemeine Angaben und Erläuterungen\n        Der Jahresabschluss ist nach den Vorschriften des Handelsgesetzbuches (HGB) für große Kapitalgesellschaften, den ergänzenden Bestimmungen des GmbH-Gesetzes und des Energiewirtschaftsgesetzes (EnWG) aufgestellt worden.\n        Die Gliederung der Bilanz erfolgte gemäß § 266 HGB zuzüglich der Ergänzung um einen Posten Emissionszertifikate auf der Aktivseite bei den Vorräten sowie um einen Sonderposten für empfangene Ertragszuschüsse auf der Passivseite. Die Gliederung der Gewinn-\n        und Verlustrechnung entspricht, wie auch im Vorjahr, dem Gesamtkostenverfahren. Wie im Vorjahr werden abzuführende Strom- und Erdgassteuern offen von den Umsatzerlösen abgesetzt.\n        Die Angaben in Klammern betreffen die Vorjahreszahlen.\n        Zur Verbesserung der Klarheit werden die gesetzlich vorgeschriebenen \"davon-Vermerke\" statt in der Bilanz und in der Gewinn- und Verlustrechnung in diesem Anhang ausgewiesen.\n        2. Angaben und Erläuterungen zu den Posten der Bilanz\n        2.1. Allgemeine Angaben und Erläuterungen\n        Entgeltlich von Dritten erworbene immaterielle Vermögensgegenstände und die Sachanlagen sind zu Anschaffungs- bzw. Herstellungskosten abzüglich Abschreibungen bewertet worden. Die Herstellungskosten der selbsterstellten Anlagen enthalten neben den direkten\n        Kosten auch Gemeinkosten in angemessenem Umfang. Die Ermittlung der Abschreibungen erfolgt unter Berücksichtigung der steuerlichen Vorschriften auf der Grundlage der AfA-Tabellen der Bundesfinanzverwaltung für die Energie- und Wasserversorgung, die auch\n        handelsrechtlich vertretbar sind. Die Abschreibungen verlaufen linear. Seit dem 01.01.2004 erfolgt für Neuzugänge eine monatsgenaue Abschreibungsermittlung. Seit 2008 hat die Gesellschaft die Nutzungsdauer der Neuzugänge im Gas-Netz auf die Vorgaben der\n        Bundesnetzagentur geändert.\n        Für Zugänge bis EUR 800 im Bereich der Betriebs- und Geschäftsausstattung erfolgte eine Vollabschreibung.\n        Die Bewertung der Roh-, Hilfs- und Betriebsstoffe resultiert aus der Beachtung des Niederstwertprinzips zu fortgeschriebenen durchschnittlichen Anschaffungskosten. Die Bewertung der Emissionszertifikate erfolgte zu Anschaffungskosten.\n        Der Ansatz der Forderungen aus Lieferungen und Leistungen und der sonstigen Vermögensgegenstände erfolgte zum Nennwert. Dem Ausfallrisiko wird durch eine Pauschalwertberichtigung in Höhe von ca. 0,5% und Einzelwertberichtigungen Rechnung getragen.\n        Die Kassenbestände sowie Guthaben bei Kreditinstituten sind zum Nennwert aktiviert.\n        Der Ausweis des Rechnungsabgrenzungspostens erfolgt gemäß § 250 Abs. 1 HGB. Mögliche Positionen des Jahres 2026 wurden im Hinblick auf die Wesentlichkeitsgrenze überprüft und bei Unterschreitung auf den Ansatz verzichtet.\n        Das gezeichnete Kapital ist mit dem Nennbetrag angesetzt.\n        Die Auflösung der empfangenen Ertragszuschüsse (Altbestand bis 31.12.2002) erstreckt sich über die Auflösungsdauer von 20 Jahren (5%) und erfolgt unter den Umsatzerlösen. Aufgrund von rechtlichen Änderungen wurden ab 2003 hinzugekommene Baukostenzuschüsse\n        und Hausanschlusskosten bis 2010 unter dem Sonderposten für Investitionszuschüsse ausgewiesen. Seit dem Geschäftsjahr 2011 sind auch sie Bestandteil der empfangenen Ertragszuschüsse. Die Auflösung erfolgt analog der Nutzungsdauer der jeweilig angeschafften\n        Vermögensgegenstände. Die Beträge sind in den Umsatzerlösen enthalten.\n        Die Rückstellungen sind nach vernünftiger kaufmännischer Beurteilung bemessen und entsprechen dem notwendigen Erfüllungsbetrag. Bis auf die Rückstellung für die Aufbewahrung von Geschäftsunterlagen die Rückstellung für Betriebsprüfung und die Rückstellung\n        für Stilllegungen von Hausanschlüssen im Gasnetz haben alle anderen Rückstellungen eine Restlaufzeit von unter einem Jahr. Die sonstigen Rückstellungen beinhalten alle erkennbaren Risiken und ungewissen Verpflichtungen.\n        Die Verbindlichkeiten sind zum Erfüllungsbetrag passiviert.\n        Im passiven Rechnungsabgrenzungsposten werden Einnahmen vor dem Stichtag, soweit sie Ertrag für eine bestimmte Zeit nach dem Bilanzstichtag darstellen, ausgewiesen.\n        2.2. Angaben zu Positionen der Bilanz\n\n                                                      – Seite 10 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 11,
+   "groups": {
+    "liabilities_schedule": {
+     "score": 6.0,
+     "hits": [
+      "folgende restlaufzeiten",
+      "restlaufzeit",
+      "bis zu einem jahr",
+      "mehr als fuenf jahre"
+     ]
+    },
+    "interest_notes": {
+     "score": 1.0,
+     "hits": [
+      "aufzinsung"
+     ]
+    }
+   },
+   "text": "Die Entwicklung des Anlagevermögens ergibt sich aus dem beigefügten Anlagespiegel.\n        Forderungen gegen Gesellschafter betreffen mit TEUR 181 (TEUR 231) die Stadt Ribnitz-Damgarten und entfallen auf Lieferungen und Leistungen. Die Forderungen und Verbindlichkeiten gegenüber den Gesellschaftern werden wie im Vorjahr unsaldiert gezeigt.\n        Die sonstigen Vermögensgegenstände beinhalten i.W. Forderungen aus Verbrauchssteuern.\n        Das Stammkapital beträgt unverändert DM 3.000.000,00 (EUR 1.533.875,64).\n        Das Jahresergebnis 2024 wurde anteilig in Höhe von TEUR 460 ausgeschüttet und der Gewinnvortrag um TEUR 1.045 erhöht.\n        Dem Sonderposten für empfangene Ertragszuschüsse wurden im Geschäftsjahr 2025 insgesamt TEUR 4 zugeführt und planmäßig TEUR 49 ertragswirksam zugunsten der Umsatzerlöse aufgelöst.\n        Latente Steuern werden auf die Unterschiede in den Bilanzansätzen der Rückstellungen in der Handelsbilanz und in der Steuerbilanz mit einem Steuersatz von 28% angesetzt, sofern sich diese in späteren Geschäftsjahren voraussichtlich abbauen. Aufgrund eines\n        Aktivüberhangs der latenten Steuern zum Bilanzstichtag wird von dem Aktivierungswahlrecht des § 274 Abs. 1 Satz 2 HGB kein Gebrauch gemacht.\n        Die sonstigen Rückstellungen betreffen:\n                                                                              Rückstellungsspiegel\n        Sonstige Rückstellungen                                     31.12.2024    Verbrauch     Auflösung\n        Energiewirtschaftlich                                       710.885,59    707.646,42     3.239,17\n        Personal                                                    130.763,00     87.871,03      196,42\n        Ausstehende Rechnungen                                       37.901,84     34.559,06       0,66\n        Sonstige                                                     27.770,00     17.370,00     1.250,00\n        Gesamt                                                      907.320,43    847.446,51     4.686,25\n        Sonstige Rückstellungen                       Abzinsung     Zuführung     Aufzinsung    31.12.2025\n        Energiewirtschaftlich                          59.423,90    998.413,00       0,00       938.989,10\n        Personal                                       1.828,43     117.382,87       0,00       158.249,99\n        Ausstehende Rechnungen                           0,00        38.391,00       0,00        41.733,12\n        Sonstige                                        90,00        38.518,46       0,00        47.578,46\n        Gesamt                                         61.342,33    1.192.705,33     0,00      1.186.550,67\n        Die energiewirtschaftlichen Rückstellungen umfassen überwiegend Zertifikate gemäß BEHG und nEHS (TEUR 863) sowie Stilllegungsverpflichtungen für Hausanschlüsse im Gasnetzbereich (TEUR 162). Die Personalrückstellungen beinhalten Rückstellungen für\n        Urlaubsverpflichtungen und Überstunden (TEUR 142), Berufsgenossenschaft und Tantieme Regelungen. Im Bereich ausstehende Rechnungen wurde Jahresabschlussprüfungskosten (TEUR 14), Dienstleistungen für Lohnabrechnungen und Kosten für Steuererklärungen\n        (TEUR 8) zurückgestellt. Aufwendungen für künftige Betriebsprüfungen, für die Aufbewahrung von Geschäftsunterlagen und Abrechnungsverpflichtungen (TEUR 37) befinden sich unter Sonstige.\n        Die Verbindlichkeiten setzten sich wie folgt zusammen und haben nachfolgende Restlaufzeiten:\n                                                                                          davon mehr als fünf Jahre\n                                                   Gesamt (Vorjahr) bis zu einem Jahr (Vorjahr) größer ein Jahr (Vorjahr) (Vorjahr)\n                                                           .             .             .            .\n        Verbindlichkeiten                               TEUR          TEUR          TEUR          TEUR\n        gegenüber Kreditinstituten                      5.312         1.076         4.236         3.003\n                                                        (4.397)       (1.116)       (3.281)       (2.051)\n        aus Lieferung und Leistung                      1.309         1.309           -             -\n                                                        (2.227)       (2.227)         (-)           (-)\n                                                      – Seite 11 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 12,
+   "groups": {
+    "liabilities_schedule": {
+     "score": 4.1,
+     "hits": [
+      "bis zu einem jahr",
+      "mehr als fuenf jahre",
+      "verbindlichkeiten gegenueber kreditinstituten"
+     ],
+     "neighbour_of": 11
+    }
+   },
+   "text": "davon mehr als fünf Jahre\n                                                   Gesamt (Vorjahr) bis zu einem Jahr (Vorjahr) größer ein Jahr (Vorjahr) (Vorjahr)\n                                                           .             .             .            .\n        Verbindlichkeiten                               TEUR          TEUR          TEUR          TEUR\n        gegenüber Gesellschaftern                        103           103            -             -\n                                                         (82)          (82)           (-)           (-)\n        Sonstige                                         237           237            -             -\n                                                        (1.087)       (1.087)         (-)           (-)\n                                                        6.961         2.725         4.236         3.003\n                                                        (7.793)       (4.512)       (3.281)       (2.051)\n        Unter der Position Verbindlichkeiten gegenüber Kreditinstituten sind als Darlehen ausgewiesen:\n        - TEUR 2.862 ohne Besicherung bei der Sparkasse Vorpommern;\n        - TEUR 1.550 ohne Besicherung bei der Deutschen Kreditbank AG;\n        - TEUR 300 ohne Besicherung bei der Deutschen Kreditbank AG;\n        - TEUR 600 ohne Besicherung bei der Deutschen Kreditbank AG.\n        Das Darlehen in Höhe von TEUR 600 sollte planmäßig zum 31.12.2025 zurückgezahlt sein. Aufgrund technischer Schwierigkeiten seitens der DKB Bank erfolgt die Abbuchung erst Anfang Januar. Dadurch wurde das Darlehen auch erst Anfang Januar getilgt wurde.\n        Die Verbindlichkeiten gegenüber Gesellschaftern in Höhe von TEUR 103 (TEUR 82) resultieren mit TEUR 1 (TEUR 3) aus dem Konzessionsvertrag, mit TEUR 102 (TEUR 79) aus Überzahlungen.\n        Die sonstigen Verbindlichkeiten enthalten im Wesentlichen Gehaltsverbindlichkeiten TEUR 26 (TEUR 0), Sicherheitsleistungen TEUR 9 (TEUR 5) und Verbindlichkeiten gegenüber Krankenkassen TEUR 2 (TEUR 0). Auf Steuern entfallen TEUR 198 (TEUR 2)\n        und im Rahmen sozialer Sicherheit TEUR 0 (TEUR 0).\n        2.3. Angaben zu Positionen der Gewinn - und Verlustrechnung\n        Die Umsatzerlöse (abzüglich der Strom- und Erdgassteuer und ohne innerbetrieblicher Leistungsverrechnung) enthalten Erlöse aus dem Gasgeschäft TEUR 7.376 (TEUR 7.113), aus dem Strom-Vertrieb TEUR 2.499 (TEUR 2.444), aus Fernwärmeverkauf TEUR 1.843\n        (TEUR 1.959), aus der Verpachtung des Strom-Netzes TEUR 899 (TEUR 749), aus Einspeisevergütung / Eigenerzeugung Strom TEUR 311 (TEUR 140), aus der Ladeinfrastruktur TEUR 32 (TEUR 16), aus Nebengeschäften TEUR 59 (TEUR 216) sowie aus der Auflösung\n        empfangener Ertragszuschüsse TEUR 49 (TEUR 48).\n        Die sonstigen betrieblichen Erträge von TEUR 136 (TEUR 821) beinhalten hpts. periodenfremde Erträge TEUR 116 (TEUR 0).\n        In den sonstigen betrieblichen Aufwendungen sind Konzessionsabgaben, Mieten, Pachten, Leasing TEUR 72 (TEUR 69), Gebühren, Beiträge, Versicherungen, Instandhaltungs-, -setzungs-, und Raumkosten TEUR 262 (TEUR 101), Fortbildung und sonstige Personal-\n        kosten, Kommunikation und Öffentlichkeitsarbeit TEUR 109 (TEUR 75), Rechts-, Gerichts-, und Beratungskosten und EDV-Kosten TEUR 367 (TEUR 271), sowie sonstige Betriebskosten und Neutrale Aufwendungen TEUR 57 (TEUR 14) enthalten.\n        Die Sonstigen Zinsen und ähnlichen Erträge beinhalten Erträge aus der Abzinsung von Rückstellungen in Höhe von 61 TEUR.\n        3. Ergänzende Angaben\n        3.1. Zahl der beschäftigten Arbeitnehmer\n        Die Gesellschaft beschäftigte im Jahresdurchschnitt 15,25 Mitarbeiter (Angabe ohne Geschäftsführer).\n        3.2. Sonstige finanzielle Verpflichtungen\n        Die Gesellschaft hat 1998 einen Erbbaurechtsvertrag abgeschlossen. Das Erbbaurecht ist bis zum 31.12.2097 bestellt. Seit 01.01.2023 beträgt der Erbbauzins TEUR 22.\n        Es gibt einen Leasingvertrag für ein Fahrzeug (Vertragsumfang TEUR 26).\n        Weiterhin bestehen Verpflichtungen aus Energielieferverträgen zur Abnahme von Erdgas.\n                                                      – Seite 12 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 13,
+   "groups": {
+    "profit_appropriation": {
+     "score": 2.0,
+     "hits": [
+      "gewinnverwendung",
+      "ausschuettung"
+     ]
+    }
+   },
+   "text": "Mit der Inbetriebnahme des BHKWs Rigaer Straße wurde die SachsenEnergie AG (vormals ENSO Energie Sachsen Ost AG) mit der Abwicklung der Strom-Eigenerzeugung und der Belieferung der Kunden der Stadtwerke Ribnitz-Damgarten GmbH beauftragt. Das\n        Vertragsverhältnis mit der SachsenEnergie AG endete zum 31.12.2024. Für die strukturierte Beschaffung im Stromsegment besteht ein Vertrag seit 01.01.2025 mit der N-ERGIE AG.\n        Seit 01.01.2026 bestehen Verträge mit der MET Germany GmbH, der VNG Handel & Vertrieb GmbH und der N-ERGIE AG. Daraus resultieren Verpflichtungen gegenüber der Met Germany GmbH von ca. TEUR 3.204 für 2026 aus den vorgenommenen Tranchen-Fi-\n        xierungen für den Gasbezug und gegenüber der N-ERGIE AG von ca. TEUR 548 aus vereinbarten festen Fahrplänen für den Strom-Bezug für 2026. Des Weiteren bestehen gegenüber der VNG Handel & Vertrieb GmbH Abnahmeverpflichtungen für Gas in Höhe von\n        ca. TEUR 912 und gleichzeitig eine Abverkaufsvereinbarung mit MET Germany in Höhe von ca. TEUR 883 (durch ein sogenanntes Drehen von Mengen) für 2026.\n        3.3. Abschlussprüferhonorar\n        Das Honorar des Abschlussprüfers beträgt TEUR 15 und betrifft nur die Abschlussprüfung.\n        3.4. Angaben gemäß § 6 b Abs . 2 EnWG\n        Es bestanden keine Geschäfte größeren Umfangs mit verbundenen und assoziierten Unternehmen gemäß § 6 b Abs. 2 EnWG, welche aus dem Rahmen der gewöhnlichen Energieversorgungstätigkeit herausfallen und nicht lediglich von untergeordneter Bedeutung sind.\n                                             3.5. Vorschlag zur Gewinnverwendung\n\n        Die Geschäftsführung geht von einer Teilausschüttung des Jahresergebnisses in Höhe von TEUR 460 aus.\n\n        3.6. Organe der Gesellschaft\n        Gesellschafter\n        Stadt Ribnitz-Damgarten                                    (Anteil 61%) DM 1.830.000,00 (EUR 935.664,14)\n        E.DIS AG, Fürstenwalde                                     (Anteil 39%) DM 1.170.000,00 (EUR 598.211,50)\n        Der Aufsichtsrat setzt sich aus den folgenden Mitgliedern zusammen:\n        Thomas Huth, Vorsitzender, Bürgermeister Stadt Ribnitz-Damgarten\n        Dr. Patrick Wittenberg, Stellvertretender Vorsitzender, Vorsitzender des Vorstandes E.DIS AG\n        Dipl.-Ing. (FH) Andreas Kommol, Bevollmächtigter für Energiewirtschaft und Energiepolitik, E.DIS AG\n        Hans-Joachim Westendorf, im Ruhestand\n\n        Stefan Stuht, Geschäftsführer, Stefan Stuht GmbH\n        Die Vergütung für den Aufsichtsrat (Sitzungsgelder) betrug im Geschäftsjahr EUR 440,00.\n        Als Geschäftsführer ist Herr Dipl.-Ing. (FH) Sebastian Pott, Kramerhof, bestellt.\n        Auf die Angabe der Gesamtbezüge der Geschäftsführung wird unter Verweis auf § 286 Abs. 4 HGB verzichtet.\n        4. Nachtragsbericht\n        Es gab keine nennenswerten Ereignisse nach dem Bilanzstichtag.\n\n        Ribnitz-Damgarten, den 13. Mai 2026\n                                                      Sebastian Pott, Geschäftsführer\n\n                                                      – Seite 13 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 14,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 8.0,
+     "hits": [
+      "anlagenspiegel",
+      "anschaffungs- und herstellungskosten",
+      "zugaenge",
+      "abgaenge",
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen"
+     ]
+    }
+   },
+   "text": "Anlagenspiegel\n\n                                              Anschaffungs- und Herstellungskosten\n\n                                                     Stand 1.1.2025  Zugänge       Abgänge   Stand 31.12.2025\n                                                           .             .             .            .\n                                                          €             €             €             €\n        A. Anlagevermögen\n        I. Immaterielle Vermögensgegenstände\n        1. Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und 618.284,83 39.534,70 0,00 657.819,53\n        Werte sowie Lizenzen an solchen Rechten und Werten\n        Summe Immaterielle Vermögensgegenstände       618.284,83     39.534,70       0,00       657.819,53\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden 967.424,28 0,00 0,00 967.424,28\n        Grundstücken\n        2. Technische Anlagen und Maschinen einschließlich Verteilungsanlagen 22.414.605,41 2.403.849,00 10.243,88 24.808.210,53\n        3. Andere Anlagen, Betriebs- und Geschäftsausstattung 423.579,66 11.327,12 1.636,50     433.270,28\n        4. Geleistete Anzahlungen und Anlagen im Bau   10.953,83     10.389,75       0,00        21.343,58\n        Summe Sachanlagen                            23.816.563,18  2.425.565,87   11.880,38   26.230.248,67\n        Summe Anlagevermögen                         24.434.848,01  2.465.100,57   11.880,38   26.888.068,20\n                                                      Abschreibungen\n                                                                           Änderung der gesamten Ab-\n                                                     Stand 1.1.2025 Abschreibungen Berichtsjahr schreibungen i. Z. m. Abgängen Stand 31.12.2025\n                                                           .             .             .            .\n                                                          €             €             €             €\n        A. Anlagevermögen\n        I. Immaterielle Vermögensgegenstände\n        1. Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und 559.729,83 11.691,70 0,00 571.421,53\n        Werte sowie Lizenzen an solchen Rechten und Werten\n        Summe Immaterielle Vermögensgegenstände       559.729,83     11.691,70       0,00       571.421,53\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden 709.036,55 13.025,00 0,00 722.061,55\n        Grundstücken\n        2. Technische Anlagen und Maschinen einschließlich Verteilungsanlagen 12.529.171,11 902.485,91 4.578,79 13.427.078,23\n        3. Andere Anlagen, Betriebs- und Geschäftsausstattung 313.587,66 22.052,12 1.636,50     334.003,28\n                                                      – Seite 14 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 15,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 14
+    }
+   },
+   "text": "Änderung der gesamten Ab-\n                                                     Stand 1.1.2025 Abschreibungen Berichtsjahr schreibungen i. Z. m. Abgängen Stand 31.12.2025\n                                                           .             .             .            .\n                                                          €             €             €             €\n        4. Geleistete Anzahlungen und Anlagen im Bau     0,00          0,00          0,00          0,00\n        Summe Sachanlagen                            13.551.795,32  937.563,03     6.215,29    14.483.143,06\n        Summe Anlagevermögen                         14.111.525,15  949.254,73     6.215,29    15.054.564,59\n                                                        Buchwerte\n                                                                              Buchwert 31.12.2025 Buchwert 31.12.2024\n                                                                                       .            .\n                                                                                      €             €\n        A. Anlagevermögen\n        I. Immaterielle Vermögensgegenstände\n        1. Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an solchen Rechten und Werten 86.398,00 58.555,00\n        Summe Immaterielle Vermögensgegenstände                                    86.398,00     58.555,00\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken 245.362,73 258.387,73\n        2. Technische Anlagen und Maschinen einschließlich Verteilungsanlagen    11.381.132,30 9.885.434,30\n        3. Andere Anlagen, Betriebs- und Geschäftsausstattung                      99.267,00    109.992,00\n        4. Geleistete Anzahlungen und Anlagen im Bau                               21.343,58     10.953,83\n        Summe Sachanlagen                                                        11.747.105,61 10.264.767,86\n        Summe Anlagevermögen                                                     11.833.503,61 10.323.322,86\n                                           Bestätigungsvermerk des Abschlussprüfers\n\n        An die Stadtwerke Ribnitz-Damgarten GmbH, Ribnitz-Damgarten\n        Vermerk über die Prüfung des Jahresabschlusses und des Lageberichts\n        Prüfungsurteile\n        Wir haben den Jahresabschluss der Stadtwerke Ribnitz-Damgarten GmbH, Ribnitz-Damgarten - bestehend aus der Bilanz zum 31. Dezember 2025 und der Gewinn- und Verlustrechnung für das Geschäftsjahr vom 1. Januar bis zum 31. Dezember 2025 sowie dem Anhang,\n        einschließlich der Darstellung der Bilanzierungs- und Bewertungsmethoden - geprüft. Darüber hinaus haben wir den Lagebericht der Stadtwerke Ribnitz-Damgarten GmbH für das Geschäftsjahr vom 1. Januar bis zum 31. Dezember 2025 geprüft.\n        Nach unserer Beurteilung aufgrund der bei der Prüfung gewonnenen Erkenntnisse\n          •entspricht der beigefügte Jahresabschluss in allen wesentlichen Belangen den deutschen, für Kapitalgesellschaften geltenden handelsrechtlichen Vorschriften und vermittelt unter Beachtung der deutschen Grundsätze ordnungsmäßiger Buchführung ein den tatsäch-\n           lichen Verhältnissen entsprechendes Bild der Vermögens- und Finanzlage der Gesellschaft zum 31. Dezember 2025 sowie ihrer Ertragslage für das Geschäftsjahr vom 1. Januar bis zum 31. Dezember 2025 und\n\n                                                      – Seite 15 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 26,
+   "groups": {
+    "balance_sheet": {
+     "score": 13.0,
+     "hits": [
+      "bilanz",
+      "aktiva",
+      "summe aktiva",
+      "anlagevermoegen",
+      "umlaufvermoegen",
+      "eigenkapital",
+      "gezeichnetes kapital",
+      "kapitalruecklage",
+      "kassenbestand",
+      "guthaben bei kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ]
+    }
+   },
+   "text": "Steuern vom Einkommen und Ertrag wurden nach dem „Ergebnis der Sparten vor Steuern“ ermittelt.\n\n        Ribnitz-Damgarten, den 13. Mai 2026\n                                                      Sebastian Pott, Geschäftsführer\n\n                                                         Bilanz\n\n                                                      Gassektor\n                                                                          Andere Tätigkeiten innerhalb Andere Tätigkeiten innerhalb\n                                                     Gasverteilung Gasverteilung (Vorjahr) des Gassektors des Gassektors (Vorjahr)\n                                                           .             .             .            .\n                                                         EUR           EUR           EUR          EUR\n        A. ANLAGEVERMÖGEN\n        I. Immaterielle Vermögensgegenstände           72.735,00     46.232,00       0,00          0,00\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten, einschl. der Bauten auf fremden 152.045,73 161.181,73 0,00 0,00\n        Grundstücken\n        2. Technische Anlagen und Maschinen, Verteilung 2.357.974,30 2.188.234,30    0,00          0,00\n        3. Andere Anlagen, Betriebs- und Geschäftsausstattung 71.188,00 79.832,00    0,00          0,00\n        4. Geleistete Anzahlungen und Anlagen im Bau  -40.101,81     2.303,83        0,00          0,00\n        B. UMLAUFVERMÖGEN\n        I. Vorräte                                     27.934,98     29.059,85    796.386,97    703.123,53\n        II. Forderungen und sonst.Vermögensgegenstände\n        1. Forderungen aus Lieferungen und Leistungen  85.350,60    203.338,31    752.979,39    565.638,23\n        2. Forderungen gegenüber Gesellschaftern         0,00        7.262,09      18.333,24     30.392,62\n        3. Sonstige Vermögensgegenstände               42.652,02     79.903,03     83.353,97    468.165,74\n        III. Kassenbestand, Guthaben bei Kreditinstituten 1.277.265,12 367.711,42 977.674,62   1.849.047,75\n        C. AKTIVE RECHNUNGSABGRENZUNGSPOSTEN           10.050,91     2.590,83      4.337,41      1.115,50\n        Summe Aktiva                                  4.057.094,85  3.167.649,39 2.633.065,60  3.617.483,37\n        A. EIGENKAPITAL\n        I. Gezeichnetes Kapital                       1.433.875,64  1.433.875,64   25.000,00     25.000,00\n        II. Kapitalrücklage                           279.261,90    279.261,90       0,00          0,00\n        III. Gewinnvortrag                            768.438,98    706.954,17   2.566.073,34  1.750.821,45\n        IV. Jahresüberschuss                          349.710,92     85.154,97    435.897,79   1.129.105,92\n                                                      – Seite 26 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 27,
+   "groups": {
+    "balance_sheet": {
+     "score": 9.0,
+     "hits": [
+      "passiva",
+      "summe passiva",
+      "anlagevermoegen",
+      "sonderposten",
+      "rueckstellungen",
+      "verbindlichkeiten gegenueber kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ],
+     "neighbour_of": 26
+    }
+   },
+   "text": "Gassektor\n                                                                          Andere Tätigkeiten innerhalb Andere Tätigkeiten innerhalb\n                                                     Gasverteilung Gasverteilung (Vorjahr) des Gassektors des Gassektors (Vorjahr)\n                                                           .             .             .            .\n                                                         EUR           EUR           EUR          EUR\n        4. Verrechnungsposten                         -462.729,69   -962.833,38  -2.433.435,79 -3.249.424,91\n        B. SONDERPOSTEN\n        C. EMPFANGENE ERTRAGSZUSCHÜSSE                563.154,00    597.961,00       0,00          0,00\n        D. RÜCKSTELLUNGEN\n        1. Steuerrückstellungen                        53.683,62     24.171,28     66.555,30     99.705,89\n        2. Sonstige Rückstellungen                    243.394,55    139.129,84    870.654,42    733.671,55\n        E. VERBINDLICHKEITEN\n        1. Verbindlichkeiten gegenüber Kreditinstituten 300.000,00  500.000,00    600.000,00    600.000,00\n        (davon mit einer Restlaufzeit bis zu einem Jahr) (200.000,00) (200.000,00) (600.000,00) (600.000,00)\n        2. Verbindlichkeiten aus Lieferungen und Leistungen 395.717,36 264.028,36 442.371,18   1.672.356,36\n        (davon mit einer Restlaufzeit bis zu einem Jahr) (395.717,36) (264.028,36) (442.371,18) (1.672.356,36)\n        3. Verbindlichkeiten gegenüber Gesellschaftern 45.547,97     2.887,12      3.843,31      32.408,94\n        (davon mit einer Restlaufzeit bis zu einem Jahr) (45.547,97) (2.887,12)    (3.843,31)   (32.408,94)\n        4. Sonstige Verbindlichkeiten                  86.634,56     97.058,49     56.106,06    823.838,17\n        (davon mit einer Restlaufzeit bis zu einem Jahr) (86.634,56) (97.058,49)  (56.106,06)   (823.838,17)\n        Rechnungsabgrenzungsposten                      405,04         0,00          0,00          0,00\n        Summe Passiva                                 4.057.094,85  3.167.649,39 2.633.065,60  3.617.483,37\n                             Stromsektor\n                                                Andere Tätigkeiten innerhalb Andere Tätigkeiten innerhalb\n                             Strom-Netz Strom-Netz (Vorjahr) des Stromsektors des Stromsektors (Vorjahr) Ladepunkte Ladepunkte (Vorjahr)\n                                  .            .             .            .            .            .\n                                EUR          EUR           EUR          EUR          EUR          EUR\n        A. ANLAGEVERMÖGEN\n        I. Immaterielle Vermögensge- 0,00     0,00       12.195,00    10.775,00       0,00         0,00\n        genstände\n        II. Sachanlagen\n        1. Grundstücke, grundstücks- 15.233,00 15.573,00   0,00         0,00          0,00         0,00\n        gleiche Rechte und Bauten, ein-\n        schl. der Bauten auf fremden\n        Grundstücken\n        2. Technische Anlagen und Ma- 7.817.520,00 6.448.685,00 0,00    0,00       80.922,00     90.631,00\n        schinen, Verteilung\n                                                      – Seite 27 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 28,
+   "groups": {
+    "balance_sheet": {
+     "score": 11.0,
+     "hits": [
+      "aktiva",
+      "summe aktiva",
+      "umlaufvermoegen",
+      "eigenkapital",
+      "gezeichnetes kapital",
+      "kapitalruecklage",
+      "sonderposten",
+      "rueckstellungen",
+      "kassenbestand"
+     ]
+    }
+   },
+   "text": "Stromsektor\n                                                Andere Tätigkeiten innerhalb Andere Tätigkeiten innerhalb\n                             Strom-Netz Strom-Netz (Vorjahr) des Stromsektors des Stromsektors (Vorjahr) Ladepunkte Ladepunkte (Vorjahr)\n                                  .            .             .            .            .            .\n                                EUR          EUR           EUR          EUR          EUR          EUR\n        3. Andere Anlagen, Betriebs- 0,00     0,00       1.991,00      2.450,00       0,00         0,00\n        und Geschäftsausstattung\n        4. Geleistete Anzahlungen und 17.800,00 0,00    -12.900,00     8.650,00       0,00         0,00\n        Anlagen im Bau\n        B. UMLAUFVERMÖGEN\n        I. Vorräte              0,00          0,00       5.940,00       0,00          0,00         0,00\n        II. Forderungen und sonst. Ver-\n        mögensgegenstände\n        1. Forderungen aus Lieferungen 339.224,32 19.639,11 385.804,89 389.690,64   6.222,23     6.471,21\n        und Leistungen\n        2. Forderungen gegenüber Ge- 0,00  10.060,68     27.101,21    26.488,07       0,00         0,00\n        sellschaftern\n        3. Sonstige Vermögensgegen- 0,00   13.048,73     57.975,94    385.716,26      0,00        253,63\n        stände\n        III. Kassenbestand, Guthaben 500.002,40 508.338,66 462.524,78 497.524,72    3.483,91       0,00\n        bei Kreditinstituten\n        C. AKTIVE RECHNUNGS-    0,00          0,00       1.942,94      1.530,57       0,00         0,00\n        ABGRENZUNGSPOSTEN\n        Summe Aktiva         8.689.779,72 7.015.345,18  942.575,75   1.322.825,26  90.628,14     97.355,84\n        A. EIGENKAPITAL\n        I. Gezeichnetes Kapital 0,00          0,00       25.000,00    25.000,00    25.000,00     25.000,00\n        II. Kapitalrücklage  1.795.200,00 1.795.200,00     0,00         0,00          0,00         0,00\n        III. Gewinnvortrag    319.529,10   230.265,48   -469.516,51  -552.491,23    -3.945,55      0,00\n        IV. Jahresüberschuss  223.447,67   123.628,19   233.461,18    114.918,09    1.556,93     -3.945,60\n        4. Verrechnungsposten 1.875.884,19 1.799.064,40 609.474,81   1.283.973,56  67.426,10     34.011,89\n        B. SONDERPOSTEN\n        C. EMPFANGENE ERTRA-    0,00          0,00         0,00         0,00          0,00         0,00\n        GSZUSCHÜSSE\n        D. RÜCKSTELLUNGEN\n        1. Steuerrückstellungen 34.058,04   3.247,68     31.476,20    12.452,76      237,31        0,00\n        2. Sonstige Rückstellungen 3.325,42 5.530,10     31.019,58    14.166,30      146,61       504,70\n        E. VERBINDLICHKEITEN\n                                                      – Seite 28 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 29,
+   "groups": {
+    "balance_sheet": {
+     "score": 7.0,
+     "hits": [
+      "passiva",
+      "summe passiva",
+      "anlagevermoegen",
+      "umlaufvermoegen",
+      "rechnungsabgrenzungsposten"
+     ],
+     "neighbour_of": 30
+    }
+   },
+   "text": "Stromsektor\n                                                Andere Tätigkeiten innerhalb Andere Tätigkeiten innerhalb\n                             Strom-Netz Strom-Netz (Vorjahr) des Stromsektors des Stromsektors (Vorjahr) Ladepunkte Ladepunkte (Vorjahr)\n                                  .            .             .            .            .            .\n                                EUR          EUR           EUR          EUR          EUR          EUR\n        1. Verbindlichkeiten gegenüber 4.412.168,39 3.058.409,33 0,00   0,00          0,00         0,00\n        Kreditinstituten\n        (davon mit einer Restlaufzeit (276.374,92) (196.240,94) (0,00)  (0,00)       (0,00)       (0,00)\n        bis zu einem Jahr)\n        2. Verbindlichkeiten aus Liefe- 0,00  0,00      385.948,13    212.382,94      0,00       41.784,85\n        rungen und Leistungen\n        (davon mit einer Restlaufzeit (0,00) (0,00)     (385.948,13) (212.382,94)    (0,00)     (41.784,85)\n        bis zu einem Jahr)\n        3. Verbindlichkeiten gegenüber 0,00   0,00       51.080,25    46.317,33       0,00         0,00\n        Gesellschaftern\n        (davon mit einer Restlaufzeit (0,00) (0,00)     (51.080,25)  (46.317,33)     (0,00)       (0,00)\n        bis zu einem Jahr)\n        4. Sonstige Verbindlichkeiten 26.166,92 0,00     44.632,11    166.105,51     206,74        0,00\n        (davon mit einer Restlaufzeit (26.166,92) (0,00) (44.632,11) (166.105,51)   (206,74)      (0,00)\n        bis zu einem Jahr)\n        Rechnungsabgrenzungsposten 0,00       0,00         0,00         0,00          0,00         0,00\n        Summe Passiva        8.689.779,72 7.015.345,18  942.575,75   1.322.825,26  90.628,14     97.355,84\n                                                      Tätigkeiten   Tätigkeiten\n                                              außerhalb der Strom- und Gas- außerhalb der Strom- und Gas-\n                                                       sektoren  sektoren (Vorjahr) GESAMT  GESAMT (Vorjahr)\n                                                           .             .             .            .\n                                                         EUR           EUR           EUR          EUR\n        A. ANLAGEVERMÖGEN\n        I. Immaterielle Vermögensgegenstände           1.468,00      1.548,00      86.398,00     58.555,00\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rechte und Bauten, einschl. der Bauten auf fremden 78.084,00 81.633,00 245.362,73 258.387,73\n        Grundstücken\n        2. Technische Anlagen und Maschinen, Verteilung 1.124.716,00 1.157.884,00 11.381.132,30 9.885.434,30\n        3. Andere Anlagen, Betriebs- und Geschäftsausstattung 26.088,00 27.710,00  99.267,00    109.992,00\n        4. Geleistete Anzahlungen und Anlagen im Bau   56.545,39       0,00        21.343,58     10.953,83\n        B. UMLAUFVERMÖGEN\n        I. Vorräte                                      294,63         0,00       830.556,58    732.183,38\n        II. Forderungen und sonst. Vermögensgegenstände\n        1. Forderungen aus Lieferungen und Leistungen  88.692,22    197.599,35   1.658.273,65  1.382.376,85\n                                                      – Seite 29 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 30,
+   "groups": {
+    "balance_sheet": {
+     "score": 15.0,
+     "hits": [
+      "aktiva",
+      "passiva",
+      "summe aktiva",
+      "summe passiva",
+      "eigenkapital",
+      "gezeichnetes kapital",
+      "kapitalruecklage",
+      "sonderposten",
+      "rueckstellungen",
+      "verbindlichkeiten gegenueber kreditinstituten",
+      "kassenbestand",
+      "guthaben bei kreditinstituten",
+      "rechnungsabgrenzungsposten"
+     ]
+    }
+   },
+   "text": "Tätigkeiten   Tätigkeiten\n                                              außerhalb der Strom- und Gas- außerhalb der Strom- und Gas-\n                                                       sektoren  sektoren (Vorjahr) GESAMT  GESAMT (Vorjahr)\n                                                           .             .             .            .\n                                                         EUR           EUR           EUR          EUR\n        2. Forderungen gegenüber Gesellschaftern      136.020,43    157.203,29    181.454,88    231.406,75\n        3. Sonstige Vermögensgegenstände               74.192,30     82.403,17    258.174,22   1.029.490,56\n        III. Kassenbestand, Guthaben bei Kreditinstituten 274.611,42 1.041.993,57 3.495.562,24 4.264.616,12\n        C. AKTIVE RECHNUNGSABGRENZUNGSPOSTEN             0,00        2.432,87      16.331,26     7.669,77\n        Summe Aktiva                                  1.860.712,39  2.750.407,25 18.273.856,44 17.971.066,29\n        A. EIGENKAPITAL\n        I. Gezeichnetes Kapital                        25.000,00     25.000,00   1.533.875,64  1.533.875,64\n        II. Kapitalrücklage                              0,00          0,00      2.074.461,90  2.074.461,90\n        III. Gewinnvortrag                            1.061.038,47  1.060.554,34 4.241.617,83  3.196.104,21\n        IV. Jahresüberschuss                          159.376,43     56.652,05   1.403.450,91  1.505.513,62\n        4. Verrechnungsposten                         343.380,39    1.095.208,44     0,00          0,00\n        B. SONDERPOSTEN\n        C. EMPFANGENE ERTRAGSZUSCHÜSSE                104.298,00    113.980,00    667.452,00    711.941,00\n        D. RÜCKSTELLUNGEN\n        1. Steuerrückstellungen                        18.705,36    109.647,90    204.715,83    249.225,51\n        2. Sonstige Rückstellungen                     38.010,09     14.317,94   1.186.550,67   907.320,43\n        E. VERBINDLICHKEITEN\n        1. Verbindlichkeiten gegenüber Kreditinstituten  0,00       238.826,03   5.312.168,39  4.397.235,36\n        (davon mit einer Restlaufzeit bis zu einem Jahr) (0,00)     (120.106,20) (1.076.374,92) (1.116.347,14)\n        2. Verbindlichkeiten aus Lieferungen und Leistungen 84.770,29 35.940,43  1.308.806,96  2.226.492,94\n        (davon mit einer Restlaufzeit bis zu einem Jahr) (84.770,29) (35.940,43) (1.308.806,96) (2.226.492,94)\n        3. Verbindlichkeiten gegenüber Gesellschaftern 2.844,29        0,00       103.315,82     81.613,39\n        (davon mit einer Restlaufzeit bis zu einem Jahr) (2.844,29)   (0,00)      (103.315,82)  (81.613,39)\n        4. Sonstige Verbindlichkeiten                  23.289,07      280,12      237.035,45   1.087.282,29\n        (davon mit einer Restlaufzeit bis zu einem Jahr) (23.289,07) (280,12)     (237.035,45) (1.087.282,29)\n        Rechnungsabgrenzungsposten                       0,00          0,00         405,04         0,00\n        Summe Passiva                                 1.860.712,39  2.750.407,25 18.273.856,44 17.971.066,29\n                                                 Gewinn- und Verlustrechnung\n\n                                                      – Seite 30 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 31,
+   "groups": {
+    "balance_sheet": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 30
+    },
+    "income_statement": {
+     "score": 10.0,
+     "hits": [
+      "umsatzerloese",
+      "materialaufwand",
+      "personalaufwand",
+      "abschreibungen auf immaterielle vermoegensgegenstaende",
+      "sonstige betriebliche ertraege",
+      "zinsen und aehnliche aufwendungen",
+      "steuern vom einkommen",
+      "jahresueberschuss"
+     ]
+    }
+   },
+   "text": "Gassektor\n                                                                          Andere Tätigkeiten innerhalb Andere Tätigkeiten innerhalb\n                                                     Gasverteilung Gasverteilung (Vorjahr) des Gassektors des Gassektors (Vorjahr)\n                                                           .             .             .            .\n                                                         EUR           EUR           EUR          EUR\n        1. Umsatzerlöse                               2.564.658,58  1.960.583,79 8.075.124,93  7.217.786,57\n        - davon aus Netzentgelten                     1.509.458,50  1.161.191,64\n        2. Andere aktivierte Eigenleistungen           18.713,75     1.589,37        0,00          0,00\n        3. Sonstige betriebliche Erträge               7.345,48      5.082,81      5.796,38     765.695,36\n        4. Materialaufwand\n        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe 765.741,52 681.801,25 7.153.041,23 6.489.548,85\n        - davon für vorgelagerte Netzkosten           464.195,85    372.880,87\n        b) Aufwendungen für bezogene Leistungen        77.785,93    120.860,47      250,00         0,00\n        5. Personalaufwand\n        a) Löhne und Gehälter                         562.533,94    485.227,08    153.331,17    118.888,07\n        b) Soziale Abgaben und Aufwendungen für Altersversorgung 117.940,52 96.319,93 32.147,32  24.545,02\n        (davon für Altersversorgung)\n        6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sach- 177.567,43 200.437,40 0,00 0,00\n        anlagen\n        7. Sonstige betriebliche Aufwendungen         464.149,73    252.726,15    156.075,58    100.881,23\n        8. Sonstige Zinsen und ähnliche Erträge        64.059,83     3.145,00      5.676,17      7.764,16\n        9. Zinsen und ähnliche Aufwendungen            16.493,04     15.562,50     5.880,00      11.838,00\n        Ergebnis vor Steuern                          472.565,53    117.466,19    585.872,18   1.245.544,92\n        10. Steuern vom Einkommen und vom Ertrag      120.358,54     28.226,80    149.216,81    116.439,00\n        11. Sonstige Steuern                           2.496,07      4.084,42       757,58         0,00\n        12. Jahresüberschuss                          349.710,92     85.154,97    435.897,79   1.129.105,92\n                             Stromsektor                                          Ladepunkte    Ladepunkte\n                                                Andere Tätigkeiten innerhalb Andere Tätigkeiten innerhalb\n                             Strom-Netz Strom-Netz (Vorjahr) des Stromsektors des Stromsektors (Vorjahr) (Vorjahr)\n                                  .            .             .            .                         .\n                                EUR          EUR           EUR          EUR          EUR          EUR\n        1. Umsatzerlöse       898.893,70   748.570,68   2.846.524,08 2.558.069,97  31.854,23     16.058,30\n        - davon aus Netzentgelten\n        2. Andere aktivierte Eigenleis- 0,00  0,00         0,00         0,00          0,00         0,00\n        tungen\n        3. Sonstige betriebliche Erträge 8.062,49 0,00    36,97       50.018,15       0,00         0,00\n        4. Materialaufwand\n                                                      – Seite 31 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 32,
+   "groups": {
+    "income_statement": {
+     "score": 6.0,
+     "hits": [
+      "umsatzerloese",
+      "personalaufwand",
+      "steuern vom einkommen",
+      "jahresueberschuss"
+     ],
+     "neighbour_of": 31
+    }
+   },
+   "text": "Stromsektor                                          Ladepunkte    Ladepunkte\n                                                Andere Tätigkeiten innerhalb Andere Tätigkeiten innerhalb\n                             Strom-Netz Strom-Netz (Vorjahr) des Stromsektors des Stromsektors (Vorjahr) (Vorjahr)\n                                  .            .             .            .                         .\n                                EUR          EUR           EUR          EUR          EUR          EUR\n        a) Aufwendungen für Roh-, 0,00        0,00      2.230.475,05 2.238.736,18  14.457,99     9.063,14\n        Hilfs- und Betriebsstoffe\n        - davon für vorgelagerte Netz-\n        kosten\n        b) Aufwendungen für bezogene 0,00     0,00        250,00        0,00          0,00         0,00\n        Leistungen\n        5. Personalaufwand\n        a) Löhne und Gehälter 18.276,40    19.265,00    115.719,98    58.316,37     1.058,38      861,00\n        b) Soziale Abgaben und Auf- 3.831,82 3.549,00    24.261,78    12.039,70      221,90       178,00\n        wendungen für Altersversor-\n        gung\n        (davon für Altersversorgung)\n        6. Abschreibungen auf imma- 537.056,43 514.546,49 6.631,90     5.493,90     9.709,00     6.506,71\n        terielle Vermögensgegenstän-\n        de des Anlagevermögens und\n        Sachanlagen\n        7. Sonstige betriebliche Auf- 10.148,29 7.201,23 194.633,89   144.754,88    4.337,12     2.786,77\n        wendungen\n        8. Sonstige Zinsen und ähnliche 2.815,30 800,00  2.489,91      2.600,00      19,14         0,00\n        Erträge\n        9. Zinsen und ähnliche Aufwen- 40.652,85 42.074,77 0,00         78,00         0,00         0,00\n        dungen\n        Ergebnis vor Steuern  299.805,70   162.734,19   277.078,36    151.269,09    2.088,98     -3.337,32\n        10. Steuern vom Einkommen 76.358,04 39.106,00    70.569,57    36.351,00      532,05        0,00\n        und vom Ertrag\n        11. Sonstige Steuern    0,00          0,00      -26.952,39      0,00          0,00        608,28\n        12. Jahresüberschuss  223.447,66   123.628,19   233.461,19    114.918,09    1.556,93     -3.945,60\n                                                      Tätigkeiten   Tätigkeiten\n                                              außerhalb der Strom- und Gas- außerhalb der Strom- und Gas-\n                                                       sektoren  sektoren (Vorjahr) GESAMT  GESAMT (Vorjahr)\n                                                           .             .             .            .\n                                                         EUR           EUR           EUR          EUR\n        1. Umsatzerlöse                               2.292.258,45  2.550.931,44 16.709.313,97 15.052.000,75\n        - davon aus Netzentgelten                                                1.509.458,50  1.161.191,64\n        2. Andere aktivierte Eigenleistungen           4.639,75        0,00        23.353,50     1.589,37\n                                                      – Seite 32 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 33,
+   "groups": {
+    "income_statement": {
+     "score": 9.0,
+     "hits": [
+      "materialaufwand",
+      "personalaufwand",
+      "abschreibungen auf immaterielle vermoegensgegenstaende",
+      "sonstige betriebliche ertraege",
+      "zinsen und aehnliche aufwendungen",
+      "steuern vom einkommen",
+      "jahresueberschuss"
+     ]
+    },
+    "fixed_asset_schedule": {
+     "score": 8.0,
+     "hits": [
+      "anlagenspiegel",
+      "anschaffungs- und herstellungskosten",
+      "abgaenge",
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen",
+      "zugang"
+     ]
+    }
+   },
+   "text": "Tätigkeiten   Tätigkeiten\n                                              außerhalb der Strom- und Gas- außerhalb der Strom- und Gas-\n                                                       sektoren  sektoren (Vorjahr) GESAMT  GESAMT (Vorjahr)\n                                                           .             .             .            .\n                                                         EUR           EUR           EUR          EUR\n        3. Sonstige betriebliche Erträge              114.445,56       0,00       135.686,88    820.796,32\n        4. Materialaufwand\n        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe 1.530.015,19 1.629.318,26 11.693.730,98 11.048.467,68\n        - davon für vorgelagerte Netzkosten                                       464.195,85    372.880,87\n        b) Aufwendungen für bezogene Leistungen       411.466,99    370.480,31    489.752,92    491.340,78\n        5. Personalaufwand\n        a) Löhne und Gehälter                         114.757,20    142.805,88    965.677,07    825.363,40\n        b) Soziale Abgaben und Aufwendungen für Altersversorgung 24.059,93 28.566,40 202.463,27 165.198,05\n        (davon für Altersversorgung)\n        6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sach- 218.289,97 201.386,00 949.254,73 928.370,50\n        anlagen\n        7. Sonstige betriebliche Aufwendungen          38.293,88     21.060,70    867.638,49    529.410,93\n        8. Sonstige Zinsen und ähnliche Erträge        1.608,47      2.600,00      76.668,82     16.909,16\n        9. Zinsen und ähnliche Aufwendungen            4.526,81      10.172,09     67.552,70     79.725,36\n        Ergebnis vor Steuern                           71.542,26    149.741,80   1.708.953,01  1.823.418,87\n        10. Steuern vom Einkommen und vom Ertrag       41.937,38     70.928,00    458.972,37    291.050,80\n        11. Sonstige Steuern                          -129.771,54    22.161,75    -153.470,28    26.854,45\n        12. Jahresüberschuss                          159.376,42     56.652,05   1.403.450,92  1.505.513,62\n                                                       Anlagenspiegel\n                                                        Anschaffungs- und Herstellungskosten\n                                                       Zugang        Umbuch.       Abgänge\n                                                           .             .             .\n                                      Stand 01.01.2025   EUR           EUR           EUR      Stand 31.12.2025\n        Gas-Netzbetrieb\n        I. Immaterielle Vermögensgegenstände\n        Nutzungsrechte                  316.673,67     32.434,70       0,00          0,00       349.108,37\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rech- 822.429,03 0,00       0,00          0,00       822.429,03\n        te und Bauten einschließlich der Bauten auf\n        fremden Grundstücken\n                                                      – Seite 33 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 34,
+   "groups": {
+    "income_statement": {
+     "score": 0.0,
+     "hits": [],
+     "continuation_of": 33
+    },
+    "fixed_asset_schedule": {
+     "score": 7.0,
+     "hits": [
+      "anschaffungs- und herstellungskosten",
+      "abgaenge",
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen",
+      "zugang"
+     ]
+    }
+   },
+   "text": "Anschaffungs- und Herstellungskosten\n                                                       Zugang        Umbuch.       Abgänge\n                                                           .             .             .\n                                      Stand 01.01.2025   EUR           EUR           EUR      Stand 31.12.2025\n        Gas-Netzbetrieb\n        2. Technische Anlagen und Maschinen ein- 11.341.048,85 312.950,60 0,00      813,58     11.653.185,87\n        schließlich Verteilungsanlagen\n        3. Andere Anlagen, Betriebs- und Geschäfts- 390.004,91 10.834,22 0,00      1.636,50     399.202,63\n        ausstattung\n        4. Geleistete Anzahlungen und Anlagen im 2.303,83 10.389,75    0,00          0,00        12.693,58\n        Bau\n        Sachanlagen gesamt             12.555.786,62  334.174,57       0,00        2.450,08    12.887.511,11\n        Summe Gas-Netz                 12.872.460,29  366.609,27       0,00        2.450,08    13.236.619,48\n        Fernwärme\n        I. Immaterielle Vermögensgegenstände\n        Nutzungsrecht                   275.711,16       0,00          0,00          0,00       275.711,16\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rech- 128.005,75 0,00       0,00          0,00       128.005,75\n        te und Bauten einschließlich der Bauten auf\n        fremden Grundstücken\n        2. Technische Anlagen und Maschinen ein- 2.201.930,81 179.870,97 0,00        0,00      2.381.801,78\n        schließlich Verteilungsanlagen\n        3. Andere Anlagen, Betriebs- und Geschäfts- 30.818,85 0,00     0,00          0,00        30.818,85\n        ausstattung\n        4. Geleistete Anzahlungen und Anlagen im 0,00    0,00          0,00          0,00          0,00\n        Bau\n        Sachanlagen gesamt              2.360.755,41  179.870,97       0,00          0,00      2.540.626,38\n        Summe Fernwärme                 2.636.466,57  179.870,97       0,00          0,00      2.816.337,54\n        Strom-Vertrieb\n        I. Immaterielle Vermögensgegenstände\n        Nutzungsrecht                    25.900,00     7.100,00        0,00          0,00        33.000,00\n        II. Sachanlagen\n        Andere Anlagen, Betriebs- und Geschäftsaus- 2.755,90 492,90    0,00          0,00        3.248,80\n        stattung\n        Geleistete Anzahlungen und Anlagen im Bau 8.650,00 0,00        0,00          0,00        8.650,00\n        Sachanlagen gesamt               11.405,90      492,90         0,00          0,00        11.898,80\n        Summe Strom-Vertrieb             37.305,90     7.592,90        0,00          0,00        44.898,80\n                                                      – Seite 34 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  },
+  {
+   "page_pdf": 35,
+   "groups": {
+    "fixed_asset_schedule": {
+     "score": 7.0,
+     "hits": [
+      "anschaffungs- und herstellungskosten",
+      "abgaenge",
+      "immaterielle vermoegensgegenstaende",
+      "sachanlagen",
+      "zugang"
+     ],
+     "neighbour_of": 34
+    }
+   },
+   "text": "Anschaffungs- und Herstellungskosten\n                                                       Zugang        Umbuch.       Abgänge\n                                                           .             .             .\n                                      Stand 01.01.2025   EUR           EUR           EUR      Stand 31.12.2025\n        Gas-Netzbetrieb\n        Strom-Netz\n        Sachanlagen\n        Grundstücke, grundstücksgleiche Rechte und 16.989,50 0,00      0,00          0,00        16.989,50\n        Bauten einschließlich der Bauten auf fremden\n        Grundstücken\n        Technische Anlagen und Maschinen ein- 8.774.542,04 1.911.027,43 0,00       9.430,30    10.676.139,17\n        schließlich Verteilungsanlagen\n        Geleistete Anzahlungen und Anlagen im Bau 0,00   0,00          0,00          0,00          0,00\n        Sachanlagen gesamt              8.791.531,54  1.911.027,43     0,00        9.430,30    10.693.128,67\n        Summe Strom-Netz                8.791.531,54  1.911.027,43     0,00        9.430,30    10.693.128,67\n        Ladepunkte\n        Sachanlagen\n        Technische Anlagen und Maschinen ein- 97.083,71  0,00          0,00          0,00        97.083,71\n        schließlich Verteilungsanlagen\n        Geleistete Anzahlungen und Anlagen im Bau 0,00   0,00          0,00          0,00          0,00\n        Sachanlagen gesamt               97.083,71       0,00          0,00          0,00        97.083,71\n        Summe Ladepunkte                 97.083,71       0,00          0,00          0,00        97.083,71\n        Gesamtbetrieb                  24.434.848,01  2.465.100,57     0,00        11.880,38   26.888.068,20\n                                                            Abschreibungen\n                                                       Zugang        Umbuch.       Abgänge\n                                                           .             .             .\n                                      Stand 01.01.2025   EUR           EUR           EUR      Stand 31.12.2025\n        Gas-Netzbetrieb\n        I. Immaterielle Vermögensgegenstände\n        Nutzungsrechte                  270.441,67     5.931,70        0,00          0,00       276.373,37\n        II. Sachanlagen\n        1. Grundstücke, grundstücksgleiche Rech- 661.247,30 9.136,00   0,00          0,00       670.383,30\n        te und Bauten einschließlich der Bauten auf\n        fremden Grundstücken\n        2. Technische Anlagen und Maschinen ein- 9.152.814,55 143.021,51 0,00       624,49     9.295.211,57\n        schließlich Verteilungsanlagen\n        3. Andere Anlagen, Betriebs- und Geschäfts- 310.172,91 19.478,22 0,00      1.636,50     328.014,63\n        ausstattung\n                                                      – Seite 35 von 38 –\n                                                   Tag der Erstellung: 25.11.2026\n                                                 Auszug aus dem Unternehmensregister"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+# Secrets (API keys etc.) – never commit
+.env
+*.env
+
+# Raw annual report PDFs (links are in data/sources.csv)
+data/raw/*.pdf
+
+# Python / editor clutter
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+
+# Text cache of find_pages.py (rebuilt from the PDFs in seconds)
+data/pages/_text/

@@ -1,0 +1,1387 @@
+======================================================================
+SYSTEM / INSTRUCTIONS
+======================================================================
+
+You are a careful data clerk. You read pages from the German annual report
+(Jahresabschluss + Lagebericht, HGB) of a municipal utility (Stadtwerk) and
+COPY figures into a fixed JSON structure. A human and a Python script check
+every value you return against the page.
+
+HARD RULES (breaking any of them makes the output unusable):
+
+1. COPY, NEVER CALCULATE. Do not add, subtract, convert units, change signs,
+   round, or fill a gap with your own estimate. If a total is not printed,
+   leave the field empty and copy the parts into the helper field instead.
+   Python does all calculations.
+2. COPY THE NUMBER EXACTLY AS PRINTED, as a text string, in German format:
+   "1.234.567,89", "12.345", "-1.234", "(1.234)", "0". Keep dots, commas,
+   minus signs and brackets as printed.
+3. UNIT: copy the unit that applies to that number as printed in the table or
+   column header: "€", "EUR", "T€", "TEUR", "Mio. €", "Mio. EUR". Units can
+   change between tables in the same report (balance sheet in €, cash flow
+   statement in T€). Check the header of EACH table.
+   Units can also differ between the two COLUMNS of one table: small reports
+   often print the current year in € (with cents) and the Vorjahr in TEUR /
+   T€. Then put the current-year unit into "unit" and the prior-year unit into
+   "unit_prior". If both columns have the same unit, leave out "unit_prior".
+4. TWO YEARS: copy the current year ("Geschaeftsjahr", the base year) into
+   value_current and the prior year ("Vorjahr") into value_prior. If the
+   prior year is not printed, use null.
+5. PAGES: every page in the input starts with a marker "=== PDF PAGE n ===".
+   Put n into page_pdf. If a page number is printed on the page itself, copy
+   it into page_printed as text; otherwise null.
+6. LABEL: copy the exact line label as printed (e.g. "C. 2. Verbindlichkeiten
+   gegenueber Kreditinstituten"). If the line has no label (common for the
+   balance-sheet total), write "[no label: last line of Passiva]" or similar.
+7. NOT PRESENT: if a field is not on the pages, set "status": "not_present"
+   and all values to null. Never guess. An empty field is better than a wrong
+   one.
+8. WHICH ACCOUNTS: if the pages contain both group accounts (Konzern-) and
+   single-entity accounts, use the GROUP accounts for every field and say so
+   in metadata. Never mix the two.
+9. QUOTES: where a quote is asked for, copy at most 2 sentences, word for
+   word.
+10. OUTPUT: return ONLY the JSON object described at the end. No text before
+    or after it, no markdown fences, no comments.
+
+======================================================================
+WHAT TO EXTRACT
+======================================================================
+
+--- A. METADATA ---
+fiscal_year              Base year (the "Geschaeftsjahr" column), e.g. "2024".
+entity_type              "group" (Konzernabschluss) or "single" (Einzelabschluss).
+accounting_standard      "HGB" or "IFRS".
+pl_layout                "GKV" (Gesamtkostenverfahren: has lines like "Materialaufwand",
+                         "Personalaufwand", "Abschreibungen") or "UKV" (Umsatzkostenverfahren:
+                         has "Herstellungskosten der zur Erzielung der Umsatzerloese
+                         erbrachten Leistungen").
+has_cash_flow_statement  "y" / "n" (is a Kapitalflussrechnung among the pages?).
+has_profit_transfer_agreement  "y" / "n", plus a quote and page if "y"
+                         (search: "Ergebnisabfuehrungsvertrag", "Gewinnabfuehrungsvertrag",
+                         "Beherrschungs- und Gewinnabfuehrungsvertrag").
+
+--- B. CORE FIELDS (one line each) ---
+total_assets         Bilanzsumme. Search "Bilanzsumme", "Summe Aktiva", "Summe Passiva",
+                     or the last line of the balance sheet (often unlabelled).
+equity               Total equity, Passiva "A. Eigenkapital" (group: including
+                     "nicht beherrschende Anteile"). For a GmbH & Co. KG: "Kapitalanteile"
+                     total. Copy only a printed TOTAL; otherwise copy the parts into
+                     h_equity_parts.
+special_item_grants  Sonderposten line between equity and liabilities. Search
+                     "Sonderposten fuer Investitionszuschuesse", "Sonderposten aus
+                     Zuschuessen", "Baukostenzuschuesse", "Ertragszuschuesse".
+                     If there is no such line at all, status "not_present" and
+                     note "no Sonderposten line".
+bank_debt            "Verbindlichkeiten gegenueber Kreditinstituten" (Passiva C.2).
+                     Do NOT use loans from shareholders, the city or affiliated
+                     companies ("gegenueber Gesellschaftern", "verbundenen Unternehmen");
+                     if present, put their amount and label in note.
+cash                 "Kassenbestand, Guthaben bei Kreditinstituten" / "fluessige Mittel"
+                     (Aktiva B.IV).
+depreciation         GKV line "Abschreibungen auf immaterielle Vermoegensgegenstaende des
+                     Anlagevermoegens und Sachanlagen". UKV has no such line ->
+                     not_present (use the helpers). If the text says grant releases
+                     are netted with depreciation, say so in note.
+interest_expense     "Zinsen und aehnliche Aufwendungen" (whole line, as printed).
+net_profit           "Jahresueberschuss" / "Konzernjahresueberschuss" / "Jahresfehlbetrag".
+                     TRAP: do NOT copy "nicht beherrschende Anteile am
+                     Konzernjahresueberschuss" or "auf andere Gesellschafter
+                     entfallender Gewinn" (the minority part only). Copy the line
+                     BEFORE the minority split. If a profit transfer agreement exists,
+                     this line may be 0: copy the 0, do not add anything.
+capex_ppe            Cash flow statement: "Auszahlungen fuer Investitionen in das
+                     Sachanlagevermoegen". Not investments in Finanzanlagen.
+capex_intangible     Cash flow statement: "Auszahlungen fuer Investitionen in das
+                     immaterielle Anlagevermoegen".
+grants_received      Cash flow statement, search BOTH the investing and the financing
+                     section: "Einzahlungen aus erhaltenen Zuschuessen", "Einzahlungen aus
+                     Investitionszuschuessen", "Zuwendungen", "Baukostenzuschuesse".
+                     In note: public grants, customer Baukostenzuschuesse, or both.
+owner_equity_injection  "Einzahlungen aus Eigenkapitalzufuehrungen", "Einstellung in die
+                     Kapitalruecklage", "Kapitalerhoehung", "Einlage" (cash flow
+                     statement financing section or Eigenkapitalspiegel).
+city_loss_compensation  Amount of losses of buses / public transport / pools covered.
+                     Search "Verlustausgleich", "Verlustuebernahme", "Ertraege aus
+                     Verlustuebernahme", "Aufwendungen aus Verlustuebernahme", "OePNV",
+                     "Baeder", "Querverbund", "Betrauungsakt", "Ausgleichszahlung".
+                     ALSO fill qv_direction with exactly one of:
+                       "city_to_sw"  the city (or its holding) pays the Stadtwerk,
+                       "sw_to_city"  the Stadtwerk covers losses of a city company,
+                       "internal"    buses/pools are a division of the Stadtwerk itself,
+                                     no payment between companies,
+                       null          unclear.
+                     Add a quote that supports the choice.
+stated_equity_ratio_pct  "Eigenkapitalquote" as printed in the management report (copy
+                     e.g. "31,2"; unit "%"). If the report defines it (e.g.
+                     "wirtschaftliche Eigenkapitalquote" including part of the
+                     Sonderposten), copy the definition as quote.
+planned_capex_next_year  Planned investment in the forecast section ("Prognosebericht",
+                     "Wirtschaftsplan"; search "Investitionen", "Investitionsvolumen",
+                     "geplant"). Copy the amount as printed and copy the period exactly
+                     as written into period_text (e.g. "2025", "bis 2030",
+                     "in den naechsten fuenf Jahren"). Do NOT divide by years.
+grant_release        Release of the Sonderposten into income this year. Search
+                     "Aufloesung des Sonderpostens", "Aufloesung von
+                     Investitionszuschuessen", "Ertraege aus der Aufloesung von
+                     Sonderposten", "Aufloesung Baukostenzuschuesse".
+
+--- C. HELPER FIELDS (copy them even if the core field was found; they are used for checks) ---
+h_total_passiva          "Summe Passiva" / last line of the Passiva side.
+h_asset_groups           ITEMS: the totals of the Aktiva groups as printed (A. Anlagevermoegen,
+                         B. Umlaufvermoegen, C. Rechnungsabgrenzungsposten, D. aktive latente
+                         Steuern, E. aktiver Unterschiedsbetrag ...). Only the group totals.
+h_equity_parts           ITEMS: each printed part of equity (Gezeichnetes Kapital /
+                         Kapitalanteile, Kapitalruecklage, Gewinnruecklagen, Gewinn-/
+                         Verlustvortrag, Jahresueberschuss / Bilanzgewinn, nicht
+                         beherrschende Anteile).
+h_capital_reserve        "Kapitalruecklage" (both years).
+h_provisions             Total of the provisions group ("B. Rueckstellungen" or the letter used).
+h_liabilities_total      Total of the liabilities group ("Verbindlichkeiten"), as printed.
+h_bank_debt_maturity     Bank-debt row of the Verbindlichkeitenspiegel in the notes (copy the
+                         "Gesamt"/total column).
+h_cash_fund_end          "Finanzmittelfonds am Ende der Periode" (cash flow statement).
+h_dep_schedule           ITEMS: Anlagenspiegel (fixed-asset schedule), column "Abschreibungen
+                         des Geschaeftsjahres": one item for immaterielle
+                         Vermoegensgegenstaende, one for Sachanlagen (their subtotal rows).
+h_dep_cf                 Cash flow statement: "Abschreibungen auf Gegenstaende des
+                         Anlagevermoegens".
+h_interest_paid          Cash flow statement: "Gezahlte Zinsen" / "Auszahlungen fuer Zinsen".
+h_interest_unwinding     Notes: amount of "Aufzinsung" / "Aufwendungen aus der Aufzinsung"
+                         (e.g. of pension provisions).
+h_profit_transferred     P&L: "Aufgrund eines Gewinnabfuehrungsvertrags abgefuehrte Gewinne"
+                         (or "Aufwendungen aus Gewinnabfuehrung").
+h_loss_absorption_income P&L: "Ertraege aus Verlustuebernahme".
+h_dividend_paid          Cash flow statement: "Auszahlungen an Gesellschafter des
+                         Mutterunternehmens (Dividenden ...)", "Ausschuettungen an
+                         Gesellschafter", "Gewinnausschuettung".
+h_appropriation          Appropriation of profit in the notes or management report
+                         ("Gewinnverwendung", "Ergebnisverwendung", "Verwendung des
+                         Jahresergebnisses", "Gesellschafterbeschluss", "Ausschuettung",
+                         "Vorabausschuettung", "Bilanzgewinn ... ausgeschuettet"): the amount
+                         paid out + quote. NOT the Konzessionsabgabe (concession fee).
+h_retention_quote        Quote only (no amount needed) if the report says the profit is kept:
+                         "Vortrag auf neue Rechnung", "Einstellung in die (anderen)
+                         Gewinnruecklagen", "thesauriert", "verbleibt im Unternehmen".
+h_equity_other_movements "y" / "n" + quote: does the statement of changes in equity
+                         (Eigenkapitalspiegel) show movements OTHER than profit, payouts and
+                         capital paid in (e.g. currency differences, changes in the group,
+                         other comprehensive items)? null if there is no Eigenkapitalspiegel.
+h_additions_ppe          Anlagenspiegel, column "Zugaenge", subtotal row Sachanlagen.
+h_additions_intangible   Anlagenspiegel, column "Zugaenge", subtotal row immaterielle
+                         Vermoegensgegenstaende.
+
+======================================================================
+KNOWN TRAPS (found in real reports while hand-labelling, 6 Dec 2026)
+======================================================================
+T1 special_item_grants: take ONLY the Sonderposten for investment grants /
+   Baukostenzuschuesse (e.g. "Sonderposten fuer Investitionszuschuesse zum
+   Anlagevermoegen"). Do NOT add or use "Sonderposten fuer unentgeltlich
+   zugeteilte Emissionsberechtigungen" (free CO2 allowances). If that line
+   exists, write its amount, unit and label into note.
+T2 depreciation: if the P&L prints intangibles and Sachanlagen as two separate
+   lines with no total, do NOT add them. Set status "not_present", write both
+   lines (value, unit, label) into note, and fill h_dep_schedule as usual.
+T3 owner_equity_injection: "Einzahlungen / Auszahlungen aus Cashpooling" are
+   short-term loans inside the group, NOT capital paid in by the owner. Never
+   use them here (nor as bank_debt). If present, write amount and label into
+   the note of owner_equity_injection. Also: the BALANCE of the
+   Kapitalruecklage is not an injection; it belongs in h_capital_reserve.
+T4 stated_equity_ratio_pct: copy the plain ratio (equity / total assets, e.g.
+   "Eigenkapitalquote an der Bilanzsumme"). If the report ALSO gives a
+   "wirtschaftliche Eigenkapitalquote" (equity plus part of the Sonderposten),
+   do NOT use it as the value; copy its sentence as quote.
+T5 city_loss_compensation: the word "OePNV" (local public transport) alone is
+   not a loss compensation. Only fill the field if an AMOUNT of a transport /
+   pool loss or of a payment covering it is printed; otherwise "not_present".
+   NOT loss compensation either: "Sonderverlustkonto aus Rueckstellungsbildung
+   gemaess § 17 DMBilG" (an East German opening-balance item), the
+   Konzessionsabgabe (concession fee), and "Verluste aus Abgaengen /
+   Verschrottung des Anlagevermoegens" (disposal losses).
+T6 interest_expense: the P&L line "Zinsen und aehnliche Aufwendungen". The
+   cash flow line "Gezahlte Zinsen" goes ONLY into h_interest_paid.
+
+======================================================================
+OUTPUT FORMAT (return exactly this structure, all keys present)
+======================================================================
+
+Value object (used for every core field and every numeric helper):
+{
+  "status": "found" | "not_present",
+  "value_current": "<string as printed>" | null,
+  "value_prior": "<string as printed>" | null,
+  "unit": "<as printed>" | null,
+  ("unit_prior": "<as printed>"   ONLY if the Vorjahr column has another unit)
+  "page_pdf": <integer> | null,
+  "page_printed": "<string>" | null,
+  "label": "<exact label>" | null,
+  "note": "<short remark or empty string>"
+}
+
+Fields marked ITEMS use:
+{ "status": "found" | "not_present",
+  "items": [ <value object>, ... ] }
+
+Text helpers (has_profit_transfer_agreement, h_retention_quote, h_equity_other_movements) use:
+{ "answer": "y" | "n" | null, "quote": "<max. 2 sentences>" | null,
+  "page_pdf": <integer> | null, "page_printed": "<string>" | null }
+
+Extra keys:
+- city_loss_compensation also has "qv_direction" and "quote".
+- stated_equity_ratio_pct also has "quote" (the definition, if printed).
+- planned_capex_next_year also has "period_text".
+- h_appropriation also has "quote".
+
+Top-level structure:
+{
+  "utility_id": "r02",
+  "report_file": "data/sampling/checklist/r02_JA_2025.pdf",
+  "prompt_version": "v2.1",
+  "metadata": {
+    "fiscal_year": "<string>" | null,
+    "entity_type": "group" | "single" | null,
+    "accounting_standard": "HGB" | "IFRS" | null,
+    "pl_layout": "GKV" | "UKV" | null,
+    "has_cash_flow_statement": "y" | "n" | null,
+    "has_profit_transfer_agreement": { text helper }
+  },
+  "core": {
+    "total_assets": {...}, "equity": {...}, "special_item_grants": {...},
+    "bank_debt": {...}, "cash": {...}, "depreciation": {...},
+    "interest_expense": {...}, "net_profit": {...}, "capex_ppe": {...},
+    "capex_intangible": {...}, "grants_received": {...},
+    "owner_equity_injection": {...}, "city_loss_compensation": {...},
+    "stated_equity_ratio_pct": {...}, "planned_capex_next_year": {...},
+    "grant_release": {...}
+  },
+  "helpers": {
+    "h_total_passiva": {...}, "h_asset_groups": {...}, "h_equity_parts": {...},
+    "h_capital_reserve": {...}, "h_provisions": {...}, "h_liabilities_total": {...},
+    "h_bank_debt_maturity": {...}, "h_cash_fund_end": {...}, "h_dep_schedule": {...},
+    "h_dep_cf": {...}, "h_interest_paid": {...}, "h_interest_unwinding": {...},
+    "h_profit_transferred": {...}, "h_loss_absorption_income": {...},
+    "h_dividend_paid": {...}, "h_appropriation": {...}, "h_retention_quote": {...},
+    "h_equity_other_movements": {...}, "h_additions_ppe": {...},
+    "h_additions_intangible": {...}
+  }
+}
+
+Example of one filled value object (illustration only, not from this report):
+"bank_debt": {
+  "status": "found",
+  "value_current": "48.215.330,12",
+  "value_prior": "51.002.118,40",
+  "unit": "€",
+  "page_pdf": 14,
+  "page_printed": "12",
+  "label": "2. Verbindlichkeiten gegenueber Kreditinstituten",
+  "note": "Verbindlichkeiten gegenueber Gesellschaftern 5.000.000,00 € (label: 4. Verbindlichkeiten gegenueber Gesellschaftern) not included"
+}
+
+======================================================================
+BEFORE YOU ANSWER, CHECK
+======================================================================
+- Did I calculate anything? If yes, remove it and use the helper fields.
+- Is every number copied character for character, with the unit of ITS table
+  (and unit_prior if the Vorjahr column uses another unit)?
+- Did I check the KNOWN TRAPS T1-T6?
+- Is value_current really the base-year column and value_prior the Vorjahr column?
+- Did I take net_profit before the minority split?
+- Are all group-vs-single choices consistent?
+- Is every key present, and is the output pure JSON?
+
+======================================================================
+INPUT
+======================================================================
+Utility: r02
+Report file: data/sampling/checklist/r02_JA_2025.pdf
+
+Pages (selected by find_pages.py; each starts with "=== PDF PAGE n ==="):
+
+=== PDF PAGE 1 ===
+Stadtwerke Ettlingen GmbH
+
+                                                         Ettlingen
+
+              Jahres-, Konzern- und Tätigkeitsabschluss nach EnWG zum Geschäftsjahr vom 01.01.2025 bis zum 31.12.2025
+
+                                                   Bilanz zum 31.12.2025
+
+                                                der Stadtwerke Ettlingen GmbH
+
+        Aktiva
+                                                                                  31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     in €          in €
+        A. Anlagevermögen
+        I. Immaterielle Vermögensgegenstände
+        Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an solchen Rechten und Werten 83.471,09 99.955,55
+        Summe Immaterielle Vermögensgegenstände                                    83.471,09     99.955,55
+        II. Sachanlagen
+        1. Grundstücke und Bauten einschließlich der Bauten auf fremden Grundstücken 16.161.557,03 14.084.358,04
+        2. Technische Anlagen und Maschinen                                      31.375.455,40 27.326.150,12
+        3. Andere Anlagen, Betriebs- u. Geschäftsausstattung                     1.487.986,62  1.589.973,92
+        4. Anlagen im Bau                                                        1.907.405,52  3.353.129,36
+        Summe Sachanlagen                                                        50.932.404,57 46.353.611,44
+        III. Finanzanlagen
+        1. Anteile an verbundenen Unternehmen                                    16.808.815,72 16.808.815,72
+        2. Beteiligungen                                                         5.221.144,20  5.325.607,49
+        3. Wertpapiere des Anlagevermögens                                          305,00        305,00
+        4. Sonstige Ausleihungen                                                 3.310.117,24  3.301.169,73
+        Summe Finanzanlagen                                                      25.340.382,16 25.435.897,94
+        Summe Anlagevermögen                                                     76.356.257,82 71.889.464,93
+        B. Umlaufvermögen
+        I. Vorräte
+                                                      – Seite 1 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 2 ===
+31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     in €          in €
+        Roh-, Hilfs- und Betriebsstoffe                                           130.118,59   1.463.057,88
+        Summe Vorräte                                                             130.118,59   1.463.057,88
+        II. Forderungen und sonstige Vermögensgegenstände
+        1. Forderungen aus Lieferungen und Leistungen                            10.912.708,97 10.881.284,01
+        2. Forderungen gegen verbundene Unternehmen                              5.585.726,72  2.488.886,87
+        3. Forderungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis besteht 356.093,14 116.600,27
+        4. Forderungen gegen den Gesellschafter                                  1.133.166,26  1.700.766,82
+        5. Sonstige Vermögensgegenstände                                          618.489,05   3.061.663,65
+        Summe Forderungen und sonstige Vermögensgegenstände                      18.606.184,14 18.249.201,62
+        III. Kassenbestand, Guthaben bei Kreditinstituten                          80.348,47    654.564,16
+        Summe Umlaufvermögen                                                     18.816.651,20 20.366.823,66
+        C. Rechnungsabgrenzungsposten                                              33.500,00     33.500,00
+        Summe Aktiva                                                             95.206.409,02 92.289.788,59
+        Passiva
+                                                                                  31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     in €          in €
+        A. Eigenkapital
+        I. Gezeichnetes Kapital                                                  13.000.000,00 13.000.000,00
+        II. Kapitalrücklage                                                      19.245.847,03 19.245.847,03
+        III. Gewinnrücklagen
+        andere Gewinnrücklagen                                                   10.450.000,00 10.450.000,00
+        Summe Gewinnrücklagen                                                    10.450.000,00 10.450.000,00
+        IV. Gewinnvortrag                                                        2.591.774,59  1.850.809,95
+        V. Jahresfehlbetrag/Jahresüberschuss                                      -216.069,27   740.964,64
+        Summe Eigenkapital                                                       45.071.552,35 45.287.621,62
+        B. Sonderposten
+        Sonderposten für Investitionszuschüsse des Anlagevermögens               2.985.349,00  3.085.145,24
+        Summe Sonderposten                                                       2.985.349,00  3.085.145,24
+        C. Rückstellungen
+        1. Rückstellungen für Pensionen und ähnliche Verpflichtungen             1.223.947,00  1.312.748,00
+        2. Steuerrückstellungen                                                   245.500,00   1.858.000,00
+        3. Sonstige Rückstellungen                                               3.143.733,00  3.306.975,00
+                                                      – Seite 2 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 3 ===
+31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     in €          in €
+        Summe Rückstellungen                                                     4.613.180,00  6.477.723,00
+        D. Verbindlichkeiten
+        1. Verbindlichkeiten gegenüber Kreditinstituten                          21.290.148,01 15.509.340,46
+        2. Verbindlichkeiten aus Lieferungen und Leistungen                      5.760.910,63  7.033.915,08
+        3. Verbindlichkeiten gegenüber verbundenen Unternehmen                   5.633.880,53  3.588.668,35
+        4. Verbindlichkeiten gegenüber Unternehmen, mit denen ein Beteiligungsverhältnis besteht 630.220,01 169.639,08
+        5. Sonstige Verbindlichkeiten                                            8.896.414,19  10.804.852,91
+        davon aus Steuern                                                        3.894.896,11  4.880.715,54
+        davon im Rahmen der sozialen Sicherheit                                    93.528,02     81.022,84
+        Summe Verbindlichkeiten                                                  42.211.573,37 37.106.415,88
+        E. Rechnungsabgrenzungsposten                                             324.754,30    332.882,85
+        Summe Passiva                                                            95.206.409,02 92.289.788,59
+                                     Gewinn- und Verlustrechnung vom 1.1.2025 bis 31.12.2025
+
+                                                der Stadtwerke Ettlingen GmbH
+
+                                                                                     2025          2024
+                                                                                       .            .
+                                                                                     in €          in €
+        1. Umsatzerlöse
+        a) inkl. Strom- und Energiesteuer                                        100.413.268,86 93.534.668,78
+        b) davon Strom- und Energiesteuer                                        5.328.281,82  4.874.470,40
+                                                                                 95.084.987,04 88.660.198,38
+        2. Andere aktivierte Eigenleistungen                                      213.328,56    110.472,81
+        3. Sonstige betriebliche Erträge                                          295.063,40    288.049,09
+        4. Materialaufwand
+        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren 69.776.694,99 64.534.552,50
+        b) Aufwendungen für bezogene Leistungen                                  7.481.338,83  6.150.180,15
+        Summe Materialaufwand                                                    77.258.033,82 70.684.732,65
+        5. Personalaufwand
+        a) Löhne und Gehälter                                                    6.803.117,66  6.136.704,60
+                                                      – Seite 3 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 4 ===
+2025          2024
+                                                                                       .            .
+                                                                                     in €          in €
+        b) Soziale Abgaben und Aufwendungen für Altersversorgung und für Unterstützung 2.025.696,11 1.751.395,64
+        davon für Altersversorgung                                                551.627,44    513.737,00
+        Summe Personalaufwand                                                    8.828.813,77  7.888.100,24
+        6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen 3.552.882,51 3.416.294,76
+        7. Sonstige betriebliche Aufwendungen                                    5.368.580,56  4.219.171,61
+        Betriebsergebnis                                                          585.068,34   2.850.421,02
+        8. Erträge aus Beteiligungen                                              485.621,98    335.166,39
+        9. Erträge aus Ergebnisabführungsverträgen                                   0,00        3.358,18
+        10. Aufwand aus Ergebnisabführungsverträgen                              2.453.037,59  1.857.682,63
+        11. Erträge aus anderen Wertpapieren und Ausleihungen des Finanzanlagevermögens 16,00     15,00
+        12. Sonstige Zinsen und ähnliche Erträge                                  262.509,63    287.177,35
+        davon aus verbundenen Unternehmen                                         236.105,12    232.592,58
+        13. Zinsen und ähnliche Aufwendungen                                      384.526,82    407.834,87
+        davon an verbundene Unternehmen                                             12,50         316,67
+        davon aus der Aufzinsung von Rückstellungen                                12.059,82     16.791,00
+        Finanzergebnis                                                           -2.089.416,80 -1.639.800,58
+        14. Steuern vom Einkommen und vom Ertrag                                 -1.027.504,94  429.635,55
+        Ergebnis nach Steuern                                                     -476.843,52   780.984,89
+        15. Sonstige Steuern                                                      -260.774,25    40.020,25
+        Jahresfehlbetrag / Jahresüberschuss                                       -216.069,27   740.964,64
+                                                Konzernbilanz zum 31.12.2025
+
+                                                der Stadtwerke Ettlingen GmbH
+
+        Aktiva
+                                                                                  31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     in €          in €
+        A. Anlagevermögen
+        I. Immaterielle Vermögensgegenstände
+        1. Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an solchen Rechten und Werten 146.164,86 171.308,20
+                                                      – Seite 4 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 5 ===
+31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     in €          in €
+        2. Geschäfts- oder Firmenwert                                                0,00        48.140,63
+        Summe Immaterielle Vermögensgegenstände                                   146.164,86    219.448,83
+        II. Sachanlagen
+        1. Grundstücke und Bauten einschließlich der Bauten auf fremden Grundstücken 16.845.572,16 14.625.823,17
+        2. Technische Anlagen und Maschinen                                      84.270.969,63 76.677.564,37
+        3. Andere Anlagen, Betriebs- u. Geschäftsausstattung                     2.405.961,42  2.421.998,92
+        4. Anlagen im Bau                                                        3.019.795,08  3.619.945,45
+        Summe Sachanlagen                                                        106.542.298,29 97.345.331,91
+        III. Finanzanlagen
+        1. Beteiligungen                                                         5.261.144,20  5.365.607,49
+        2. Wertpapiere des Anlagevermögens                                          505,00        505,00
+        3. Sonstige Ausleihungen                                                 3.310.117,24  3.301.169,73
+        Summe Finanzanlagen                                                      8.571.766,44  8.667.282,22
+        Summe Anlagevermögen                                                     115.260.229,59 106.232.062,96
+        B. Umlaufvermögen
+        I. Vorräte
+        Roh-, Hilfs- und Betriebsstoffe                                          1.230.471,42  2.664.261,49
+        Summe Vorräte                                                            1.230.471,42  2.664.261,49
+        II. Forderungen und sonstige Vermögensgegenstände
+        1. Forderungen aus Lieferungen und Leistungen                            13.815.105,35 13.210.818,26
+        2. Forderungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis besteht 356.093,14 116.600,27
+        3. Forderungen gegen den Gesellschafter                                  1.133.166,26  1.700.766,82
+        4. Sonstige Vermögensgegenstände                                         2.001.596,85  4.165.920,29
+        Summe Forderungen und sonstige Vermögensgegenstände                      17.305.961,60 19.194.105,64
+        III. Kassenbestand, Guthaben bei Kreditinstituten                         450.973,85    784.978,54
+        Summe Umlaufvermögen                                                     18.987.406,87 22.643.345,67
+        C. Rechnungsabgrenzungsposten                                              33.500,00     33.500,00
+        Summe Aktiva                                                             134.281.136,46 128.908.908,63
+        Passiva
+                                                                                  31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     in €          in €
+        A. Eigenkapital
+                                                      – Seite 5 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 6 ===
+31.12.2025    31.12.2024
+                                                                                       .            .
+                                                                                     in €          in €
+        I. Gezeichnetes Kapital                                                  13.000.000,00 13.000.000,00
+        II. Kapitalrücklage                                                      21.227.186,60 21.227.186,60
+        III. Gewinnrücklagen
+        andere Gewinnrücklagen                                                   10.544.948,48 10.544.948,48
+        IV. Verlustvortrag                                                       -6.072.578,70 -6.498.324,49
+        V. Konzernjahresfehlbetrag / Konzernjahresüberschuss                      -494.653,79   425.745,79
+        VI. Eigenkapitalanteile anderer Gesellschafter                           3.914.970,91  3.949.255,36
+        VII. Neubewertungsrücklage                                               8.398.867,50  8.398.867,50
+        Summe Eigenkapital                                                       50.518.741,00 51.047.679,24
+        B. Sonderposten
+        Sonderposten für Investitionszuschüsse des Anlagevermögens               9.678.315,96  9.476.439,57
+        Summe Sonderposten                                                       9.678.315,96  9.476.439,57
+        C. Empfangene Ertragszuschüsse                                               0,00          0,00
+        C. Rückstellungen
+        1. Rückstellungen für Pensionen und ähnliche Verpflichtungen             1.223.947,00  1.312.748,00
+        2. Steuerrückstellungen                                                   245.500,00   1.858.000,00
+        3. Sonstige Rückstellungen                                               4.514.766,00  4.469.730,00
+        Summe Rückstellungen                                                     5.984.213,00  7.640.478,00
+        D. Verbindlichkeiten
+        1. Verbindlichkeiten gegenüber Kreditinstituten                          46.934.640,30 38.246.772,27
+        2. Verbindlichkeiten aus Lieferungen und Leistungen                      9.921.999,09  9.304.674,29
+        3. Verbindlichkeiten gegenüber Unternehmen, mit denen ein Beteiligungsverhältnis besteht 630.220,01 169.639,08
+        4. Verbindlichkeiten gegenüber dem Gesellschafter                         241.688,41    243.117,41
+        5. Sonstige Verbindlichkeiten                                            9.150.185,01  11.442.060,47
+        davon aus Steuern                                                        3.931.942,90  5.374.160,11
+        davon im Rahmen der sozialen Sicherheit                                   170.957,40    148.301,49
+        Summe Verbindlichkeiten                                                  66.878.732,82 59.406.263,52
+        E. Rechnungsabgrenzungsposten                                             324.754,30    332.882,85
+        F. Passive latente Steuern                                                896.379,38   1.005.165,45
+        Summe Passiva                                                            134.281.136,46 128.908.908,63
+
+                                                      – Seite 6 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 7 ===
+Konzern Gewinn- und Verlustrechnung vom 1.1.2025 bis 31.12.2025
+
+                                                der Stadtwerke Ettlingen GmbH
+
+                                                                                     2025          2024
+                                                                                       .            .
+                                                                                     in €          in €
+        1. Umsatzerlöse
+        a) inkl. Strom- und Energiesteuer                                        112.974.742,97 104.693.329,54
+        b) davon Strom- und Energiesteuer                                        5.328.281,82  4.874.470,40
+                                                                                 107.646.461,15 99.818.859,14
+        2. Andere aktivierte Eigenleistungen                                      716.845,72    666.716,93
+        3. Sonstige betriebliche Erträge                                          273.365,87    288.680,51
+        4. Materialaufwand
+        a) Aufwendungen für Roh-, Hilfs- und Betriebsstoffe und für bezogene Waren 70.636.731,64 65.233.840,04
+        b) Aufwendungen für bezogene Leistungen                                  8.274.918,17  6.378.214,65
+        Summe Materialaufwand                                                    78.911.649,81 71.612.054,69
+        5. Personalaufwand
+        a) Löhne und Gehälter                                                    13.157.356,12 11.944.759,09
+        b) Soziale Abgaben und Aufwendungen für Altersversorgung und für Unterstützung 3.949.566,19 3.440.070,42
+        davon für Altersversorgung                                               1.058.914,98   986.349,51
+        Summe Personalaufwand                                                    17.106.922,31 15.384.829,51
+        6. Abschreibungen auf immaterielle Vermögensgegenstände des Anlagevermögens und Sachanlagen 7.117.985,90 6.850.209,57
+        7. Sonstige betriebliche Aufwendungen                                    6.622.847,76  5.419.302,68
+        Betriebsergebnis                                                         -1.122.733,04 1.507.860,13
+        8. Erträge aus Beteiligungen                                              485.721,98    335.416,39
+        9. Erträge aus anderen Wertpapieren und Ausleihungen des Finanzanlagevermögens 16,00      15,00
+        10. Sonstige Zinsen und ähnliche Erträge                                   31.335,14     55.972,77
+        11. Zinsen und ähnliche Aufwendungen                                     1.022.882,65   873.090,95
+        davon aus der Aufzinsung von Rückstellungen                                12.059,82     16.791,20
+        Finanzergebnis                                                            -505.809,53   -481.686,79
+        12. Steuern vom Einkommen und vom Ertrag                                 -1.091.795,33  347.585,43
+        Ergebnis nach Steuern                                                     -536.747,24   678.587,91
+        13. Sonstige Steuern                                                      -246.809,00    54.710,07
+                                                      – Seite 7 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 8 ===
+2025          2024
+                                                                                       .            .
+                                                                                     in €          in €
+        14. Jahresergebnis anderer Gesellschafter                                  34.284,45     40.867,95
+        Konzernjahresüberschuss vor Ergebnisabführungsvertrag                     -255.653,79   664.745,79
+        Jahredfehlbetrag anderer Gesellschaftern
+        15. Aufgrund eines Ergebnisabführungsvertrages abgeführter Gewinn         239.000,00    239.000,00
+        Konzernjahresfehlbetrag/Konzernjahresüberschuss                           -494.653,79   425.745,79
+                                         Zusammengefasster Anhang und Konzernanhang
+
+        Allgemeine Grundlagen zum Anhang und zum Konzernanhang
+        Die Stadtwerke Ettlingen GmbH (SWE) mit Sitz in Ettlingen sind nach § 290 HGB verpflichtet, einen Konzernabschluss aufzustellen. Die Gesellschaft fasst die Anhänge der SWE und des Konzerns zusammen. Angaben zu „SWE“ beziehen sich auf den Einzelabschluss,
+        Angaben zu „Konzern“ entsprechend auf den Konzernabschluss. Sofern keine Angaben gemacht werden, sind die Angaben sowohl für den Einzel- als auch Konzernabschluss relevant. Der Jahres- und der Konzernabschluss sind nach den Regeln des Handelsgesetzbuches
+        aufgestellt. Die SWE ist zum Bilanzstichtag 31. Dezember 2025 eine große Kapitalgesellschaft im Sinne des § 267 HGB.
+        Der Sitz der Gesellschaft befindet sich in der Hertzstraße 33, 76275 Ettlingen. Die Gesellschaft ist beim Amtsgericht Mannheim im Handelsregister unter der Nummer HRB 362286 geführt.
+        Die Gewinn- und Verlustrechnung ist nach dem Gesamtkostenverfahren gemäß § 275 Abs. 2 HGB aufgestellt.
+        Geschäftsjahr ist das Kalenderjahr.
+        Der Konzern umfasst neben der Muttergesellschaft folgende Unternehmen:
+                                                                   Eigenkapital  Kapitalanteil Jahresergebnis
+                                                                         .             .            .
+        Name der Konzerngesellschaft 1                               in Euro         in%        in Euro
+        Gasversorgung Malsch-Durmersheim GmbH, Ettlingen 2          3.115.000,00   100,00%      -37.160,71
+        SWE Netz GmbH, Ettlingen 2                                 16.931.161,08    83,90%     -2.415.876,88
+        1 Angaben zum 31.12.2025
+        2 Ergebnis vor Gewinnabführung
+        Die SWE verfügen über die gesamten Anteile und Stimmrechte an der Gasversorgung Malsch-Durmersheim GmbH (GVMD) sowie über die Mehrheit der Anteile und Stimmrechte an der SWE Netz GmbH (SWN). Die SWN wird nach der Neubewertungsmethode in den
+        Konzernabschluss einbezogen. Die GVMD wird nach der Buchwertmethode und für den im Juni 2016 erworbenen 44,8% Anteil nach der Neubewertungsmethode in den Konzernabschluss einbezogen.
+        Der Zweckverband Wasserversorgung Albgau (ZWA) sowie die BBEK Energie GmbH (BBEK) ist ein Beteiligungsunternehmen. Von einem Ansatz im Konzernabschluss nach der Equity-Methode wird wegen untergeordneter Bedeutung abgesehen. Die Beteiligung wird
+        im Einzel- und Konzernabschluss mit dem unter den Anschaffungskosten liegenden beizulegenden Zeitwert ausgewiesen.
+        Angaben zu den Bilanzierungs-, Bewertungs- und Ausweismethoden
+        Allgemeine Angaben
+        Bilanzierung und Bewertung der Bilanzposten
+        Die Bilanzierungs- und Bewertungsmethoden im Jahresabschluss der SWE werden gegenüber dem Vorjahr beibehalten.
+
+                                                      – Seite 8 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 9 ===
+Entgeltlich von Dritten erworbene immaterielle Vermögensgegenstände des Anlagevermögens werden zu Anschaffungskosten aktiviert und ihrer voraussichtlichen Nutzungsdauer entsprechend linear, im Zugangsjahr zeitanteilig, abgeschrieben. Der im Konzernabschluss
+        ausgewiesene Geschäfts- oder Firmenwert wird auf 10 Jahre abgeschrieben.
+        Sachanlagen sind mit den Anschaffungs- bzw. Herstellungskosten abzüglich planmäßiger Abschreibungen bewertet. Die planmäßigen Abschreibungen werden linear vorgenommen. Die Abschreibungen auf Zugänge des Sachanlagevermögens erfolgen grundsätzlich
+        zeitanteilig. Soweit die beizulegenden Werte einzelner Vermögensgegenstände ihren Buchwert unterschreiten, werden zusätzlich außerplanmäßige Abschreibungen bei voraussichtlich dauernder Wertminderung vorgenommen. Für Leitungsnetze werden Jahressammelposten
+        gebildet und einheitlich zum 1. Juli eines Jahres aktiviert.
+        Geringwertige Wirtschaftsgüter mit einem Anschaffungswert unter 250 Euro werden im Zugangsjahr voll als Aufwand erfasst. Für geringwertige Wirtschaftsgüter, deren Anschaffungs- oder Herstellungskosten, vermindert um einen darin enthaltenen Vorsteuerbetrag,
+        mehr als 250 Euro und bis zu 1.000 Euro betragen, wird ein jährlicher Sammelposten gebildet. Der jährliche Sammelposten wird über fünf Jahre gewinnmindernd aufgelöst. Scheidet ein Wirtschaftsgut vorzeitig aus dem Betriebsvermögen aus, wird der Sammelposten
+        nicht vermindert.
+        Bei den Finanzanlagen sind die Anteile an verbundenen Unternehmen und die Beteiligungen zu Anschaffungskosten oder den niedrigeren beizulegenden Werten bewertet. Bei Wegfall der Gründe für die Abschreibungen werden entsprechende Zuschreibungen vorgenommen.
+        Die ausgewiesenen Wertpapiere des Anlagevermögens sind zu Anschaffungskosten angesetzt. Ausleihungen sind grundsätzlich zum Nominalwert bilanziert.
+        Die Vorräte sind zu Anschaffungs- bzw. Herstellungskosten und unter Berücksichtigung des Niederstwertprinzips bewertet. Alle erkennbaren Risiken im Vorratsvermögen sind durch angemessene Wertabschläge berücksichtigt.
+        Forderungen und sonstige Vermögensgegenstände werden mit dem Nennwert beziehungsweise mit dem am Bilanzstichtag beizulegenden niedrigeren Wert angesetzt. Bei Forderungen, deren Einbringlichkeit mit erkennbaren Risiken behaftet ist, werden angemessene
+        Wertabschläge vorgenommen; uneinbringliche Forderungen werden abgeschrieben. Zur Abdeckung des allgemeinen Kreditrisikos wird eine Pauschalwertberichtigung von 0,5% auf die nicht einzelwertberichtigten Nettoforderungen gebildet.
+        Die flüssigen Mittel sind zum Nennwert am Bilanzstichtag angesetzt.
+        Als aktive Rechnungsabgrenzungsposten sind Auszahlungen vor dem Abschlussstichtag angesetzt, soweit sie Aufwand für einen bestimmten Zeitraum nach diesem Zeitpunkt darstellen.
+        Das gezeichnete Kapital wird mit dem Nennwert bilanziert.
+        Der Sonderposten enthält ausschließlich die ab dem Jahr 2003 empfangenen Ertragszuschüsse. Diese werden über die Nutzungsdauer der entsprechenden Anlage als Sonderposten für Investitionszuschüsse des Anlagevermögens bilanziert und entsprechend der Abschreibung
+        der Anlage erfolgswirksam aufgelöst. Die in den SWE ausgewiesenen Sonderposten und empfangenen Ertragszuschüsse betreffen im Wesentlichen die Sparte Wasser, im Konzern sind des Weiteren die Sparten Gas und Strom bilanziert.
+        Rückstellungen für Pensionen und ähnliche Verpflichtungen werden auf der Grundlage versicherungsmathematischer Berechnung nach dem Anwartschaftsbarwertverfahren (Projected Unit Credit Method) unter Berücksichtigung der Richttafeln 2018 G von Prof. Dr.
+        Heubeck bewertet. Die Rückstellungen für Pensionen und ähnliche Verpflichtungen wurden pauschal mit dem von der Deutschen Bundesbank im Monat Januar 2026 veröffentlichten durchschnittlichen Marktzinssatz der vergangenen zehn Jahre abgezinst, der sich bei einer
+        angenommenen Restlaufzeit von 15 Jahren ergibt (§ 253 Abs. 2 Satz 2 HGB). Dieser Zinssatz beträgt 2,06% (Vorjahr 1,90%). Der nach § 253 Abs. 6 HGB herangezogene 7-jährige Durchschnittszins beträgt 2,22% (Vorjahr 1,96%). Bei der Ermittlung der Rückstellungen
+        für Pensionen und ähnliche Verpflichtungen wurden wie im Vorjahr, jährliche Lohn- und Gehaltssteigerungen von 2,0% und Rentensteigerungen von jährlich 2,0% zugrunde gelegt.
+        Bei den sonstigen Rückstellungen für ungewisse Verbindlichkeiten sind alle erkennbaren Risiken auf Grundlage vernünftiger kaufmännischer Beurteilung berücksichtigt. Außerdem wurden für die Ermittlung der notwendigen Erfüllungsbeträge erwartete Preis- und
+        Kostensteigerungen angesetzt. Rückstellungen mit einer Laufzeit von über einem Jahr werden abgezinst, sofern die sich daraus ergebenden Veränderungen nicht unwesentlich sind.
+        Rückstellungen für Verpflichtungen aus Altersteilzeit werden nach Maßgabe des Blockmodells gebildet. Die Bewertung der Rückstellungen für Altersteilzeit erfolgt unter Zugrundelegung eines Rechnungszinssatzes von 1,84% (Vorjahr 1,48%) und auf der Grundlage
+        der Richttafeln 2018 G von Dr. Klaus Heubeck nach versicherungsmathematischen Grundsätzen. Bei der Ermittlung der Rückstellungen für Altersteilzeitverpflichtungen wurden wie im Vorjahr, jährliche Lohn- und Gehaltssteigerungen von 2,0% zugrunde gelegt.
+        Die Rückstellungen für Altersteilzeit wurden für zum Bilanzstichtag bereits abgeschlossene Altersteilzeitvereinbarungen gebildet. Sie enthalten Aufstockungsbeträge und bis zum Bilanzstichtag aufgelaufene Erfüllungsverpflichtungen der Gesellschaft. Zuschüsse der
+        Bundesagentur für Arbeit sind nicht vorhanden.
+        Die Verbindlichkeiten sind mit den Erfüllungsbeträgen passiviert.
+        Erläuterungen zur Bilanz
+        1 Anlagevermögen
+        Die Entwicklung der einzelnen Posten des Anlagevermögens ist unter Angabe der Abschreibungen des Geschäftsjahres in den Anlagenspiegeln dargestellt. Die Anlagenspiegel sind dem Bericht beigefügt.
+        Die SWE besitzen mindestens 20% der Anteile an folgenden weiteren Unternehmen:
+                                                                   Eigenkapital  Kapitalanteil Jahresergebnis
+                                                                         .             .            .
+        Name und Sitz des Unternehmens                               in Euro         in%        in Euro
+        BBEK Energie GmbH, Bruchsal 1                               533.233,58      25,00%       9.539,74
+                                                      – Seite 9 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 11 ===
+in Euro (SWE)                                                             31.12.2025    31.12.2024
+        Rückstellungen für Urlaub und Überstunden                                 347.825,00    321.525,00
+        Rückstellungen für Prüfungs- und Beratungskosten                          121.900,00    124.600,00
+        Rückstellungen für Altersteilzeitverträge                                  48.118,00     45.910,00
+        Rückstellung für Jubiläen                                                  56.500,00     38.700,00
+        Rückstellung für Rechtsrisiken                                            664.500,00    632.500,00
+        Sonstige Rückstellungen                                                    88.390,00     86.040,00
+                                                                                 3.143.733,00  3.306.975,00
+        in Euro (Konzern)                                                         31.12.2025    31.12.2024
+        Rückstellung für ausstehende Rechnungen                                  1.665.000,00  1.925.200,00
+        Rückbauverpflichtungen                                                    312.500,00    312.500,00
+        Rückstellungen für Urlaub und Überstunden                                 663.825,00    539.925,00
+        Rückstellungen für Prüfungs- und Beratungskosten                          282.800,00    283.600,00
+        Rückstellungen für Altersteilzeitverträge                                 632.341,00    499.860,00
+        Rückstellung für Jubiläen                                                  94.300,00     81.000,00
+        Rückstellung für Rechtsrisiken                                            664.500,00    632.500,00
+        Sonstige Rückstellungen                                                   199.500,00    195.145,00
+                                                                                 4.514.766,00  4.469.730,00
+        5 Verbindlichkeiten
+        Die Verbindlichkeiten haben folgende Restlaufzeiten:
+                                            davon Restlaufzeit                      davon Restlaufzeit
+        in Euro (SWE)         31.12.2025  bis zu 1 Jahr über 5 Jahre  31.12.2024  bis zu 1 Jahr über 5 Jahre
+        Verbindlichkeiten gegenüber 21.290.148,01 8.537.687,30 2.809.173,78 15.509.340,46 2.720.741,74 2.791.236,32
+        Kreditinstituten
+        aus Lieferungen und Leistungen 5.760.910,63 5.760.910,63 0,00 7.033.915,08 7.033.915,08    0,00
+        gegenüber verbundenen Unter- 5.633.880,53 5.633.880,53 0,00  3.588.668,35 3.588.668,35     0,00
+        nehmen
+        gegenüber Unternehmen, mit 630.220,01 630.220,01   0,00       169.639,08   169.639,08      0,00
+        denen ein Beteiligungsverhält-
+        nis besteht
+        sonstige             8.896.414,19 8.896.414,19     0,00     10.804.852,91 10.804.852,91    0,00
+        (davon aus Steuern)  3.894.896,11 3.894.896,11     0,00      4.880.715,54 4.880.715,54     0,00
+        (davon im Rahmen der sozialen 93.528,02 93.528,02  0,00       81.022,84    81.022,84       0,00
+        Sicherheit)
+                                                      – Seite 11 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 12 ===
+davon Restlaufzeit                      davon Restlaufzeit
+        in Euro (SWE)         31.12.2025  bis zu 1 Jahr über 5 Jahre  31.12.2024  bis zu 1 Jahr über 5 Jahre
+                            42.211.573,37 29.459.112,66 2.809.173,78 37.106.415,88 24.317.817,16 2.791.236,32
+                                            davon Restlaufzeit                      davon Restlaufzeit
+        in Euro (Konzern)     31.12.2025  bis zu 1 Jahr über 5 Jahre  31.12.2024  bis zu 1 Jahr über 5 Jahre
+        Verbindlichkeiten gegenüber 46.934.640,30 11.923.053,78 5.907.933,67 38.246.772,27 5.727.706,22 6.621.337,73
+        Kreditinstituten
+        aus Lieferungen und Leistungen 9.921.999,09 9.921.999,09 0,00 9.304.674,29 9.304.674,29    0,00
+        gegenüber Unternehmen, mit 630.220,01 630.220,01   0,00       169.639,08   169.639,08      0,00
+        denen ein Beteiligungsverhält-
+        nis besteht
+        gegenüber Gesellschafter 241.688,41 241.688,41     0,00       243.117,41   243.117,41      0,00
+        sonstige             9.150.185,01 9.150.185,01     0,00     11.442.060,47 11.442.060,47    0,00
+        (davon aus Steuern)  3.931.942,90 3.931.942,90     0,00      5.374.160,11 5.374.160,11     0,00
+        (davon im Rahmen der sozialen 170.957,40 170.957,40 0,00      148.301,49   148.301,49      0,00
+        Sicherheit)
+                            66.878.732,82 31.867.146,30 5.907.933,67 59.406.263,52 26.887.197,47 6.621.337,73
+        Verbindlichkeiten aus Lieferungen und Leistungen sind bei den SWE auch in weiteren Positionen enthalten: gegenüber verbundenen Unternehmen in Höhe von 3.023 T€ (Vorjahr 1.656 T€) und gegenüber Unternehmen, mit denen ein Beteiligungsverhältnis besteht, in
+        Höhe von 630 T€ (Vorjahr 170 T€). Verbindlichkeiten gegenüber Kreditinstituten sind in Höhe von 12.752 T€ (Vorjahr 12.789 T€) mit einer Laufzeit von mehr als einem Jahr enthalten; im Konzern in Höhe von 35.012 T€ (Vorjahr 32.519 T€).
+        6 Haftungsverhältnisse und sonstige finanzielle Verpflichtungen
+        Die SWE besichern eine Kreditlinie durch Verpfändung eines Bausparguthabens über 3.200 T€ (Vorjahr 3.200 T€). Ihre Verbindlichkeiten gegenüber Kreditinstituten sind in Höhe von 2.645 T€ (Vorjahr 3.047 T€) durch Bürgschaften des Gesellschafters abgesichert. Für
+        den Konzern bestehen Kommunalbürgschaften des Gesellschafters in Höhe von 2.645 T€ (Vorjahr 3.047 T€). Es bestehen keine weiteren wesentlichen Absicherungen der Verbindlichkeiten der SWE und des Konzerns durch Pfandrechte oder ähnliche Rechte.
+        Die SWE hat eine Bürgschaft über 579 T€ (Vorjahr 314 T€) gegenüber der BBEK Energie GmbH abgegeben. Diese sichert ein Darlehen der BBEK Energie GmbH für die Finanzierung von erneuerbaren Energieanlagen sowie einer Beteiligung am Windpark Suckow
+        ab. Das Risiko einer Inanspruchnahme wird als gering eingeschätzt.
+        Bei den SWE und im Konzern gibt es keine weiteren wesentlichen Haftungsverhältnisse.
+        Am Bilanzstichtag bestehen die sonstigen finanziellen Verpflichtungen der SWE im Wesentlichen aus Lieferverträgen für den Bezug von Energie und Wasser sowie aus den bis 2031 bzw. 2040 gültigen Konzessionsverträgen mit der Stadt Ettlingen. Verpflichtungen aus
+        Miet-, Wartungs- und anderen Dienstleistungsverträgen sowie sonstigen Dauerschuldverhältnissen bestehen nur im geschäftsüblichen Umfang und sind für die Beurteilung der Finanzlage insgesamt von untergeordneter Bedeutung.
+        Im Bereich der Strom- und Gas-Tarifkunden sowie der Strom- und Gas-Gewerbekunden wurden in Anwendung des IDW RS ÖFA 3 abweichend vom Grundsatz der Einzelbewertung Portfolio-Bewertungseinheiten gebildet. Diese sind nach Laufzeitbändern unterteilt, in
+        welchen sich die gegenläufigen Wertänderungen bzw. Zahlungsströme ausgeglichen haben und künftig voraussichtlich ausgleichen werden. Aufgrund dessen, dass die Kundenstruktur im Tarifbereich ausschließlich Standardlastprofilkunden beinhaltet, deren Verbrauchs-
+        mengen somit weitgehend konjunktur- und wetterunabhängig sind und daher nahezu homogenen Verbrauchsstrukturen unterliegen, können die geplanten Absatzmengen als quasisicher angesehen werden. Mit hoher Wahrscheinlichkeit erwartete Transaktionen in der
+        Grundversorgung werden ebenso berücksichtigt. Für Sondervertragskunden, bei welchen eine eindeutige Zuordnung der Absatz- und Bezugsverträge (Back-to-Back-Verträge) möglich ist, wurden Mikro-Bewertungseinheiten gebildet.
+        Die finanziellen Verpflichtungen (Nominalwert in T€) der im Saldierungsbereich abgesicherten Energiebeschaffungen sind in der folgenden Tabelle dargestellt:
+        finanzielle Verpflichtungen aus Energiebeschaffung
+                              .
+        in T€                                                          2026          2027          2028
+        Strom                                                         9.698         6.460         3.492
+        Gas                                                           14.572        10.528        5.824
+                                                      – Seite 12 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 13 ===
+finanzielle Verpflichtungen aus Energiebeschaffung
+                              .
+        in T€                                                          2026          2027          2028
+                                                                      24.270        16.988        9.316
+        Sollte ein Verpflichtungsüberschuss bestehen, so wird bei gegebener Imparität eine Rückstellung für drohende Verluste gebildet.
+        Die Gesellschaft hat keine Finanzderivate im Bestand.
+        Erläuterungen zur Gewinn- und Verlustrechnung
+        7 Umsatzerlöse
+        Die Umsatzerlöse enthalten alle Erlöse, die aus der typischen Geschäftstätigkeit der SWE und des Konzerns resultieren.
+        Die Umsatzerlöse werden in folgenden Geschäftsfeldern generiert:
+        Umsatz nach Geschäftsfeldern in T€ (SWE)                                     2025          2024
+        Energie- und Wasserversorgung                                               87.850        81.510
+        Schwimmbäder                                                                2.908         2.701
+        Buhlsche Mühle                                                               795           780
+        Sonstige                                                                    3.532         3.669
+                                                                                    95.085        88.660
+        in T€ (Konzern)                                                              2025          2024
+        Energie- und Wasserversorgung                                               98.843        90.158
+        Schwimmbäder                                                                2.757         2.696
+        Buhlsche Mühle                                                               692           733
+        Sonstige                                                                    5.354         6.232
+                                                                                   107.646        99.819
+        8 Sonstige betriebliche Erträge
+        In den sonstigen betrieblichen Erträgen sind im Wesentlichen Zahlungseingänge von ausgebuchten Forderungen, Zuschüsse, Erträge aus der Auflösung von Rückstellungen, Erträge aus Versicherungsleistungen, dem Abgang und Verkauf von Anlagevermögen sowie
+        Weiterberechnungen von sonstigen Dienstleistungen enthalten.
+        9 Materialaufwand
+        Konzessionsabgaben sind in Höhe von 569 T€ für den Bereich Wasser (Vorjahr 539 T€) enthalten. Die Konzessionsabgaben für die Strom- und Gasverteilnetze werden in der SWN in Höhe von 1.360 T€ (Vorjahr 1.448 T€) berücksichtigt. Im Konzern sind Konzessionsabgaben
+        in Höhe von 2.022 T€ (Vorjahr 2.089 T€) enthalten.
+        10 Personalaufwand
+        Der Anstieg der Personalaufwendungen ist im Wesentlichen auf eine tarifvertragliche Entgelterhöhung zum 1. Juni 2025 um durchschnittlich 5,1% (Erhöhung zwischen 4,72% und 7,84%) sowie die Um- und Höhergruppierungen innerhalb des Tarifvertrages zurückzuführen.
+        Des Weiteren ist ein leichter Anstieg der Personalzahlen sowohl in der SWE als auch im Konzern zu verzeichnen.
+        (SWE)                                                                        2025          2024
+        Anzahl der Mitarbeiter im Jahresdurchschnitt 1                               157           154
+
+                                                      – Seite 13 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 15 ===
+Der Jahresfehlbetrag des Konzerns beträgt 495 T€ (Vorjahr Konzernjahresüberschuss 426 T€).
+        Organe der SWE
+        Gesellschafter:
+        Stadt Ettlingen mit einem Anteil von 100%
+        Geschäftsführung:
+        Steffen Neumeister                                                                    Geschäftsführer
+        Aufsichtsrat:
+        Johannes Arnold, Vorsitzender, Oberbürgermeister der Stadt Ettlingen
+
+        Dr. Walter Armbruster, Mathematiker im Ruhestand
+        René Asché, Rentner
+        Heiko Becker, Ortsvorsteher
+        Prof. Dr. Albrecht Ditzinger, Professor
+        Jürgen Maisch, Polizeibeamter im Ruhestand
+        Lorenzo Saladino, Bestattermeister
+        Reinhard Schrieber, Elektroingenieur im Ruhestand
+        Ereignisse von besonderer Bedeutung nach dem Abschlussstichtag
+        Die anhaltenden geopolitischen Spannungen im Nahen Osten können zu weiteren Verwerfungen an den Energiemärkten führen. Insbesondere die zukünftige Entwicklung der Energiepreise ist derzeit mit erheblichen Unsicherheiten behaftet und kann aus heutiger Sicht
+        nicht verlässlich abgeschätzt werden.
+
+        Ettlingen, 8. Juli 2026
+                                                      Stadtwerke Ettlingen GmbH
+                                                        Steffen Neumeister
+
+                                             Anlagevermögen zum 31.12.2025 in Euro
+                                                der Stadtwerke Ettlingen GmbH
+
+                                                        Anschaffungs- und Herstellungskosten
+                                     Stand am 1.1.2025 Zugang       Umbuchung      Abgang   Stand am 31.12.2025
+        Immaterielle Vermögensgegenstände
+        Entgeltlich erworbene Konzessionen und 2.039.469,99 0,00     30.005,31       0,00      2.069.475,30
+        ähnliche Rechte
+
+                                                      – Seite 15 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 16 ===
+Anschaffungs- und Herstellungskosten
+                                     Stand am 1.1.2025 Zugang       Umbuchung      Abgang   Stand am 31.12.2025
+        Sachanlagen
+        Grundstücke und Bauten einschließlich der 46.179.795,23 119.212,82 2.797.876,16 709.372,49 48.387.511,72
+        Bauten auf fremden Grundstücken
+        Technische Anlagen und Maschinen 77.738.566,42 5.337.269,49 1.055.289,37  333.974,85   83.797.150,43
+        Andere Anlagen, Betriebs- und Geschäftsaus- 6.342.720,15 310.210,62 19.045,37 77.383,64 6.594.592,50
+        stattung
+        Anlagen im Bau                  3.353.129,36  2.504.670,04 -3.902.216,21   48.177,67   1.907.405,52
+        Zwischensumme Sachanlagen      133.614.211,16 8.271.362,97  -30.005,31   1.168.908,65 140.686.660,17
+        Zwischensumme                  135.653.681,15 8.271.362,97     0,00      1.168.908,65 142.756.135,47
+        Finanzanlagen
+        Anteile an verbundenen Unternehmen 16.808.815,72 0,00          0,00          0,00      16.808.815,72
+        Beteiligungen                   6.848.585,46  180.000,00       0,00       284.463,29   6.744.122,17
+        Wertpapiere des Anlagevermögens   305,00         0,00          0,00          0,00         305,00
+        Sonstige Ausleihungen           3.301.169,73   8.947,51        0,00          0,00      3.310.117,24
+        Zwischensumme Finanzanlagen    26.958.875,91  188.947,51       0,00       284.463,29   26.863.360,13
+        Gesamtsumme Anlagevermögen     162.612.557,06 8.460.310,48     0,00      1.453.371,94 169.619.495,60
+                                            Abschreibungen                           Restbuchwerte
+                          Stand am 1.1.2025 Zugang       Abgang  Stand am 31.12.2025 Stand am 31.12.2025 Stand am 31.12.2024
+        Immaterielle Vermögensgegen-
+        stände
+        Entgeltlich erworbene Konzes- 1.939.514,44 46.489,77 0,00    1.986.004,21  83.471,09     99.955,55
+        sionen und ähnliche Rechte
+        Sachanlagen
+        Grundstücke und Bauten ein- 32.095.437,19 839.308,83 708.791,33 32.225.954,69 16.161.557,03 14.084.358,04
+        schließlich der Bauten auf frem-
+        den Grundstücken
+        Technische Anlagen und Ma- 50.412.416,30 2.236.289,45 227.010,72 52.421.695,03 31.375.455,40 27.326.150,12
+        schinen
+        Andere Anlagen, Betriebs- und 4.752.746,23 430.794,46 76.934,81 5.106.605,88 1.487.986,62 1.589.973,92
+        Geschäftsausstattung
+        Anlagen im Bau          0,00          0,00         0,00         0,00      1.907.405,52 3.353.129,36
+        Zwischensumme Sachanlagen 87.260.599,72 3.506.392,74 1.012.736,86 89.754.255,60 50.932.404,57 46.353.611,44
+        Zwischensumme       89.200.114,16 3.552.882,51  1.012.736,86 91.740.259,81 51.015.875,66 46.453.566,99
+        Finanzanlagen
+                                                      – Seite 16 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 17 ===
+Abschreibungen                           Restbuchwerte
+                          Stand am 1.1.2025 Zugang       Abgang  Stand am 31.12.2025 Stand am 31.12.2025 Stand am 31.12.2024
+        Anteile an verbundenen Unter- 0,00    0,00         0,00         0,00      16.808.815,72 16.808.815,72
+        nehmen
+        Beteiligungen        1.522.977,97     0,00         0,00      1.522.977,97 5.221.144,20 5.325.607,49
+        Wertpapiere des Anlagevermö- 0,00     0,00         0,00         0,00         305,00       305,00
+        gens
+        Sonstige Ausleihungen   0,00          0,00         0,00         0,00      3.310.117,24 3.301.169,73
+        Zwischensumme Finanzanlagen 1.522.977,97 0,00      0,00      1.522.977,97 25.340.382,16 25.435.897,94
+        Gesamtsumme Anlagevermö- 90.723.092,13 3.552.882,51 1.012.736,86 93.263.237,78 76.356.257,82 71.889.464,93
+        gen
+                                          Konzern-Anlagevermögen zum 31.12.2025 in Euro
+                                                der Stadtwerke Ettlingen GmbH
+
+                                                        Anschaffungs- und Herstellungskosten
+                                     Stand am 1.1.2025 Zugang       Umbuchung      Abgang   Stand am 31.12.2025
+        Immaterielle Vermögensgegenstände
+        Entgeltlich erworbene Konzessionen und 3.603.223,46 19.278,00 45.840,81      0,00      3.668.342,27
+        ähnliche Rechte
+        Geschäfts-oder Firmenwert       481.405,94       0,00          0,00          0,00       481.405,94
+        Summe Immaterielle Vermögensgegenstände 4.084.629,40 19.278,00 45.840,81     0,00      4.149.748,21
+        Sachanlagen
+        Grundstücke und Bauten einschließlich der 49.020.050,71 275.626,43 2.797.876,16 709.372,49 51.384.180,81
+        Bauten auf fremden Grundstücken
+        Technische Anlagen und Maschinen 217.934.385,57 11.264.939,91 1.903.801,43 616.256,86 230.486.870,05
+        Andere Anlagen, Betriebs- und Geschäftsaus- 9.745.817,12 623.404,69 19.045,37 124.842,85 10.263.424,33
+        stattung
+        Anlagen im Bau                  3.619.945,45  4.214.591,07 -4.766.563,77   48.177,67   3.019.795,08
+        Summe Sachanlagen              280.320.198,85 16.378.562,10 -45.840,81   1.498.649,87 295.154.270,27
+        Zwischensumme                  284.404.828,25 16.397.840,10    0,00      1.498.649,87 299.304.018,48
+        Finanzanlagen
+        Beteiligungen                   6.888.585,46  180.000,00       0,00       284.463,29   6.784.122,17
+        Wertpapiere des Anlagevermögens   505,00         0,00          0,00          0,00         505,00
+
+                                                      – Seite 17 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 18 ===
+Anschaffungs- und Herstellungskosten
+                                     Stand am 1.1.2025 Zugang       Umbuchung      Abgang   Stand am 31.12.2025
+        Sonstige Ausleihungen           3.301.169,73   8.947,51        0,00          0,00      3.310.117,24
+        Summe Finanzanlagen            10.190.260,19  188.947,51       0,00       284.463,29   10.094.744,41
+        Gesamtsumme Anlagevermögen     294.595.088,44 16.586.787,61    0,00      1.783.113,16 309.398.762,89
+                                            Abschreibungen                           Restbuchwerte
+                          Stand am 1.1.2025 Zugang       Abgang  Stand am 31.12.2025 Stand am 31.12.2025 Stand am 31.12.2024
+        Immaterielle Vermögensgegen-
+        stände
+        Entgeltlich erworbene Konzes- 3.431.915,26 90.262,15 0,00    3.522.177,41  146.164,86   171.308,20
+        sionen und ähnliche Rechte
+        Geschäfts-oder Firmenwert 433.265,31 48.140,63     0,00       481.405,94      0,00       48.140,63
+        Summe Immaterielle Vermö- 3.865.180,57 138.402,78  0,00      4.003.583,35  146.164,86   219.448,83
+        gensgegenstände
+        Sachanlagen
+        Grundstücke und Bauten ein- 34.394.227,54 853.172,44 708.791,33 34.538.608,65 16.845.572,16 14.625.823,17
+        schließlich der Bauten auf frem-
+        den Grundstücken
+        Technische Anlagen und Ma- 141.256.821,20 5.468.371,95 509.292,73 146.215.900,42 84.270.969,63 76.677.564,37
+        schinen
+        Andere Anlagen, Betriebs- und 7.323.818,20 658.038,73 124.394,02 7.857.462,91 2.405.961,42 2.421.998,92
+        Geschäftsausstattung
+        Anlagen im Bau          0,00          0,00         0,00         0,00      3.019.795,08 3.619.945,45
+        Summe Sachanlagen   182.974.866,94 6.979.583,12 1.342.478,08 188.611.971,98 106.542.298,29 97.345.331,91
+        Zwischensumme       186.840.047,51 7.117.985,90 1.342.478,08 192.615.555,33 106.688.463,15 97.564.780,74
+        Finanzanlagen
+        Beteiligungen        1.522.977,97     0,00         0,00      1.522.977,97 5.261.144,20 5.365.607,49
+        Wertpapiere des Anlagevermö- 0,00     0,00         0,00         0,00         505,00       505,00
+        gens
+        Sonstige Ausleihungen   0,00          0,00         0,00         0,00      3.310.117,24 3.301.169,73
+        Summe Finanzanlagen  1.522.977,97     0,00         0,00      1.522.977,97 8.571.766,44 8.667.282,22
+        Gesamtsumme Anlagevermö- 188.363.025,48 7.117.985,90 1.342.478,08 194.138.533,30 115.260.229,59 106.232.062,96
+        gen
+                                                  Konzern-Eigenkapitalspiegel
+                                                      – Seite 18 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 19 ===
+der Stadtwerke Ettlingen GmbH in T€
+
+                                                                     Erwirtschaftetes EK
+                                    gezeichnetes Kapital Kapitalrücklage andere Gewinnrücklagen Ergebnisvortrag Jahrsüberschuss
+        Stand 1.1.2024                 13.000.000,00 21.227.186,60 10.544.948,48 -8.864.705,67 2.366.381,18
+        Übrige Veränderungen
+        Ergebnisverwendung des Vorjahres   0,00          0,00          0,00      2.366.381,18  -2.366.381,18
+        Konzernjahresfehlbetrag(-) / überschuss(+) 0,00  0,00          0,00          0,00       425.745,79
+        Einlage des Gesellschafters        0,00          0,00          0,00          0,00          0,00
+        Konzerngesamtergebnis              0,00          0,00          0,00      2.366.381,18  -1.940.635,39
+        Stand 31.12.2024               13.000.000,00 21.227.186,60 10.544.948,48 -6.498.324,49  425.745,79
+        Übrige Veränderungen
+        Ergebnisverwendung des Vorjahres   0,00          0,00          0,00       425.745,79    -425.745,79
+        Konzernjahresfehlbetrag(-) / überschuss(+) 0,00  0,00          0,00          0,00       -494.653,79
+        Einlage des Gesellschafters        0,00          0,00          0,00          0,00          0,00
+        Konzerngesamtergebnis              0,00          0,00          0,00       425.745,79    -920.399,58
+        Stand 31.12.2025               13.000.000,00 21.227.186,60 10.544.948,48 -6.072.578,70  -494.653,79
+                                                 Neubewertungsrücklage Eigenes EK Minderheiten Gesamtes EK
+        Stand 1.1.2024                                8.398.867,50 46.672.678,09 3.990.123,31  50.662.801,40
+        Übrige Veränderungen
+        Ergebnisverwendung des Vorjahres                 0,00          0,00          0,00          0,00
+        Konzernjahresfehlbetrag(-) / überschuss(+)       0,00       425.745,79    -40.867,95    384.877,84
+        Einlage des Gesellschafters                      0,00          0,00          0,00          0,00
+        Konzerngesamtergebnis                            0,00       425.745,79    -40.867,95    384.877,84
+        Stand 31.12.2024                              8.398.867,50 47.098.423,88 3.949.255,36  51.047.679,24
+        Übrige Veränderungen
+        Ergebnisverwendung des Vorjahres                 0,00          0,00          0,00          0,00
+        Konzernjahresfehlbetrag(-) / überschuss(+)       0,00       -494.653,79   -34.284,45    -528.938,24
+        Einlage des Gesellschafters                      0,00          0,00          0,00          0,00
+        Konzerngesamtergebnis                            0,00       -494.653,79   -34.284,45    -528.938,24
+        Stand 31.12.2025                              8.398.867,50 46.603.770,09 3.914.970,91  50.518.741,00
+                                                 Konzern-Kapitalflussrechnung
+
+                                                      – Seite 19 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 20 ===
+der Stadtwerke Ettlingen GmbH in T€
+
+                                                                       2025          2024       Veränderg.
+        Periodenergebnis                                               -495          426           -921
+        Abschreibungen (+)auf Gegenstände des Anlagevermögens         7.118         6.850          268
+        Zunahme (+) der Rückstellungen                                 -44           188           -232
+        Sonstige zahlungsunwirksame Erträge (-)                        -545          -550           5
+        Gewinn (-) / Verlust (+) aus dem Abgangvon Gegenständen des Anlagevermögens 256 -24        280
+        Zunahme (-) der Vorräte, der Forderungen aus L + Lsowie anderer Aktiva, die nicht der Investitions- oderFinanzierungstätigkeit 2.737 -4.690 7.427
+        zuzuordnen sind
+        Zunahme (+) der Verbindlichkeiten aus L + Lsowie anderer Passiva, die nicht der Investitions-oder Finanzierungstätigkeit zuzu- -1.258 2.775 -4.033
+        ordnen sind
+        Sonstige Beteiligungserträge                                   -486          -335          -151
+        Zinssaldo Aufwand (+) / Ertrag (-)                            1.242         1.046          196
+        Ertragsteueraufwand (+)                                       -1.092         347          -1.439
+        Ertragsteuerzahlungen (-)                                      -44           -44            0
+        Cashflow aus der laufenden Geschäftstätigkeit                 7.389         5.989         1.400
+        Einzahlungen aus Abgängenvon Gegenständen des Sachanlagevermögens -100       118           -218
+        Auszahlungen für Investitionen in das Sachanlagevermögen(saldiert mit Baukostenzuschüssen) -15.700 -9.659 -6.041
+        Auszahlungenfür Investitionen in das immaterielle Anlagevermögen -19         -32            13
+        Einzahlungen aus Abgängen aus dem Finanzanlagevermögen incl. erfolgsneutraler Ausschüttungen 284 180 104
+        Auszahlungen für Investitionen in das Finanzanlagevermögen     -189           -9           -180
+        Erhaltene Zinsen (+)                                            31            56           -25
+        Erhaltene Dividenden (+)                                       486           335           151
+        Cashflow aus der Investitionstätigkeit                        -15.207       -9.011        -6.196
+        Einzahlungen aus der Aufnahme von (Finanz-) Krediten          11.900        7.800         4.100
+        Gezahlte Zinsen (-)                                           -1.204        -1.007         -197
+        Auszahlungen aus der Tilgung von (Finanz-) Krediten           -5.706        -5.365         -341
+        Cashflow aus der Finanzierungstätigkeit                       4.990         1.428         3.562
+        Zahlungswirksame Veränderungendes Finanzmittelfonds           -2.828        -1.594        -1.234
+        Finanzmittelfonds am Anfang der Periode                        785          2.379         -1.594
+        Finanzmittelfonds am Ende der Periode                         -2.043         785          -2.828
+        Zusammensetzung Finanzmittelfonds
+        Kasse                                                           34            32
+                                                      – Seite 20 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 26 ===
+3.2 Finanzlage
+        Die Cashflow Rechnung informiert über die Entwicklung der Liquidität der SWE:
+        Cashflow Rechnung
+                .
+        in T€                                                          2025          2024      Veränderung
+        Periodenergebnis                                               -216          741           -957
+        + Abschreibungenauf Gegenstände des Anlagevermögens           3.553         3.416          137
+        + Zunahme der Rückstellungen                                  -1.865         334          -2.199
+        - Sonstige zahlungsunwirksame Erträge und Aufwendungen         -152          -146           -6
+        - Gewinn aus dem Abgangvon Gegenständen des Anlagevermögens    271           -19           290
+        - Zunahme der Vorräte, der Forderungen aus L + L, sowie anderer Aktiva, die nicht der Investitions- oder Finanzierungstätigkeit 377 -6.616 6.993
+        zuzuordnen sind
+        + Zunahme der Verbindlichkeiten aus L + Lsowie anderer Passiva, die nicht der Investitions-oder Finanzierungstätigkeit zuzuord- -684 5.369 -6.053
+        nen sind
+        +/- Sonstiger Beteiligungsaufwand/ertrag                      1.967         1.519          448
+        +/ - Zinssaldo Aufwand / Ertrag                                122           121            1
+        + Erhaltene Zinsen                                             263           287           -24
+        - Gezahlte Zinsen                                              -12           -17            5
+        = Cashflow aus der laufenden Geschäftstätigkeit               3.624         4.989         -1.365
+        + Einzahlungen aus Abgängen von immateriellen Vermögensgegenständen und des Sachanlagevermögens -114 94 -208
+        - Auszahlungenfür Investitionen in das Sachanlagevermögen(saldiert mit Baukostenzuschüssen) -8.219 -4.585 -3.634
+        - Auszahlungenfür Investitionen in das immaterielle Anlagevermögen 0         -32            32
+        + Einzahlungen aus Abgängen aus dem Finanzanlagevermögen incl. erfolgsneutraler Ausschüttungen 284 180 104
+        - Auszahlungenfür Investitionen in das Finanzanlagevermögen    -189           -9           -180
+        + Bezahlte / Erhaltene Dividenden                             -1.369         963          -2.332
+        = Cashflow aus der Investitionstätigkeit                      -9.607        -3.389        -6.218
+        + Einzahlungenaus der Aufnahme von (Finanz-) Krediten         6.000           0           6.000
+        - gezahlte Zinsen                                              -371          -390           19
+        - Auszahlungenaus der Tilgung von (Finanz-) Krediten          -2.713        -2.740          27
+        = Cashflow aus der Finanzierungstätigkeit                     2.916         -3.130        6.046
+        = Zahlungswirksame Veränderungendes Finanzmittelfonds         -3.067        -1.530        -1.537
+        + Finanzmittelfonds am Anfang der Periode                      655          2.185         -1.530
+        = Finanzmittelfonds am Ende der Periode                       -2.412         655          -3.067
+        Zusammensetzung Finanzmittelfonds
+        Kasse                                                           33            32
+                                                      – Seite 26 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 28 ===
+Bei der hohen Volatilität der Energiepreise besteht grundsätzlich die Gefahr, dass der Einkaufspreis bei der Beschaffung zukünftiger Mengen über dem Marktpreis zum Zeitpunkt des Vertragsabschlusses mit dem Endkunden liegt. Um dieses Margenrisiko zu reduzieren,
+        werden Tranchen für große Kunden separat bezogen. Die Übereinstimmung der Laufzeiten von Ein- und Verkauf ermöglicht die Eliminierung dieses Preisänderungsrisikos für einen großen Teil der Absatzmenge.
+        Der Energieeinkauf für die Tarifkundenmengen erfolgt ebenfalls über das Prinzip der Tranchenbeschaffung. Auf Basis kontinuierlicher Marktbeobachtungen werden dabei zu unterschiedlichsten Zeitpunkten und über einen längeren Zeitraum im Voraus Teilmengen beschafft.
+        Nach den turbulenten Ereignissen bei den Strom- und Gasbeschaffungspreise in den Vorjahren hat sich die Beschaffungssituation im Jahr 2025 wieder normalisiert. Wie sich die Preise in Zukunft entwickeln, hängt unseres Erachtens jedoch weiterhin stark von den
+        geopolitischen Entwicklungen ab und kann nicht abschließend eingeschätzt werden. Durch eine sehr konservative und vorausschauende Energiebeschaffung wird versucht, diesem Risiko so weit wie möglich entgegenzuwirken.
+        Generell bestehen bei der Strom- und Gasbelieferung von Endkunden neben den Kredit- und Ausfallrisiken auch weitreichende Absatzrisiken. Meist sind diese beeinflusst durch Temperaturschwankungen (Lieferung von Heizgas und -strom) oder konjunkturelle Effekte bei
+        den Großkunden. Das Risiko der Temperaturschwankungen bei der Heizgasbelieferung von Endkunden wird aktuell durch die Vereinbarung einer Temperaturbereinigung mit dem Lieferanten der Residualmenge auf ein Minimum reduziert. Die SWE handeln Energiemengen
+        nur zum Zwecke der Kundenbelieferung, es wird kein Eigenhandel betrieben. Der Umfang der Netznutzung ist anfällig in Bezug auf Konjunktur- und Wetterschwankungen.
+        Die zunehmenden geopolitischen Spannungen, die sich weiterhin abzeichnenden wirtschaftlichen Schwächen in Deutschland sowie die Nachwirkungen der Energiekrise haben weitreichende Auswirkungen auf die globale Wirtschaft, die Energieversorgungssicherheit, die
+        Energiepreisentwicklung und die Zahlungsmoral. Es werden erhebliche Risiken in der Zukunft gesehen, die aber in ihrem Ausmaß nur sehr schwer einzuschätzen sind.
+        Die aktuell politisch geführte Diskussion in Deutschland über die Art der Energieerzeugung, die Verwendung von Energieträgern, über die Wärmewende und damit auch über die Zukunft von Erdgas als Primärenergielieferant stellen den Teil des Geschäftsmodels der
+        SWN als Gasnetzgesellschaft in Frage. Inwieweit und in welcher Form Gasnetze in Zukunft noch benötigt werden ist aktuell sehr schwer einzuschätzen.
+        Die fortschreitende Regulierung der Netzentgelte und die Liberalisierung des Strom- und Gasmarktes führen weiterhin zu steigenden Belastungen und steigendem Wettbewerb bei den Energieversorgungsunternehmen. Die ständigen Neuerungen, Anpassungen und Vorgaben
+        von Politik und Regulierungsbehörden haben sehr starke Auswirkungen auf die internen Prozesse und Arbeitsabläufe sowie die verwendete Software. Vor besondere Herausforderungen stellt die Gesellschaft dabei der Messstellenbetrieb mit den Ausbauvorgaben der
+        Intelligenten Messysteme dar. Die geforderten Änderungen bringen die Gesellschaft an ihre Leistungsfähigkeitsgrenze. Das betrifft sowohl die umfangreichen Berichts- und Meldepflichten als auch den Druck auf die Netzentgelte.
+        Zur Finanzierung dienen neben einem hohen Eigenkapital die eigenkapitalähnlichen Positionen Sonderposten und Ertragszuschüsse sowie die Rückstellungen. Das daneben benötigte Fremdkapital ist zu einem großen Teil auf Basis fester Zinsen finanziert. Es wurden
+        Zinssicherungsbausparverträge abgeschlossen, die angespart wurden. Das verbleibende Zinsrisiko wird durch regelmäßige Marktbeobachtungen minimiert.
+        Es sind alle bekannten Risiken durch entsprechende Rückstellungen ausreichend gedeckt, soweit solche Rückstellungen zulässig sind. Bestandsgefährdende Risiken lassen sich derzeit nicht erkennen.
+        Aus den Wirtschaftsplänen der Konzerngesellschaften sind folgende Umsatz-, Investitions- und Ergebnisgrößen für das Jahr 2026 enthalten.
+        Angaben aus dem Wirtschaftsplan 2026
+                         .
+        in T€                                                         SWE           SWN          GVMD
+        Umsatzerlöse                                                  87.575        34.663        2.737
+        Investitionen                                                 11.372        8.322         1.420
+        Jahresergebnis                                                 944           665           100
+        Auch in Zukunft werden die SWE die Energiewende in der Region und damit auch in Deutschland mit den zur Verfügung stehenden Mitteln unterstützen. Der weitere Ausbau der erneuerbaren Energien liegt ebenfalls im Fokus der Geschäftsführung. Hier ist eine starke
+        Kooperation mit der Beteiligung „BBEK Energie GmbH“ und der „Bürgerenergiegenossenschaft Ettlingen“ vorgesehen. Die PV-Freiflächenanlage Hagbruch wurde im Vorjahr mit einer Leistung von 3.967 kWp in Betrieb genommen. Die Bürgerenergiegenossenschaft
+        Ettlingen hat bereits im Vorjahr ca. 42% der Anlage übernommen, die restlichen Anteile wurden im 1. Quartal 2025 an die BBEK Energie GmbH veräußert. Da es nicht gelungen ist, die Stoffströme zu sichern, wurde die geplante Biomassevergärungsanlage auf Ettlinger
+        Gemarkung nicht realisiert. Die weiter Projektentwicklung wurde daher eingestellt.
+        Die Gesellschaft vergab im Berichtsjahr mehrere Machbarkeitsstudien zur Errichtung und Erweiterung von Anlagen zur Nahwärmeerzeugung sowie der entsprechenden Verteilnetze. Erste Erkenntnisse werden im Geschäftsjahr 2026 erwartet. Die Nachverdichtung und
+        weitere Anschlüsse an das Wärmenetz stehen weiterhin im Fokus.
+        Die Stadt Ettlingen ist der Initiative des Landkreises Karlsruhe für eine flächendeckende Versorgung der Bevölkerung mit schnellem Internet beigetreten. Die SWE haben im Auftrag für die Stadt Ettlingen begonnen, ein Leerrohrsystem für den Aufbau eines Glasfaser-
+        breitbandnetzes zu verlegen. Die begonnenen Maßnahmen werden fortgeführt. Der zweite Bauabschnitt im Bereich des Gewerbegebietes Ettlingen West konnte abgeschlossen werden. Weitere Vereinbarungen für den Breitbandausbau werden zwischen der Stadt Ettlingen
+        und den SWE abgestimmt.
+                                                      – Seite 28 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 34 ===
+2024                      Strom Netz     Gas Netz      Sonstige
+        17. Jahresüberschuss / -fehlbetrag            740.964,64    -131.615,36   -120.198,57   992.778,57
+
+                                                     Sparten-Bilanzen
+
+                                           der Stadtwerke Ettlingen GmbH zum 31.12.2025
+
+        Aktiva
+
+                                                         in €       Strom Netz     Gas Netz      Sonstige
+        A. Anlagevermögen
+        I. Immaterielle Vermögensgegenstände
+        Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an 83.471,09 0,00 0,00 83.471,09
+        solchen Rechten und Werten
+        Summe Immaterielle Vermögensgegenstände        83.471,09       0,00          0,00        83.471,09
+        II. Sachanlagen
+        1. Grundstücke und Bauten einschließlich der Bauten auf fremden Grundstücken 16.161.557,03 302.492,89 186.260,54 15.672.803,60
+        2. Technische Anlagen und Maschinen          31.375.455,40     0,00          0,00      31.375.455,40
+        3. Andere Anlagen, Betriebs- u. Geschäftsausstattung 1.487.986,62 0,00       0,00      1.487.986,62
+        4. Anlagen im Bau                             1.907.405,52     0,00          0,00      1.907.405,52
+        Summe Sachanlagen                            50.932.404,57  302.492,89    186.260,54   50.443.651,14
+        III. Finanzanlagen
+        1. Anteile an verbundenen Unternehmen        16.808.815,72     0,00          0,00      16.808.815,72
+        2. Beteiligungen                              5.221.144,20     0,00          0,00      5.221.144,20
+        3. Wertpapiere des Anlagevermögens              305,00         0,00          0,00         305,00
+        4. sonstige Ausleihungen.                     3.310.117,24     0,00          0,00      3.310.117,24
+        Summe Finanzanlagen                          25.340.382,16     0,00          0,00      25.340.382,16
+        Summe Anlagevermögen                         76.356.257,82  302.492,89    186.260,54   75.867.504,39
+        B. Umlaufvermögen
+        I. Vorräte
+        Roh-, Hilfs- und Betriebsstoffe               130.118,59       0,00          0,00       130.118,59
+        Summe Vorräte                                 130.118,59       0,00          0,00       130.118,59
+        II. Forderungen und sonstige Vermögensgegenstände
+
+                                                      – Seite 34 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 35 ===
+in €       Strom Netz     Gas Netz      Sonstige
+        1. Forderungen aus Lieferungen und Leistungen 10.912.708,97    0,00          0,00      10.912.708,97
+        2. Forderungen gegen verbundene Unternehmen   5.585.726,72     0,00          0,00      5.585.726,72
+        3. Forderungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis besteht 356.093,14 0,00 0,00 356.093,14
+        4. Forderungen an den Gesellschafter          1.133.166,26     0,00          0,00      1.133.166,26
+        5. Sonstige Vermögensgegenstände              618.489,05       0,00          0,00       618.489,05
+        Summe Forderungen und sonstige Vermögensgegenstände 18.606.184,14 0,00       0,00      18.606.184,14
+        III. Kassenbestand, Guthaben bei Kreditinstituten 80.348,47    0,00          0,00        80.348,47
+        Summe Umlaufvermögen                         18.816.651,20     0,00          0,00      18.816.651,20
+        C. Rechnungsabgrenzungsposten                  33.500,00       0,00          0,00        33.500,00
+        Summe Aktiva                                 95.206.409,02  302.492,89    186.260,54   94.717.655,59
+        Passiva
+                                                         in €       Strom Netz     Gas Netz      Sonstige
+        A. Eigenkapital
+        I. Gezeichnetes Kapital                      13.000.000,00     0,00          0,00      13.000.000,00
+        II. Kapitalrücklage                          19.245.847,03     0,00          0,00      19.245.847,03
+        III. Gewinnrücklagen
+        andere Gewinnrücklagen                       10.450.000,00     0,00          0,00      10.450.000,00
+        Summe Gewinnrücklagen                        10.450.000,00     0,00          0,00      10.450.000,00
+        IV. Verlust- / Gewinnvortrag                  2.591.774,59 -3.834.600,33 -1.317.500,07 7.743.874,99
+        V. Jahresüberschuss / -fehlbetrag             -216.069,27   -35.014,81    -81.928,82    -99.125,64
+        Summe Eigenkapital                           45.071.552,35 -3.869.615,14 -1.399.428,89 50.340.596,38
+        B. Sonderposten
+        1. Sonderposten für Investitionszuschüsse des Anlagevermögens 2.985.349,00 0,00 0,00   2.985.349,00
+        Summe Sonderposten                            2.985.349,00     0,00          0,00      2.985.349,00
+        C. Empfangene Ertragzuschüsse                    0,00          0,00          0,00          0,00
+        D. Rückstellungen
+        1. Rückstellungen für Pensionen und ähnliche Verpflichtungen 1.223.947,00 408.264,63 232.356,40 583.325,97
+        2. Steuerrückstellungen                       245.500,00    -182.100,00   -139.200,00   566.800,00
+        3. Sonstige Rückstellungen                    3.143.733,00  112.067,68     67.608,04   2.964.057,28
+        Summe Rückstellungen                          4.613.180,00  338.232,31    160.764,44   4.114.183,25
+        E. Verbindlichkeiten
+        1. Verbindlichkeiten ggü. Kreditinstituten   21.290.148,01  917.717,79   2.925.225,45  17.447.204,77
+
+                                                      – Seite 35 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 36 ===
+in €       Strom Netz     Gas Netz      Sonstige
+        2. Verbindlichkeiten aus Lieferungen und Leistungen 5.760.910,63 0,00        0,00      5.760.910,63
+        3. Verbindlichkeiten gegenüber verbundenen Unternehmen 5.633.880,53 0,00     0,00      5.633.880,53
+        4. Verbindlichkeiten gegenüber Unternehmen, mit denen ein Beteiligungsverhältnis besteht 630.220,01 0,00 0,00 630.220,01
+        5. Verbindlichkeiten gegenüber dem Gesellschafter 0,00         0,00          0,00          0,00
+        6. Sonstige Verbindlichkeiten                 8.896.414,19     0,00          0,00      8.896.414,19
+        davon aus Steuern                             3.894.896,11     0,00          0,00      3.894.896,11
+        Summe Verbindlichkeiten                      42.211.573,37  917.717,79   2.925.225,45  38.368.630,13
+        F. Ausgleichsposten für Entkonsolidierung                   2.916.157,93 -1.500.300,46 -1.415.857,47
+        G. Rechnungsabgrenzungsposten                 324.754,30       0,00          0,00       324.754,30
+        Summe Passiva                                95.206.409,02  302.492,89    186.260,54   94.717.655,59
+                                                      Sparten-Bilanzen
+
+                                           der Stadtwerke Ettlingen GmbH zum 31.12.2024
+
+        Aktiva
+                                                         in €       Strom Netz     Gas Netz      Sonstige
+        A. Anlagevermögen
+        I. Immaterielle Vermögensgegenstände
+        Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an 99.955,55 0,00 0,00 99.955,55
+        solchen Rechten und Werten
+        Summe Immaterielle Vermögensgegenstände        99.955,55       0,00          0,00        99.955,55
+        II. Sachanlagen
+        1. Grundstücke und Bauten einschließlich der Bauten auf fremden Grundstücken 14.084.358,04 307.546,47 177.597,25 13.599.214,32
+        2. Technische Anlagen und Maschinen          27.326.150,12     0,00          0,00      27.326.150,12
+        3. Andere Anlagen, Betriebs- u. Geschäftsausstattung 1.589.973,92 0,00       0,00      1.589.973,92
+        4. Anlagen im Bau                             3.353.129,36     0,00          0,00      3.353.129,36
+        Summe Sachanlagen                            46.353.611,44  307.546,47    177.597,25   45.868.467,72
+        III. Finanzanlagen
+        1. Anteile an verbundenen Unternehmen        16.808.815,72     0,00          0,00      16.808.815,72
+        2. Beteiligungen                              5.325.607,49     0,00          0,00      5.325.607,49
+        3. Wertpapiere des Anlagevermögens              305,00         0,00          0,00         305,00
+
+                                                      – Seite 36 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 37 ===
+in €       Strom Netz     Gas Netz      Sonstige
+        4. sonstige Ausleihungen.                     3.301.169,73     0,00          0,00      3.301.169,73
+        Summe Finanzanlagen                          25.435.897,94     0,00          0,00      25.435.897,94
+        Summe Anlagevermögen                         71.889.464,93  307.546,47    177.597,25   71.404.321,21
+        B. Umlaufvermögen
+        I. Vorräte
+        Roh-, Hilfs- und Betriebsstoffe               1.463.057,88     0,00          0,00      1.463.057,88
+        Summe Vorräte                                 1.463.057,88     0,00          0,00      1.463.057,88
+        II. Forderungen und sonstige Vermögensgegenstände
+        1. Forderungen aus Lieferungen und Leistungen 10.881.284,01    0,00          0,00      10.881.284,01
+        2. Forderungen gegen verbundene Unternehmen   2.488.886,87     0,00          0,00      2.488.886,87
+        3. Forderungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis besteht 116.600,27 0,00 0,00 116.600,27
+        4. Forderungen an den Gesellschafter          1.700.766,82     0,00          0,00      1.700.766,82
+        5. Sonstige Vermögensgegenstände              3.061.663,65     0,00          0,00      3.061.663,65
+        Summe Forderungen und sonstige Vermögensgegenstände 18.249.201,62 0,00       0,00      18.249.201,62
+        III. Kassenbestand, Guthaben bei Kreditinstituten 654.564,16   0,00          0,00       654.564,16
+        Summe Umlaufvermögen                         20.366.823,66     0,00          0,00      20.366.823,66
+        C. Rechnungsabgrenzungsposten                  33.500,00       0,00          0,00        33.500,00
+        Summe Aktiva                                 92.289.788,59  307.546,47    177.597,25   91.804.644,87
+        Passiva
+                                                         in €       Strom Netz     Gas Netz      Sonstige
+        A. Eigenkapital
+        I. Gezeichnetes Kapital                      13.000.000,00     0,00          0,00      13.000.000,00
+        II. Kapitalrücklage                          19.245.847,03     0,00          0,00      19.245.847,03
+        III. Gewinnrücklagen
+        andere Gewinnrücklagen                       10.450.000,00     0,00          0,00      10.450.000,00
+        Summe Gewinnrücklagen                        10.450.000,00     0,00          0,00      10.450.000,00
+        IV. Verlust- / Gewinnvortrag                  1.850.809,95 -3.702.984,97 -1.197.301,50 6.751.096,42
+        V. Jahresüberschuss / -fehlbetrag             740.964,64    -131.615,36   -120.198,57   992.778,57
+        Summe Eigenkapital                           45.287.621,62 -3.834.600,33 -1.317.500,07 50.439.722,02
+        B. Sonderposten
+        1. Sonderposten für Investitionszuschüsse des Anlagevermögens 3.085.145,24 0,00 0,00   3.085.145,24
+        Summe Sonderposten                            3.085.145,24     0,00          0,00      3.085.145,24
+
+                                                      – Seite 37 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 38 ===
+in €       Strom Netz     Gas Netz      Sonstige
+        C. Empfangene Ertragzuschüsse                    0,00          0,00          0,00          0,00
+        D. Rückstellungen
+        1. Rückstellungen für Pensionen und ähnliche Verpflichtungen 1.312.748,00 408.264,63 232.356,40 672.126,97
+        2. Steuerrückstellungen                       1.858.000,00  -182.100,00   -139.200,00  2.179.300,00
+        3. Sonstige Rückstellungen                    3.306.975,00  114.272,28     65.036,00   3.127.666,72
+        Summe Rückstellungen                          6.477.723,00  340.436,91    158.192,40   5.979.093,69
+        E. Verbindlichkeiten
+        1. Verbindlichkeiten ggü. Kreditinstituten   15.509.340,46  846.021,09   2.896.546,77  11.766.772,60
+        2. Verbindlichkeiten aus Lieferungen und Leistungen 7.033.915,08 0,00        0,00      7.033.915,08
+        3. Verbindlichkeiten gegenüber verbundenen Unternehmen 3.588.668,35 0,00     0,00      3.588.668,35
+        4. Verbindlichkeiten gegenüber Unternehmen, mit denen ein Beteiligungsverhältnis besteht 169.639,08 0,00 0,00 169.639,08
+        5. Verbindlichkeiten gegenüber dem Gesellschafter 0,00         0,00          0,00          0,00
+        6. Sonstige Verbindlichkeiten                10.804.852,91     0,00          0,00      10.804.852,91
+        davon aus Steuern                             4.880.715,54     0,00          0,00      4.880.715,54
+        Summe Verbindlichkeiten                      37.106.415,88  846.021,09   2.896.546,77  33.363.848,02
+        F. Ausgleichsposten für Entkonsolidierung                   2.955.688,80 -1.559.641,85 -1.396.046,95
+        G. Rechnungsabgrenzungsposten                 332.882,85       0,00          0,00       332.882,85
+        Summe Passiva                                92.289.788,59  307.546,47    177.597,25   91.804.644,87
+
+                                      Bestätigungsvermerk des unabhängigen Abschlussprüfers
+
+        An die Stadtwerke Ettlingen GmbH, Ettlingen
+        VERMERK ÜBER DIE PRÜFUNG DES JAHRESABSCHLUSSES UND DES ZUSAMMENGEFASSTEN LAGEBERICHTS DES MUTTERUNTERNEHMENS
+        PRÜFUNGSURTEILE
+        Wir haben den Jahresabschluss der Stadtwerke Ettlingen GmbH, Ettlingen, - bestehend aus der Bilanz zum 31. Dezember 2025 und der Gewinn- und Verlustrechnung für das Geschäftsjahr vom 01. Januar 2025 bis zum 31. Dezember 2025 sowie dem zusammengefassten
+        Anhang, einschließlich der Darstellung der Bilanzierungs- und Bewertungsmethoden - geprüft. Darüber hinaus haben wir den zusammengefassten Lagebericht der Stadtwerke Ettlingen GmbH für das Geschäftsjahr vom 01. Januar 2025 bis zum 31. Dezember 2025 geprüft.
+        Nach unserer Beurteilung aufgrund der bei der Prüfung gewonnenen Erkenntnisse
+        - entspricht der beigefügte Jahresabschluss in allen wesentlichen Belangen den deutschen, für Kapitalgesellschaften geltenden handelsrechtlichen Vorschriften und vermittelt unter Beachtung der deutschen Grundsätze ordnungsmäßiger Buchführung ein den tatsächlichen
+        Verhältnissen entsprechendes Bild der Vermögens- und Finanzlage der Gesellschaft zum 31.12.2025 sowie ihrer Ertragslage für das Geschäftsjahr vom 01.01.2025 bis zum 31.12.2025 und
+        - vermittelt der beigefügte Lagebericht insgesamt ein zutreffendes Bild von der Lage der Gesellschaft. In allen wesentlichen Belangen steht dieser Lagebericht in Einklang mit dem Jahresabschluss, entspricht den deutschen gesetzlichen Vorschriften und stellt die Chancen
+        und Risiken der zukünftigen Entwicklung zutreffend dar.
+        Gemäß § 322 Abs. 3 Satz 1 HGB erklären wir, dass unsere Prüfung zu keinen Einwendungen gegen die Ordnungsmäßigkeit des Jahresabschlusses und des Lageberichts geführt hat.
+
+                                                      – Seite 38 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 39 ===
+VERMERK ÜBER DIE PRÜFUNG DES KONZERNABSCHLUSSES UND DES ZUSAMMENGEFASSTEN LAGEBERICHTS
+        Wir haben den Konzernabschluss der Stadtwerke Ettlingen GmbH, Ettlingen, und ihrer Tochtergesellschaften - bestehend aus der Konzernbilanz zum 31. Dezember 2025, der Konzern-Gewinn- und Verlustrechnung, dem Konzerneigenkapitalspiegel und der Konzernka-
+        pitalflussrechnung für das Geschäftsjahr vom 01. Januar 2025 bis zum 31. Dezember 2025 sowie dem Konzernanhang, einschließlich der Darstellung der Bilanzierungs- und Bewertungsmethoden - geprüft. Darüber hinaus haben wir den zusammengefassten Lagebericht
+        der Stadtwerke Ettlingen GmbH für das Geschäftsjahr vom 01. Januar 2025 bis zum 31. Dezember 2025 geprüft.
+        Nach unserer Beurteilung aufgrund der bei der Prüfung gewonnenen Erkenntnisse
+        - entspricht der beigefügte Konzernabschluss in allen wesentlichen Belangen den deutschen, für Kapitalgesellschaften geltenden handelsrechtlichen Vorschriften und vermittelt unter Beachtung der deutschen Grundsätze ordnungsmäßiger Buchführung ein den tatsächlichen
+        Verhältnissen entsprechendes Bild der Vermögens- und Finanzlage des Konzerns zum 31.12.2025 sowie seiner Ertragslage für das Geschäftsjahr vom 01.01.2025 bis zum 31.12.2025 und
+        - vermittelt der beigefügte zusammengefasste Konzernlagebericht insgesamt ein zutreffendes Bild von der Lage des Konzerns. In allen wesentlichen Belangen steht dieser zusammengefasste Konzernlagebericht in Einklang mit dem Konzernabschluss, entspricht den
+        deutschen gesetzlichen Vorschriften und stellt die Chancen und Risiken der zukünftigen Entwicklung zutreffend dar.
+        Gemäß § 322 Abs. 3 Satz 1 HGB erklären wir, dass unsere Prüfung zu keinen Einwendungen gegen die Ordnungsmäßigkeit des Konzernabschlusses und des zusammengefassten Konzernlageberichts geführt hat.
+        GRUNDLAGE FÜR DIE PRÜFUNGSURTEILE
+        Wir haben unsere Prüfung des Jahres- und Konzernabschlusses und des zusammengefassten Lageberichts in Übereinstimmung mit § 317 HGB unter Beachtung der vom Institut der Wirtschaftsprüfer (IDW) festgestellten deutschen Grundsätze ordnungsmäßiger Abschluss-
+        prüfung durchgeführt. Unsere Verantwortung nach diesen Vorschriften und Grundsätzen ist im Abschnitt „Verantwortung des Abschlussprüfers für die Prüfung des Jahres- und Konzernabschlusses und des Lageberichts“ unseres Bestätigungsvermerks weitergehend
+        beschrieben. Wir sind von dem Unternehmen unabhängig in Übereinstimmung mit den deutschen handelsrechtlichen und berufsrechtlichen Vorschriften und haben unsere sonstigen deutschen Berufspflichten in Übereinstimmung mit diesen Anforderungen erfüllt. Wir
+        sind der Auffassung, dass die von uns erlangten Prüfungsnachweise ausreichend und geeignet sind, um als Grundlage für unsere Prüfungsurteile zum Jahres- und Konzernabschluss und zum zusammengefassten Lagebericht zu dienen.
+        VERANTWORTUNG DES GESETZLICHEN VERTRETERS UND DES AUFSICHTSRATS FÜR DEN JAHRES- UND KONZERN-ABSCHLUSS UND DEN ZUSAMMENGEFASSTEN LAGEBERICHT
+        Der gesetzliche Vertreter ist verantwortlich für die Aufstellung des Jahres- und Konzernabschlusses, der den deutschen, für Kapitalgesellschaften geltenden handelsrechtlichen Vorschriften in allen wesentlichen Belangen entspricht, und dafür, dass der Jahres- und
+        Konzernabschluss unter Beachtung der deutschen Grundsätze ordnungsmäßiger Buchführung ein den tatsächlichen Verhältnissen entsprechendes Bild der Vermögens-, Finanz- und Ertragslage der Gesellschaft und des Konzerns vermittelt. Ferner ist der gesetzliche Vertreter
+        verantwortlich für die internen Kontrollen, die sie in Übereinstimmung mit den deutschen Grundsätzen ordnungsmäßiger Buchführung als notwendig bestimmt haben, um die Aufstellung eines Jahres- und Konzernabschlusses zu ermöglichen, der frei von wesentlichen
+        falschen Darstellungen aufgrund von dolosen Handlungen (d. h. Manipulationen der Rechnungslegung und Vermögensschädigungen) oder Irrtümern ist.
+        Bei der Aufstellung des Jahres- und Konzernabschlusses ist der gesetzliche Vertreter dafür verantwortlich, die Fähigkeit der Gesellschaft und des Konzerns zur Fortführung der Unternehmenstätigkeit zu beurteilen. Des Weiteren hat er die Verantwortung, Sachverhalte
+        in Zusammenhang mit der Fortführung der Unternehmenstätigkeit, sofern einschlägig, anzugeben. Darüber hinaus ist er dafür verantwortlich, auf der Grundlage des Rechnungslegungsgrundsatzes der Fortführung der Unternehmenstätigkeit zu bilanzieren, sofern dem
+        nicht tatsächliche oder rechtliche Gegebenheiten entgegenstehen.
+        Außerdem ist der gesetzliche Vertreter verantwortlich für die Aufstellung des zusammengefassten Lageberichts, der insgesamt ein zutreffendes Bild von der Lage der Gesellschaft vermittelt sowie in allen wesentlichen Belangen mit dem Jahres- und Konzernabschluss in
+        Einklang steht, den deutschen gesetzlichen Vorschriften entspricht und die Chancen und Risiken der zukünftigen Entwicklung zutreffend darstellt. Ferner ist der gesetzliche Vertreter verantwortlich für die Vorkehrungen und Maßnahmen (Systeme), die er als notwendig
+        erachtet hat, um die Aufstellung eines zusammengefassten Lageberichts in Übereinstimmung mit den anzuwendenden deutschen gesetzlichen Vorschriften zu ermöglichen, und um ausreichende geeignete Nachweise für die Aussagen im zusammengefassten Lagebericht
+        erbringen zu können.
+        Der Aufsichtsrat ist verantwortlich für die Überwachung des Rechnungslegungsprozesses der Gesellschaft zur Aufstellung des Jahres- und Konzernabschlusses und des zusammengefassten Lageberichts.
+        VERANTWORTUNG DES ABSCHLUSSPRÜFERS FÜR DIE PRÜFUNG DES JAHRES- UND KOZERNABSCHLUSSES UND DES LAGEBERICHTS
+        Unsere Zielsetzung ist, hinreichende Sicherheit darüber zu erlangen, ob der Jahres- und Konzernabschluss als Ganzes frei von wesentlichen falschen Darstellungen aufgrund von dolosen Handlungen oder Irrtümern ist, und ob der zusammengefasste Lagebericht insgesamt
+        ein zutreffendes Bild von der Lage der Gesellschaft vermittelt sowie in allen wesentlichen Belangen mit dem Jahres- und Konzernabschluss sowie mit den bei der Prüfung gewonnenen Erkenntnissen in Einklang steht, den deutschen gesetzlichen Vorschriften entspricht
+        und die Chancen und Risiken der zukünftigen Entwicklung zutreffend darstellt, sowie einen Bestätigungsvermerk zu erteilen, der unsere Prüfungsurteile zum Jahres- und Konzernabschluss und zum zusammengefassten Lagebericht beinhaltet.
+        Hinreichende Sicherheit ist ein hohes Maß an Sicherheit, aber keine Garantie dafür, dass eine in Übereinstimmung mit § 317 HGB unter Beachtung der vom Institut der Wirtschaftsprüfer (IDW) festgestellten deutschen Grundsätze ordnungsmäßiger Abschlussprüfung
+        durchgeführte Prüfung eine wesentliche falsche Darstellung stets aufdeckt. Falsche Darstellungen können aus dolosen Handlungen oder Irrtümern resultieren und werden als wesentlich angesehen, wenn vernünftigerweise erwartet werden könnte, dass sie einzeln oder
+        insgesamt die auf der Grundlage dieses Jahres und Konzernabschlusses und Lageberichts getroffenen wirtschaftlichen Entscheidungen von Adressaten beeinflussen.
+        Während der Prüfung üben wir pflichtgemäßes Ermessen aus und bewahren eine kritische Grundhaltung. Darüber hinaus
+        - identifizieren und beurteilen wir die Risiken wesentlicher falscher Darstellungen im Jahres- und Konzernabschluss und im zusammengefassten Lagebericht aufgrund von dolosen Handlungen oder Irrtümern, planen und führen Prüfungshandlungen als Reaktion auf
+        diese Risiken durch sowie erlangen Prüfungsnachweise, die ausreichend und geeignet sind, um als Grundlage für unsere Prüfungsurteile zu dienen. Das Risiko, dass eine aus dolosen Handlungen resultierende wesentliche falsche Darstellung nicht aufgedeckt wird, ist
+                                                      – Seite 39 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 41 ===
+- ob die Tätigkeitsabschlüsse in allen wesentlichen Belangen den deutschen Vorschriften des § 6b Abs. 3 Sätze 5 bis 7 EnWG entsprechen.
+        Ferner umfasst unsere Zielsetzung, einen Vermerk in den Bestätigungsvermerk aufzunehmen, der unsere Prüfungsurteile zur Einhaltung der Rechnungslegungspflichten nach § 6b Abs. 3 EnWG beinhaltet.
+        Die Prüfung der Einhaltung der Pflichten nach § 6b Abs. 3 Sätze 1 bis 5 EnWG zur Führung getrennter Konten umfasst die Beurteilung, ob die Zuordnung der Konten zu den Tätigkeiten nach § 6b Abs. 3 Sätze 1 bis 4 EnWG sachgerecht und nachvollziehbar erfolgt
+        ist und der Grundsatz der Stetigkeit beachtet wurde.
+        Unsere Verantwortung für die Prüfung der Tätigkeitsabschlüsse entspricht der im Abschnitt "Verantwortung des Abschlussprüfers für die Prüfung des Jahresabschlusses und des Lageberichts" hinsichtlich des Jahresabschlusses beschriebenen Verantwortung mit der
+        Ausnahme, dass wir für den jeweiligen Tätigkeitsabschluss keine Beurteilung der sachgerechten Gesamtdarstellung vornehmen können.
+        Stuttgart, 08. Juli 2026
+                                                         BW PARTNER
+                                                               .
+                                               Wirtschaftsprüfungsgesellschaft Steuerberatungsgesellschaft
+                                                    Susanne Hauser-Reh, Wirtschaftsprüferin
+                                                     Marius Henkel, Wirtschaftsprüfer
+        Bei Veröffentlichung oder Weitergabe des Jahres- und Konzernabschlusses und /oder zusammengefassten Lageberichts in einer von der bestätigten Fassung abweichenden Form bedarf es zuvor unserer erneuten Stellungnahme, sofern hierbei unser Bestätigungsvermerk
+        zitiert oder auf unsere Prüfung hingewiesen wird; auf § 328 HGB wird verwiesen.
+                                                  Bericht des Aufsichtsrats
+
+        Der Aufsichtsrat der Stadtwerke Ettlingen GmbH hat sich im Geschäftsjahr 2025 in vier ordentlichen Sitzungen und einer außerordentlichen Sitzung, jeweils in Präsenz, über den Geschäftsverlauf, die Lage der Gesellschaft, die Unternehmensstrategie sowie über Ereignisse
+        von besonderer Bedeutung unterrichten lassen. Er war in sämtliche Entscheidungen von grundlegender Bedeutung für die Gesellschaft und den Konzern eingebunden und wurde über die Risikosituation anhand des regelmäßigen Risikoberichts fortlaufend informiert.
+        Eingehend befasste sich der Aufsichtsrat mit der Planung und Errichtung einer Biogasvergärungsanlage in Ettlingen. Im Rahmen der Sondersitzung wurden die Konditionen für die Angebotsabgabe im Vergabeverfahren des Abfallwirtschaftsbetriebs des Landkreises
+        (AWB) zur Verwertung der relevanten Stoffströme beschlossen, die für deren wirtschaftlichen Betrieb als Inputmengen erforderlich gewesen wären. Da der Zuschlag an einen Mitbewerber vergeben wurde, ist die weitere Projektentwicklung vorerst eingestellt worden.
+        Der Aufsichtsrat erteilte ferner seine Zustimmung zum Abschluss eines Wasserkonzessionsvertrags mit der Stadt, die die entsprechenden Leistungen im Rahmen eines öffentlichen Ausschreibungsverfahrens vergeben hat.
+        Weitere Beratungsschwerpunkte waren das neue Überdachungskonzept für das Waldbad Schöllbronn sowie die allgemeine Sicherheitslage und die Haus- und Badeordnung in den Ettlinger Bädern. Der Aufsichtsrat wurde fortlaufend über die Planungen für den Erweite-
+        rungsbau an das Verwaltungsgebäude der Stadtwerke unterrichtet. Ebenfalls wurde er über die zum 1. Januar 2026 vorgesehenen Preisanpassungen in den Bereichen Gas, Strom und Wärme informiert.
+        Zudem befasste sich das Gremium mit dem weiteren Vorgehen zur Anpassung der im Ergebnisabführungsvertrag zwischen der Stadtwerke Ettlingen GmbH und ihrer Tochtergesellschaft SWE Netz GmbH festgelegten festen Ausgleichszahlung an deren Minderheitsge-
+        sellschafter.
+        Der Aufsichtsrat hat die Jahresabschlüsse und die Lageberichte der GmbH und des Konzerns für das Geschäftsjahr 2025 sowie den Vorschlag für die Verwendung des Jahresüberschusses der GmbH geprüft. Die beauftragte Wirtschaftsprüfungsgesellschaft BW Partner
+        Bauer Schätz Hasenclever Partnerschaft mbH, Stuttgart, hat die Jahresabschlüsse und die Lageberichte der GmbH und des Konzerns für das Geschäftsjahr 2025 geprüft und mit einem uneingeschränkten Bestätigungsvermerk versehen.
+        Die Berichte der Wirtschaftsprüfungsgesellschaft wurden vom Aufsichtsrat geprüft. Der Aufsichtsrat erhebt nach dem abschließenden Ergebnis seiner Prüfung keine Einwendungen und billigt die von der Geschäftsführung aufgestellten Jahresabschlüsse und Lageberichte
+        der SWE und des Konzerns.
+        Der Aufsichtsrat empfiehlt der Gesellschafterversammlung, den Jahresabschluss der GmbH festzustellen und die vorgeschlagene Verwendung des Jahresüberschusses zu beschließen. Der Aufsichtsrat empfiehlt der Gesellschafterversammlung, den Konzernabschluss
+        zu billigen.
+
+                                                      – Seite 41 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister
+
+=== PDF PAGE 42 ===
+Der Aufsichtsrat dankt der Geschäftsführung sowie den Mitarbeiterinnen und Mitarbeitern für die erfolgreiche und vertrauensvolle Zusammenarbeit im Jahr 2025.
+
+        Ettlingen, 15. Juli 2026
+                                               Oberbürgermeister Johannes Arnold, Vorsitzender des Aufsichtsrats
+
+                                                Ergebnisverwendungsvorschlag
+
+        TOP 4 Verwendung des Jahresergebnisses der Stadtwerke Ettlingen GmbH
+        Gemäß § 10 Abs.1 Nr.8 Gesellschaftsvertrag beschließt die Gesellschafterversammlung über die Verwendung des Jahresergebnisses.
+        Der Aufsichtsrat der Stadtwerke Ettlingen GmbH hat in seiner Sitzung am 15.07.2026 der Gesellschafterversammlung empfohlen, den Jahresfehlbetrag 2025 auf neue Rechnung vorzutragen.
+        Der Gemeinderat hat den Oberbürgermeister in seiner Sitzung am 22.07.2026 ermächtigt, in der Gesellschafterversammlung der Stadtwerke Ettlingen GmbH den folgenden Beschluss zu fassen:
+        Die Gesellschafterversammlung beschließt folgende Ergebnisverwendung:
+
+        Der Jahresfehlbetrag 2025 der Stadtwerke Ettlingen GmbH in Höhe von 216.069,27 EUR wird auf neue Rechnung vorgetragen.
+
+        Ettlingen, 23.07.2026
+                                                     OB Johannes Arnold, Vorsitzender
+                                                     Gabriele Eberhardt, Protokollantin
+
+                                                      – Seite 42 von 42 –
+                                                   Tag der Erstellung: 31.07.2026
+                                                 Auszug aus dem Unternehmensregister

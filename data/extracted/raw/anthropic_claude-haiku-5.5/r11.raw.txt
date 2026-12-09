@@ -1,0 +1,444 @@
+{
+  "utility_id": "r11",
+  "report_file": "data/sampling/checklist/r11_JA_2025.pdf",
+  "prompt_version": "v2.1",
+  "metadata": {
+    "fiscal_year": "2025",
+    "entity_type": "single",
+    "accounting_standard": "HGB",
+    "pl_layout": "GKV",
+    "has_cash_flow_statement": "n",
+    "has_profit_transfer_agreement": {
+      "answer": "y",
+      "quote": "Das im Geschäftsjahr 2025 ausgewiesene Jahresergebnis in Höhe von € 2.523.059,38 wird vollständig gemäß Ergebnisabführungsvertrag an die Lehrter Beteiligungsgesellschaft mbH abgeführt.",
+      "page_pdf": 14,
+      "page_printed": "14"
+    }
+  },
+  "core": {
+    "total_assets": {
+      "status": "found",
+      "value_current": "67.130.088,21",
+      "value_prior": "64.118.700,51",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "[no label: last line of Aktiva]",
+      "note": "Bilanzsumme; identical to Summe Passiva"
+    },
+    "equity": {
+      "status": "found",
+      "value_current": "18.706.563,89",
+      "value_prior": "17.706.563,89",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "A. EIGENKAPITAL",
+      "note": ""
+    },
+    "special_item_grants": {
+      "status": "found",
+      "value_current": "2.256.229,41",
+      "value_prior": "2.424.973,63",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "B. SONDERPOSTEN FÜR ZUSCHÜSSE",
+      "note": "Sub-line I. Investitionszuschüsse with the same amounts; no Sonderposten for Emissionsberechtigungen printed"
+    },
+    "bank_debt": {
+      "status": "found",
+      "value_current": "17.227.960,89",
+      "value_prior": "16.902.339,72",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "1. Verbindlichkeiten gegenüber Kreditinstituten",
+      "note": "Verbindlichkeiten gegenüber Gesellschaftern 3.519.399,89 € (label: 3. Verbindlichkeiten gegenüber Gesellschaftern) not included"
+    },
+    "cash": {
+      "status": "found",
+      "value_current": "2.769.459,85",
+      "value_prior": "1.233.149,67",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "III. Kassenbestand, Bundesbankguthaben, Guthaben bei Kreditinstituten und Schecks",
+      "note": ""
+    },
+    "depreciation": {
+      "status": "found",
+      "value_current": "-3.286.890,49",
+      "value_prior": "-3.059.661,98",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "8. Abschreibungen",
+      "note": "Single GKV line; no netting with grant releases stated"
+    },
+    "interest_expense": {
+      "status": "found",
+      "value_current": "-828.611,31",
+      "value_prior": "-837.094,67",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "12. Zinsen und ähnliche Aufwendungen",
+      "note": ""
+    },
+    "net_profit": {
+      "status": "found",
+      "value_current": "0,00",
+      "value_prior": "0,00",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "17. Jahresüberschuss/-fehlbetrag",
+      "note": "Line is 0 because of profit transfer agreement; line 16 shows abgeführte Gewinne -2.523.059,38 (Vorjahr -2.244.922,61)"
+    },
+    "capex_ppe": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no cash flow statement among pages"
+    },
+    "capex_intangible": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no cash flow statement among pages"
+    },
+    "grants_received": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no cash flow statement among pages"
+    },
+    "owner_equity_injection": {
+      "status": "found",
+      "value_current": "1.000",
+      "value_prior": null,
+      "unit": "T€",
+      "page_pdf": 4,
+      "page_printed": "4",
+      "label": "Kapitalzuführung in Höhe T€ 1.000 seitens des Anteilseigners der Lehrter Beteiligungsgesellschaft mbH (Lagebericht text, no table line)",
+      "note": "Amount from management report (Vermögenslage); no cash flow statement available to confirm; Vorjahr not printed"
+    },
+    "city_loss_compensation": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no Verlustausgleich for bus/transport/pool printed; Tätigkeitsbilanz results are internal division figures",
+      "qv_direction": null,
+      "quote": null
+    },
+    "stated_equity_ratio_pct": {
+      "status": "found",
+      "value_current": "27,9",
+      "value_prior": "27,6",
+      "unit": "%",
+      "page_pdf": 2,
+      "page_printed": "2",
+      "label": "Eigenkapitalquote",
+      "note": "",
+      "quote": null
+    },
+    "planned_capex_next_year": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no forecast investment amount printed",
+      "period_text": null
+    },
+    "grant_release": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "Anhang states only the release method (average depreciation rate), no amount printed"
+    }
+  },
+  "helpers": {
+    "h_total_passiva": {
+      "status": "found",
+      "value_current": "67.130.088,21",
+      "value_prior": "64.118.700,51",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "[no label: last line of Passiva]",
+      "note": ""
+    },
+    "h_asset_groups": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "55.122.973,39",
+          "value_prior": "53.018.660,07",
+          "unit": "€",
+          "page_pdf": 6,
+          "page_printed": "6",
+          "label": "A. ANLAGEVERMÖGEN",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "11.932.021,03",
+          "value_prior": "10.998.149,03",
+          "unit": "€",
+          "page_pdf": 6,
+          "page_printed": "6",
+          "label": "B. UMLAUFVERMÖGEN",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "75.093,79",
+          "value_prior": "101.891,41",
+          "unit": "€",
+          "page_pdf": 7,
+          "page_printed": "7",
+          "label": "C. RECHNUNGSABGRENZUNGSPOSTEN",
+          "note": ""
+        }
+      ]
+    },
+    "h_equity_parts": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "1.329.358,89",
+          "value_prior": "1.329.358,89",
+          "unit": "€",
+          "page_pdf": 7,
+          "page_printed": "7",
+          "label": "I. Gezeichnetes Kapital",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "11.558.740,64",
+          "value_prior": "10.558.740,64",
+          "unit": "€",
+          "page_pdf": 7,
+          "page_printed": "7",
+          "label": "II. Kapitalrücklage",
+          "note": ""
+        },
+        {
+          "status": "found",
+          "value_current": "5.818.464,36",
+          "value_prior": "5.818.464,36",
+          "unit": "€",
+          "page_pdf": 7,
+          "page_printed": "7",
+          "label": "III. Gewinnrücklagen",
+          "note": ""
+        }
+      ]
+    },
+    "h_capital_reserve": {
+      "status": "found",
+      "value_current": "11.558.740,64",
+      "value_prior": "10.558.740,64",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "II. Kapitalrücklage",
+      "note": ""
+    },
+    "h_provisions": {
+      "status": "found",
+      "value_current": "14.591.416,76",
+      "value_prior": "14.930.065,25",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "C. RÜCKSTELLUNGEN",
+      "note": ""
+    },
+    "h_liabilities_total": {
+      "status": "found",
+      "value_current": "31.575.878,15",
+      "value_prior": "29.057.097,74",
+      "unit": "€",
+      "page_pdf": 7,
+      "page_printed": "7",
+      "label": "D. VERBINDLICHKEITEN",
+      "note": ""
+    },
+    "h_bank_debt_maturity": {
+      "status": "found",
+      "value_current": "17.228",
+      "value_prior": "16.902",
+      "unit": "T€",
+      "page_pdf": 10,
+      "page_printed": "10",
+      "label": "Verbindlichkeiten gegenüber Kreditinstituten (Gesamt column, Verbindlichkeitenspiegel)",
+      "note": ""
+    },
+    "h_cash_fund_end": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no cash flow statement among pages"
+    },
+    "h_dep_schedule": {
+      "status": "found",
+      "items": [
+        {
+          "status": "found",
+          "value_current": "187.677,30",
+          "value_prior": null,
+          "unit": "€",
+          "page_pdf": 15,
+          "page_printed": "15",
+          "label": "1. Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an solchen Rechten und Werten (subtotal row I. Immaterielle Vermögensgegenstände)",
+          "note": "Abschreibungen Zugänge column of Abschreibungen schedule"
+        },
+        {
+          "status": "found",
+          "value_current": "3.099.213,19",
+          "value_prior": null,
+          "unit": "€",
+          "page_pdf": 15,
+          "page_printed": "15",
+          "label": "[no label: subtotal row Sachanlagen]",
+          "note": "Abschreibungen Zugänge column, subtotal Sachanlagen"
+        }
+      ]
+    },
+    "h_dep_cf": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no cash flow statement among pages"
+    },
+    "h_interest_paid": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no cash flow statement among pages"
+    },
+    "h_interest_unwinding": {
+      "status": "found",
+      "value_current": "210",
+      "value_prior": "191",
+      "unit": "T€",
+      "page_pdf": 11,
+      "page_printed": "11",
+      "label": "Aufwendungen aus der Aufzinsung der Pensionsrückstellungen",
+      "note": "Netted with Zinserträge T€ 45 per the notes"
+    },
+    "h_profit_transferred": {
+      "status": "found",
+      "value_current": "-2.523.059,38",
+      "value_prior": "-2.244.922,61",
+      "unit": "€",
+      "page_pdf": 8,
+      "page_printed": "8",
+      "label": "16. Aufgrund von Gewinngemeinschaften, Gewinnabführungs- oder Teilgewinnabführungsverträgen abgeführte Gewinne",
+      "note": ""
+    },
+    "h_loss_absorption_income": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no Ertraege aus Verlustuebernahme line in the single-entity P&L"
+    },
+    "h_dividend_paid": {
+      "status": "not_present",
+      "value_current": null,
+      "value_prior": null,
+      "unit": null,
+      "page_pdf": null,
+      "page_printed": null,
+      "label": null,
+      "note": "no cash flow statement; profit is transferred under the profit transfer agreement, not paid as dividend"
+    },
+    "h_appropriation": {
+      "status": "found",
+      "value_current": "2.523.059,38",
+      "value_prior": null,
+      "unit": "€",
+      "page_pdf": 14,
+      "page_printed": "14",
+      "label": "V. Ergebnisverwendungsvorschlag",
+      "note": "Transferred to Lehrter Beteiligungsgesellschaft mbH under Ergebnisabführungsvertrag, not a dividend",
+      "quote": "Das im Geschäftsjahr 2025 ausgewiesene Jahresergebnis in Höhe von € 2.523.059,38 wird vollständig gemäß Ergebnisabführungsvertrag an die Lehrter Beteiligungsgesellschaft mbH abgeführt."
+    },
+    "h_retention_quote": {
+      "answer": "n",
+      "quote": null,
+      "page_pdf": null,
+      "page_printed": null
+    },
+    "h_equity_other_movements": {
+      "answer": null,
+      "quote": null,
+      "page_pdf": null,
+      "page_printed": null
+    },
+    "h_additions_ppe": {
+      "status": "found",
+      "value_current": "5.935.677,44",
+      "value_prior": null,
+      "unit": "€",
+      "page_pdf": 14,
+      "page_printed": "14",
+      "label": "[no label: subtotal row Sachanlagen, Zugänge column]",
+      "note": ""
+    },
+    "h_additions_intangible": {
+      "status": "found",
+      "value_current": "314.806,60",
+      "value_prior": null,
+      "unit": "€",
+      "page_pdf": 14,
+      "page_printed": "14",
+      "label": "1. Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie Lizenzen an solchen Rechten und Werten (Zugänge)",
+      "note": ""
+    }
+  }
+}

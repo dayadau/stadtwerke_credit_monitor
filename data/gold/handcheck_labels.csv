@@ -1,0 +1,18 @@
+﻿utility_id;utility_name;section;field;status;value_current;unit_current;value_prior;unit_prior;page_pdf;page_printed;label;answer_yn;note;where_to_look
+r08;Ribnitz-Damgarten;capex route;h_additions_ppe;Found;2.425.565,87;€;;;14;14;Summe Immaterielle Vermögensgegenstände;;In ANSCHAFFUNGS- UND HERSTELLUNGSKOSTEN;Anlagenspiegel (asset schedule), column Zugaenge, subtotal row Sachanlagen
+r08;Ribnitz-Damgarten;capex route;h_additions_intangible;Found;39.534,70;€;;;14;14;Summe Sachanlagen ;;;Anlagenspiegel, column Zugaenge, subtotal row immaterielle Vermoegensgegenstaende
+r08;Ribnitz-Damgarten;P&L;depreciation;Found;-949.254,73;€;-928.370,50;€;9;9;Summe Abschreibungen;;;GuV line Abschreibungen auf immaterielle Vermoegensgegenstaende und Sachanlagen
+r08;Ribnitz-Damgarten;P&L;interest_expense;Found;-67.552,70;€;-79.725,36;€;9;9;12. Zinsen und ähnliche Aufwendungen ;;;GuV line Zinsen und aehnliche Aufwendungen (whole line)
+r08;Ribnitz-Damgarten;P&L;net_profit;Found;1.403.450,91;€;1.505.513,62;€;10;10;18. Jahresüberschuss / Jahresfehlbetrag ;;;GuV line Jahresueberschuss / Jahresfehlbetrag as printed (can be 0 with a profit transfer agreement)
+r08;Ribnitz-Damgarten;city;h_profit_transferred;Not found;;;;;;;;;;GuV line Aufgrund eines Gewinnabfuehrungsvertrags abgefuehrte Gewinne
+r08;Ribnitz-Damgarten;city;h_appropriation;Found;460;T€;;;13;13;Teilausschüttung des Jahresergebnisses in Höhe von TEUR 460;;;Amount paid out, from Gewinnverwendung / Ergebnisverwendung in the Anhang or Lagebericht
+r08;Ribnitz-Damgarten;city;h_retention_quote;Found;;;;;13;13;;n;;Does the report say the profit is kept (Vortrag auf neue Rechnung, Einstellung in Gewinnruecklagen)? y / n in answer_yn
+r08;Ribnitz-Damgarten;flag;h_interest_unwinding;Found;0;€;;;11;11;;;;Aufzinsung amount in the Anhang or below the GuV. Only for r08: the AI gave no unit, which blocks r08
+r11;Lehrte;capex route;h_additions_ppe;Found;5.935.677,44;€;;;14;14;II. SACHANLAGEN;;;Anlagenspiegel (asset schedule), column Zugaenge, subtotal row Sachanlagen
+r11;Lehrte;capex route;h_additions_intangible;Found;314.806,60;€;;;14;14;I. IMMATERIELLE VERMÖGENSGEGENSTÄNDE;;;Anlagenspiegel, column Zugaenge, subtotal row immaterielle Vermoegensgegenstaende
+r11;Lehrte;P&L;depreciation;Found;-3.286.890,49 ;€;-3.059.661,98;€;8;8;8. Abschreibungen ;;;GuV line Abschreibungen auf immaterielle Vermoegensgegenstaende und Sachanlagen
+r11;Lehrte;P&L;interest_expense;Found;-828.611,31 ;€;-837.094,67;€;8;8;12. Zinsen und ähnliche Aufwendungen ;;;GuV line Zinsen und aehnliche Aufwendungen (whole line)
+r11;Lehrte;P&L;net_profit;Found;0;€;0;€;8;8;16. Aufgrund von Gewinngemeinschaften, Gewinnabführungs- oder Teilgewinnabführungsverträgen abgeführte Gewinne ;;;GuV line Jahresueberschuss / Jahresfehlbetrag as printed (can be 0 with a profit transfer agreement)
+r11;Lehrte;city;h_profit_transferred;Found;-2.523.059,38 ;€;-2.244.922,61;€;8;8;17. Jahresüberschuss/-fehlbetrag;;;GuV line Aufgrund eines Gewinnabfuehrungsvertrags abgefuehrte Gewinne
+r11;Lehrte;city;h_appropriation;Found;2.523.059,38;€;;;14;14;Das im Geschäftsjahr 2025 ausgewiesene Jahresergebnis in Höhe von € 2.523.059,38 wird vollständig gemäß Ergebnisabführungsvertrag an die Lehrter Beteiligungsgesellschaft mbH abgeführt.;;;Amount paid out, from Gewinnverwendung / Ergebnisverwendung in the Anhang or Lagebericht
+r11;Lehrte;city;h_retention_quote;Found;;;;;14;14;Das im Geschäftsjahr 2025 ausgewiesene Jahresergebnis in Höhe von € 2.523.059,38 wird vollständig gemäß Ergebnisabführungsvertrag an die Lehrter Beteiligungsgesellschaft mbH abgeführt.;n;;Does the report say the profit is kept (Vortrag auf neue Rechnung, Einstellung in Gewinnruecklagen)? y / n in answer_yn
